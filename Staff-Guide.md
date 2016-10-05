@@ -50,17 +50,17 @@ You'll need it to:
 - [Add pages or edit pages on the wiki](#if-it-s-a-question-on-how-to-use-the-website)
 
 Bug trackers (where you can see all the issues):
-- [School Idol Tomodachi](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/issues/)
-- [Cinderella Producers](https://github.com/SchoolIdolTomodachi/CinderellaProducers/issues/)
-- [Stardust Run](https://github.com/SchoolIdolTomodachi/StardustRun/issues/)
-- [fr.gl](https://github.com/SchoolIdolTomodachi/frgl/issues/)
+- [School Idol Tomodachi bug tracker](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/issues/)
+- [Cinderella Producers bug tracker](https://github.com/SchoolIdolTomodachi/CinderellaProducers/issues/)
+- [Stardust Run bug tracker](https://github.com/SchoolIdolTomodachi/StardustRun/issues/)
+- [fr.gl bug tracker](https://github.com/SchoolIdolTomodachi/frgl/issues/)
 
 ### Reports
 
 Where you'll see things people + mods reported and take action (edit, delete, etc).
 
-- [School Idol Tomodachi](http://schoolido.lu/staff/reports/)
-- [Cinderella Producers](http://cinderella.pro/reports/)
+- [School Idol Tomodachi reports](http://schoolido.lu/staff/reports/)
+- [Cinderella Producers reports](http://cinderella.pro/reports/)
 
 ### Tweetdeck
 
@@ -74,8 +74,8 @@ Where you'll see things people + mods reported and take action (edit, delete, et
 
 To manage reported comments.
 
-- [School Idol Tomodachi](https://schoolidol.disqus.com/admin/moderate/#/approved)
-- [Cinderella Producers](https://cinderellapro.disqus.com/admin/moderate/#/approved)
+- [School Idol Tomodachi disqus](https://schoolidol.disqus.com/admin/moderate/#/approved)
+- [Cinderella Producers disqus](https://cinderellapro.disqus.com/admin/moderate/#/approved)
 
 ### Special Assignees
 
@@ -108,10 +108,10 @@ Users have lots of ways to interact with us so we want to make sure that we read
 
 - Go through [[your columns on Tweetdeck|Configure Tweetdeck]] _(Search, DMs, mentions)_ and read all the tweets you didn't read already
 - Go through the activities:
- - [School Idol Tomodachi](http://schoolido.lu/)
- - [Cinderella Producers](http://cinderella.pro/activities/?ordering=creation&reverse_order=on) - ordered by creation so you don't miss any
+ - [School Idol Tomodachi activities](http://schoolido.lu/)
+ - [Cinderella Producers activities](http://cinderella.pro/activities/?ordering=creation&reverse_order=on) - ordered by creation so you don't miss any
 - Go through latest comments:
- - [School Idol Tomodachi](http://schoolido.lu/staff/moderation/)
+ - [School Idol Tomodachi comments](http://schoolido.lu/staff/moderation/)
  - Cinderella Producers doesn't have a page like that yet, but try to read comments on activities and report the ones that are inappropriate
 - Once in a while, try to also search on other social media like [Reddit](http://reddit.com), [Facebook](http://facebook.com), [Tumblr](http://tumblr.com/), [vk](http://vk.com), you name it.
 
@@ -135,8 +135,8 @@ Simply like the tweet/activity/comment/post. It shows them that the team took th
 ##### If it's a question on how to use the website
 
 1. Search the wiki for an answer
- - [School Idol Tomodachi](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki)
- - [Cinderella Producers](http://cinderella.pro/help/)
+ - [School Idol Tomodachi wiki](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki)
+ - [Cinderella Producers wiki](http://cinderella.pro/help/)
 2. If you can't find an answer, create a new wiki page to answer the question
 3. Reply to the user with a link to the wiki page
 
@@ -224,9 +224,8 @@ _It helps standardize the answers, make them more complete, and help us save tim
 
 ### Read and take care of reports
 
-#### On the website
-- site
-- comments
+- On the website (see (reports)(#reports))
+- Reported disqus comments (see (disqus administration)(#disqus-administration))
 
 ### Keep yourself updated with the latest news about the game
 
@@ -245,3 +244,4 @@ _It helps standardize the answers, make them more complete, and help us save tim
 
 It's your team, so you all get to decide the rules to recruit someone in the team.
 
+- [School Idol Tomodachi join the staff rules](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki/How-to-join-the-staff%3F)
