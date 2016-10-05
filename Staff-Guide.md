@@ -47,6 +47,33 @@ Bug trackers (where you can see all the issues):
 - [Stardust Run](https://github.com/SchoolIdolTomodachi/StardustRun/issues/)
 - [fr.gl](https://github.com/SchoolIdolTomodachi/frgl/issues/)
 
+### Reports
+
+### Tweetdeck
+
+- The first time you get access to it, follow [[this guide to configure your columns|Configure Tweetdeck]]. It's gonna make it easy for you to do your [daily tasks](#things-you-should-do-every-single-day).
+- You'll use it to:
+ - Post new tweets
+ - Reply to tweets
+ - Reply to DMs
+
+# Disqus Administration
+
+To manage reported comments.
+
+- [School Idol Tomodachi](https://schoolidol.disqus.com/admin/moderate/#/approved)
+- [Cinderella Producers](https://cinderellapro.disqus.com/admin/moderate/#/approved)
+
+### Special Assignees
+
+We want to give our users convenient options to contact us, so one staff member per team has to be assigned to:
+- Reddit private messages
+ - School Idol Tomodachi assignee: @db0company
+ - Cinderella Producer assignee: @db0company
+- Facebook private messages
+ - School Idol Tomodachi assignee: @db0company
+ - Cinderella Producer assignee: @db0company
+
 # Things you should do Every. Single. Day.
 
 - **All the staff members** (yes, you too!) should do this at least once a day.
@@ -55,20 +82,20 @@ Bug trackers (where you can see all the issues):
 
 ### Moderate + Interact with users
 
-- twitter
-- activities
-- comments
+Users have lots of ways to interact with us so we want to make sure that we read everything: to reply to their questions and comments, help them, just interact with them or moderate any inappropriate content (when we can).
 
-### Tweet something cool or cute
+##### Where do I check messages?
 
-### Read and take care of reports
+- Go through [[your columns on Tweetdeck|Configure Tweetdeck]] _(Search, DMs, mentions)_ and read all the tweets you didn't read already
+- Go through the activities:
+ - [School Idol Tomodachi](http://schoolido.lu/)
+ - [Cinderella Producers](http://cinderella.pro/activities/?ordering=creation&reverse_order=on) - ordered by creation so you don't miss any
+- Go through latest comments:
+ - [School Idol Tomodachi](http://schoolido.lu/staff/moderation/)
+ - Cinderella Producers doesn't have a page like that yet, but try to read comments on activities and report the ones that are inappropriate
+- Once in a while, try to also search on other social media like [Reddit](http://reddit.com), [Facebook](http://facebook.com), [Tumblr](http://tumblr.com/), [vk](http://vk.com), you name it.
 
-# When a new event / new card / new song comes out
-
-- Add asap
-- Tweet
-
-# Replying to questions (disqus comments, DMs, mentions, emails, etc.)
+##### How do I reply to messages?
 
 ##### If it's a good comment
 
@@ -87,6 +114,14 @@ Simply like the tweet/activity/comment/post. It shows them that the team took th
 
 ##### If it's a question on how to use the website
 
+1. Search the wiki for an answer
+ - [School Idol Tomodachi](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki)
+ - [Cinderella Producers](http://cinderella.pro/help/)
+2. If you can't find an answer, create a new wiki page to answer the question
+3. Reply to the user with a link to the wiki page
+
+_It helps standardize the answers, make them more complete, and help us save time when lots of people ask the same question!_
+
 ##### If it's a **bug report**:
 
 - Make sure it's actually a bug:
@@ -100,6 +135,78 @@ Simply like the tweet/activity/comment/post. It shows them that the team took th
 - Say thank you for reporting to the user and tell them the staff team is going to look into this issue and fix it as soon as possible. Tell them that if they're interested in the development, they can follow the issue + send a link to the issue.
 
 - Whenever db0 works on the site, she'll go through the list of bugs and new features you submitted and take care of them, then update the site and notify the team on Twitter that the bug/feature has been fixed/implemented.
+
+##### If it's a suggestion of feature
+
+- Discuss with the staff team to see if it's a good idea or not
+- If it is, do the same things than for bug reports
+- If it's not, explain to the person who asked for it why it's not a good idea and thank them for their suggestion!
+
+### Tweet something cool or cute
+
+##### Post 1-3 tweets every day
+
+- News about the game
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/654643521819832320) [example](https://twitter.com/schoolidolu/status/649113416854999040)
+- New playable songs in game (new release or Expert available)
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/695560255296638976)
+
+- Clean card images (UR pairs, art, ...)
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/682162334824034309)
+
+- Community news
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/697525021988810752)
+
+- Reminders at the middle and before the end of events
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/698986198660993024)
+
+- Reminders throughout and before the end of Special Contests
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/698250379969093632)
+ - Cinderella Producers examples: [example](https://twitter.com/cinderella__pro/status/782749894079422464)
+
+- Reminders to enter event participations at the end of events
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/647808471304417281)
+
+- Release of singles, special IRL events, birthdays of seiyuus
+ - School Idol Tomodachi examples: [example](https://twitter.com/ll_wikia/status/635828924556054532)
+
+- Tips to improve your experience with the website
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/690545114528235520)
+
+- Tips on how to play the game
+
+- Links to interesting activities
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/696279409112829952)
+
+- Results of the special contests
+ - School Idol Tomodachi examples: [example](https://twitter.com/schoolidolu/status/676098626767208449)
+
+##### Retweet sometimes:
+
+- Remarkable community members
+ - School Idol Tomodachi examples: [example](https://twitter.com/YoannGoW/status/680527774193467392)
+- Our friends:
+ - School Idol Tomodachi examples: [LL English](https://twitter.com/LLSIF_english), [Kach Again](https://twitter.com/kachagain), [LL Wikia](https://twitter.com/ll_wikia), [LLUpdates](https://twitter.com/LLUpdates), [ErynCerise](https://twitter.com/eryncerise)
+
+### Read and take care of reports
+
+- site
+- comments
+
+### Keep yourself updated with the latest news about the game
+
+- School Idol Tomodachi
+ - Read the [LLSIF subreddit](http://reddit.com/r/SchoolIdolFestival/), [Facebook group](https://www.facebook.com/groups/293090280852174/), [Tumblr LLSIF hashtag](https://www.tumblr.com/search/LLSIF), in game news and [School Idol Tomodachi activities](http://schoolido.lu/) every single day to never miss anything
+ - Follow a bunch of official accounts on Twitter: [Bushiroad](https://twitter.com/bushiroad), [Bushiroad Global](https://twitter.com/BushiroadGlobal), [Klab games](https://twitter.com/klabgames), [LoveLive Staff](https://twitter.com/LoveLive_staff), [LoveLive SIF](https://twitter.com/lovelive_SIF)
+
+# When a new event / new card / new song comes out
+
+- Add asap
+- Tweet
+
+# Replying to questions (disqus comments, DMs, mentions, emails, etc.)
+
+
 
 # Recruiting new staff
 
