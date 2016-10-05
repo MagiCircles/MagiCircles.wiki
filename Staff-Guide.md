@@ -113,6 +113,7 @@ Users have lots of ways to interact with us so we want to make sure that we read
 - Go through latest comments:
  - [School Idol Tomodachi comments](http://schoolido.lu/staff/moderation/)
  - Cinderella Producers doesn't have a page like that yet, but try to read comments on activities and report the ones that are inappropriate
+- Assignees for Reddit + Facebook should check Reddit + Facebook
 - Once in a while, try to also search on other social media like [Reddit](http://reddit.com), [Facebook](http://facebook.com), [Tumblr](http://tumblr.com/), [vk](http://vk.com), you name it.
 
 #### How do I reply to messages?
@@ -168,7 +169,9 @@ _It helps standardize the answers, make them more complete, and help us save tim
 
 - Grammar check and spell-check every single thing you post
 - Use plenty of emojis on Twitter
-- Make sure you include the hashtags `#LLSIF`, `#LoveLive` and `#スクフェス` when appropriate
+- Make sure you include the hashtags (when appropriate):
+ - School Idol Tomodachi: `#LLSIF`, `#LoveLive`, `#Aqours` and `#スクフェス`
+ - Cinderella Producers: `#imas`, `#deresute` and `#デレステ`
 - Always include **a link to our website** (to relevant card/event/activity/...)
 - Always post happy, optimistic messages. Nothing negative or agressive. Avoid sarcasm at all cost since most of our users are not native speakers.
 - When something is only valid for a certain version of the game, start your tweet with either the US flag (EN version) or Japanese flag (JP version)
