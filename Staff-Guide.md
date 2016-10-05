@@ -29,13 +29,28 @@ All the staff members + db0 are in the conversation. Keep it active and lively :
 
 ### Buttons and forms to add and edit information in the database
 
+- When you're logged in as a staff members and you browse the site, you'll notice some extra buttons on the cards, events, users, etc.
+- These buttons allow you to edit the existing database and add new entries in the database.
+- It's your responsibility to keep the database updated!
+
 ### GitHub
 
+Create an account on GitHub: https://github.com/join
 
-# Daily tasks
+You'll need it to:
+- [Create issues and add comments on issues on the bug tracker](#if-it-s-a-bug-report)
+- [Add pages or edit pages on the wiki](#if-it-s-a-question-on-how-to-use-the-website)
 
-- All the staff members should do this at least once a day.
-- Make it a habit to do it when you wake up or right when you come back from work / school :)
+Bug trackers (where you can see all the issues):
+- [School Idol Tomodachi](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/issues/)
+- [Cinderella Producers](https://github.com/SchoolIdolTomodachi/CinderellaProducers/issues/)
+- [Stardust Run](https://github.com/SchoolIdolTomodachi/StardustRun/issues/)
+- [fr.gl](https://github.com/SchoolIdolTomodachi/frgl/issues/)
+
+# Things you should do Every. Single. Day.
+
+- **All the staff members** (yes, you too!) should do this at least once a day.
+- So make it a habit to do it when you wake up or right when you come back from work / school :)
 - If for some reason, you can't do it one day, tell the rest of the team on the Twitter conversation
 
 ### Moderate + Interact with users
