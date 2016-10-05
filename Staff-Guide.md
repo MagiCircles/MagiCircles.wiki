@@ -57,6 +57,11 @@ Bug trackers (where you can see all the issues):
 
 ### Reports
 
+Where you'll see things people + mods reported and take action (edit, delete, etc).
+
+- [School Idol Tomodachi](http://schoolido.lu/staff/reports/)
+- [Cinderella Producers](http://cinderella.pro/reports/)
+
 ### Tweetdeck
 
 - The first time you get access to it, follow [[this guide to configure your columns|Configure Tweetdeck]]. It's gonna make it easy for you to do your [daily tasks](#things-you-should-do-every-single-day).
@@ -97,7 +102,7 @@ We want to give our users convenient options to contact us, so one staff member 
 
 Users have lots of ways to interact with us so we want to make sure that we read everything: to reply to their questions and comments, help them, just interact with them or moderate any inappropriate content (when we can).
 
-### Where do I check messages?
+#### Where do I check messages?
 
 - Go through [[your columns on Tweetdeck|Configure Tweetdeck]] _(Search, DMs, mentions)_ and read all the tweets you didn't read already
 - Go through the activities:
@@ -108,7 +113,7 @@ Users have lots of ways to interact with us so we want to make sure that we read
  - Cinderella Producers doesn't have a page like that yet, but try to read comments on activities and report the ones that are inappropriate
 - Once in a while, try to also search on other social media like [Reddit](http://reddit.com), [Facebook](http://facebook.com), [Tumblr](http://tumblr.com/), [vk](http://vk.com), you name it.
 
-### How do I reply to messages?
+#### How do I reply to messages?
 
 ##### If it's a good comment
 
