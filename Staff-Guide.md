@@ -93,6 +93,8 @@ We want to give our users convenient options to contact us, so one staff member 
 - So make it a habit to do it when you wake up or right when you come back from work / school :)
 - If for some reason, you can't do it one day, tell the rest of the team on the Twitter conversation
 
+***
+
 - [Moderate + Interact with users](#moderate--interact-with-users)
 - [Tweet something cool or cute](#tweet-something-cool-or-cute)
 - [Read and take care of reports](#read-and-take-care-of-reports)
@@ -162,6 +164,20 @@ _It helps standardize the answers, make them more complete, and help us save tim
 
 ### Tweet something cool or cute
 
+##### Tweets guidelines
+
+- Grammar check and spell-check every single thing you post
+- Use plenty of emojis on Twitter
+- Make sure you include the hashtags `#LLSIF`, `#LoveLive` and `#スクフェス` when appropriate
+- Always include **a link to our website** (to relevant card/event/activity/...)
+- Always post happy, optimistic messages. Nothing negative or agressive. Avoid sarcasm at all cost since most of our users are not native speakers.
+- When something is only valid for a certain version of the game, start your tweet with either the US flag (EN version) or Japanese flag (JP version)
+- Try to post tweets with images most of the time (less than 1/10 tweet should be without images, not including replies)
+- The image should always look professional:
+ - if it's a screenshot, make sure you crop it to show only what matters
+ - you can make your own graphic edit to emphasize your message: [example](https://twitter.com/schoolidolu/status/775965095683842048), [example](https://twitter.com/schoolidolu/status/696279409112829952)
+- The sooner you tweet about new stuff the better. Most of our new visitors, and therefore the growth of our website, come from announcement tweets!
+
 ##### Post 1-3 tweets every day
 
 - News about the game
@@ -208,6 +224,7 @@ _It helps standardize the answers, make them more complete, and help us save tim
 
 ### Read and take care of reports
 
+#### On the website
 - site
 - comments
 
@@ -219,12 +236,12 @@ _It helps standardize the answers, make them more complete, and help us save tim
 
 # When a new event / new card / new song comes out
 
-- Add asap
-- Tweet
-
-# Replying to questions (disqus comments, DMs, mentions, emails, etc.)
-
-
+- Add it to the database as soon as possible
+- Tweet about it [see Tweets guidelines](#tweets-guidelines)
+- The sooner you tweet about it the better. Most of our new visitors, and therefore the growth of our website, come from announcement tweets!
+- [Optional] Post about it on other social media: Sub-reddit, Facebook group, etc.
 
 # Recruiting new staff
+
+It's your team, so you all get to decide the rules to recruit someone in the team.
 
