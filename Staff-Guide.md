@@ -15,7 +15,15 @@ Welcome to the staff team! You're now part of an incredible adventure of managin
   - Maintains permissions and access: when you recruit a new staff, ask her to give the new staff member permissions
   - Contact: DM @db0company (only for the things listed here, for questions use the Twitter staff conversation)
 
-# Tools you have access to 
+# Tools you have access to
+
+- [Private Twitter Conversation](#private-twitter-conversation)
+- [Buttons and forms to add and edit information in the database](#buttons-and-forms-to-add-and-edit-information-in-the-database)
+- [GitHub](#github)
+- [Reports](#reports)
+- [Tweetdeck](#tweetdeck)
+- [Disqus Administration](#disqus-administration)
+- [Special Assignees](#special-assignees)
 
 ### Private Twitter Conversation
 
@@ -57,7 +65,7 @@ Bug trackers (where you can see all the issues):
  - Reply to tweets
  - Reply to DMs
 
-# Disqus Administration
+### Disqus Administration
 
 To manage reported comments.
 
@@ -80,11 +88,16 @@ We want to give our users convenient options to contact us, so one staff member 
 - So make it a habit to do it when you wake up or right when you come back from work / school :)
 - If for some reason, you can't do it one day, tell the rest of the team on the Twitter conversation
 
+- [Moderate + Interact with users](#moderate--interact-with-users)
+- [Tweet something cool or cute](#tweet-something-cool-or-cute)
+- [Read and take care of reports](#read-and-take-care-of-reports)
+- [Keep yourself updated with the latest news about the game](#keep-yourself-updated-with-the-latest-news-about-the-game)
+
 ### Moderate + Interact with users
 
 Users have lots of ways to interact with us so we want to make sure that we read everything: to reply to their questions and comments, help them, just interact with them or moderate any inappropriate content (when we can).
 
-##### Where do I check messages?
+### Where do I check messages?
 
 - Go through [[your columns on Tweetdeck|Configure Tweetdeck]] _(Search, DMs, mentions)_ and read all the tweets you didn't read already
 - Go through the activities:
@@ -95,7 +108,7 @@ Users have lots of ways to interact with us so we want to make sure that we read
  - Cinderella Producers doesn't have a page like that yet, but try to read comments on activities and report the ones that are inappropriate
 - Once in a while, try to also search on other social media like [Reddit](http://reddit.com), [Facebook](http://facebook.com), [Tumblr](http://tumblr.com/), [vk](http://vk.com), you name it.
 
-##### How do I reply to messages?
+### How do I reply to messages?
 
 ##### If it's a good comment
 
