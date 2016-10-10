@@ -1,4 +1,4 @@
-Delete all the cdefaulr columns before adding the following columns.
+Delete all the default columns before adding the following columns.
 
 # School Idol Tomodachi
 
