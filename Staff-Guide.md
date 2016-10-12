@@ -163,6 +163,10 @@ _It helps standardize the answers, make them more complete, and help us save tim
 - If it is, do the same things than for bug reports
 - If it's not, explain to the person who asked for it why it's not a good idea and thank them for their suggestion!
 
+##### If it's about donations/money, technical things you don't understand or personal problems that you can't fix with staff permissions
+
+Send a DM to @db0company asking her to reply to the message herself.
+
 ### Tweet something cool or cute
 
 ##### Tweets guidelines
