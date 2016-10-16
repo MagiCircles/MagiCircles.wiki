@@ -3,13 +3,13 @@ Our website is made by fans for fans. It's important for us to stay community-dr
 # Basic requirements
 
 - Previous experience as an admin, moderator, middleman or anything else in the game's community or similar
-- A good knowledge of the and the collections of cards / characters
-- A bit of time to spend being a staff every week
+- A good knowledge of the collections of cards / characters
+- A bit of time to spend being a staff every day
 - A Twitter that accepts direct messages that you read on a daily basis
 - A serious sense of responsibility: never leave for weeks without telling us
 - A profile on the website
 - Good English writing skills (mostly informal/friendly, but spell/grammar checked)
-- Positivity, optimism: the community is full of love and joy and we want to keep it that way, so that's a big part of the staff's jobs!
+- Positivity, optimism: the community is full of love and joy and we want to keep it that way, so that's a big part of the staff's job!
 
 # What you'll do as a staff
 
