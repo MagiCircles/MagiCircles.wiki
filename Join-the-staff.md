@@ -13,6 +13,8 @@ Our website is made by fans for fans. It's important for us to stay community-dr
 
 # What you'll do as a staff
 
+We are a flat organization, there's no hierarchy. All staff members are at the same level and have the same responsibilities.
+
 - Manage the website in its entirety, be the face of the website
 - Communicate about and promote the website on social media
 - Keep the database up-to-date
