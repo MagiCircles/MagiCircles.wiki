@@ -1,138 +1,145 @@
 Eligible games must be:
-_ mobile apps (Android/iOs)
-_ Rhythm game AND/OR collectible, preferably both
-_ 10 000+ downloads
+- mobile apps (Android/iOs)
+- Rhythm game AND/OR collectible, preferably both
+- 10 000+ downloads
 
-Step 1. Join or start a team
+# Step 1. Join or start a team
 
-Our teams work with Twitter group conversations or Discord chats. Send a DM to @schoolidolu with the following info:
+Send a DM to @schoolidolu with the following info:
 
 ```
-Mobile game you’d like to make a new site about:
-Your name:
-Your pronouns:
-Relevant experience:
-Best way to contact you:
-Things you’d like to work on:
+Mobile game you’d like to make a new site about: 
+How you'd like to be called: 
+Your pronouns: 
+Relevant experience: 
+Best way to contact you: 
+Things you’d like to work on: 
+When are you generally available: 
+Google email address for Google Drive: 
 ```
 
 I’ll tell you if a team already exist or if you’re starting it :)
 
-After that, it’s recommended to create a shared Google Document so everybody can work together at the same time.
+It's generally better if you take full responsibility of the project when you start or join a team - all staff members are considered at the same level. However, if you just want to participate and can't take full responsibility, please tell us in advance.
 
-Step 2. Visual identity
+### Team tools
+
+- Our teams work with Twitter group conversations or Discord chats. It generally starts on Twitter and might move to Discord if the team gets bigger and everybody agrees.
+- Create or join a shared Google Document so everybody can work together at the same time.
+
+# Step 2. Visual identity
 
 With the team:
 
-_ Discuss and vote for a name
-  _ It has to be short but unique and easy to remember. We must be able to find it on Google easily, so don’t use words that are too common, or make sure the combination of common words is unique
-_ Search for an available domain name or use a sub domain
-  _ Visit a domain name provider such as gandi.net and search for a domain that matches the name of the site. Domains may cost money, so take that into account when choosing a specific domain.
-  _ You may use a subdomain. Domains available are (replace “something” with whatever you want): `something.schoolido.lu`, `something.fr.gl`, `something.cinderella.pro`, `something.ensta.rs`, `something.db0.company`
-_ Create a logo icon:
-  _ Go to flaticon.com and thenounproject.com and search for an icon that would make a good logo. Feel free to combine multiple icons to create your own logo.
-  _ It has to be flat.
-  _ Resize it to 30x30 and see if it’s still easily recognizable. If it’s not, consider changing to a simpler symbol or making a simpler version (2 different versions).
-  _ Multiple colors are fine, but try to not use a lot of different colors. It also has to be available in all white or all black (making different versions is fine).
-_ Create a full logo:
-  _ Include the logo icon in a full logo with the name of the site.
-  _ It must have a transparent background
-_ Create an illustration:
-  _ Will be used on social media for instance
-  _ Must have an actual background
-  _ Usually it’s just the full logo with a background :)
-_ Pick one dominant color and a secondary color.
-  _ These are going to be used throughout the site for buttons, banners, side bars, etc.
-_ Pick one or 2 fonts:
-   _ For the logo or big titles
-  _ For everywhere else in the site (it may be the same if it’s a simple readable font)
-_ For the main thing that you’d like to be able to collect (example: cards, pokémon), provide a short video (less than 10 seconds) of the game in which you go through the menu that opens your collections and scrolls a little bit.
-_ Provide an image that we’ll use to illustrate an “empty choice”.
-_ (optional) Provide an illustration that will encourage people to donate and help pay for the server (for example the main character making a heart with their hands)
+- **Discuss and vote for a name**
+  - It has to be short but unique and easy to remember. We must be able to find it on Google easily, so don’t use words that are too common, or make sure the combination of common words is unique
+- Search for an available **domain name** or use a sub domain
+  - Visit a domain name provider such as [gandi.net](https://www.gandi.net/) and search for a domain that matches the name of the site. Domains may cost money, so take that into account when choosing a specific domain.
+  - You may use a subdomain, which don't add an extra cost. Domains available are (replace “something” with whatever you want): `something.schoolido.lu`, `something.fr.gl`, `something.cinderella.pro`, `something.ensta.rs`, `something.db0.company`
+- **Create a logo icon**:
+  - Go to [flaticon.com](http://flaticon.com/) and [thenounproject.com](http://thenounproject.com/) and search for an icon that would make a good logo. Feel free to combine multiple icons to create your own logo.
+  - It has to be flat.
+  - Resize it to 30x30 and see if it’s still easily recognizable. If it’s not, consider changing to a simpler symbol or making a simpler version (2 different versions).
+  - Multiple colors are fine, but try to not use a lot of different colors. It also has to be available in all white or all black (making different versions is fine).
+- Create a full logo:
+  - Include the logo icon in a full logo with the name of the site.
+  - It must have a transparent background
+- Create an illustration:
+  - Will be used on social media for instance
+  - Must have an actual background
+  - Usually it’s just the full logo with a background :)
+- Pick one dominant color and a secondary color.
+  - These are going to be used throughout the site for buttons, banners, side bars, etc.
+- Pick one or 2 fonts:
+   - For the logo or big titles
+  - For everywhere else in the site (it may be the same if it’s a simple readable font)
+- For the main thing that you’d like to be able to collect (example: cards, pokémon), provide a short video (less than 10 seconds) of the game in which you go through the menu that opens your collections and scrolls a little bit.
+- Provide an image that we’ll use to illustrate an “empty choice”.
+- (optional) Provide an illustration that will encourage people to donate and help pay for the server (for example the main character making a heart with their hands)
 
-Step 3. Various configurations
+# Step 3. Various configurations
 
 With the team, discuss and provide the following info:
 
 ```
-_ A slogan visible on the homepage (optional, default will be “The SuperGame Database & Community” with SuperGame being replaced with the name of the game)
-_ Full description of the site (optional, default will be the one you see when you click about on cinderella producers)
-_ List of hashtags used on Twitter when people talk about the game
-_ An illustration of the game (used in the “about the game” section)
-_ A short description of the game (used in the “about the game” section)
-_ A link to the official site of the game
-_ Give names to the different levels of donators. See http://patreon.com/db0company for the lists we use for the other sites
-_ Give a list of tags we will use on activities (example: idol, song, fan-made, achievement, community, comedy, unrelated, nsfw, …)
-_ A call to action (will be used on the homepage to encourage people to join the site. By default, it’s “Join the community”)
+- A slogan visible on the homepage (optional, default will be “The SuperGame Database & Community” with SuperGame being replaced with the name of the game)
+- Full description of the site (optional, default will be the one you see when you click about on cinderella producers)
+- List of hashtags used on Twitter when people talk about the game
+- An illustration of the game (used in the “about the game” section)
+- A short description of the game (used in the “about the game” section)
+- A link to the official site of the game
+- Give names to the different levels of donators. See http://patreon.com/db0company for the lists we use for the other sites
+- Give a list of tags we will use on activities (example: idol, song, fan-made, achievement, community, comedy, unrelated, nsfw, …)
+- A call to action (will be used on the homepage to encourage people to join the site. By default, it’s “Join the community”)
 
 ```
 
-Step 3. Available collections
+# Step 3. Available collections
 
-_ Think about what’s collectible or listable in the game. For example: idols, cards, songs.
-_ Keep it simple at first and focus on what’s more important. We may add more in the future, but for the first version, we want to get started with the minimum.
-_ Write down the list of “collections”
+- Think about what’s collectible or listable in the game. For example: idols, cards, songs.
+- Keep it simple at first and focus on what’s more important. We may add more in the future, but for the first version, we want to get started with the minimum.
+- Write down the list of “collections”
 
-Step 4. Customizable profiles
+# Step 4. Customizable profiles
 
-_ Is there such a thing as a “favorite character” in your game? If so:
-  _ How would you call them? example: “Favorite Pokémon” / “Favorite performer”
-  _ Favorite characters are shown on the top of the profile
-  _ Do they have an image? It will be used on the top of the profile + on the map
-_ Is there such a thing as a “color” in your game? For example, in School Idol Festival, we have attributes: All/Smile/Cool/Pure
-  _ If so, provide a list of name, color code and background images (optional, see cinderella.pro for instance uses background images but school idol tomodachi doesn’t)
-  _ Should the names of the colors be translated in different languages or are they always the same?
+- Is there such a thing as a “favorite character” in your game? If so:
+  - How would you call them? example: “Favorite Pokémon” / “Favorite performer”
+  - Favorite characters are shown on the top of the profile
+  - Do they have an image? It will be used on the top of the profile + on the map
+- Is there such a thing as a “color” in your game? For example, in School Idol Festival, we have attributes: All/Smile/Cool/Pure
+  - If so, provide a list of name, color code and background images (optional, see cinderella.pro for instance uses background images but school idol tomodachi doesn’t)
+  - Should the names of the colors be translated in different languages or are they always the same?
 
-Step 5. Database
+# Step 5. Database
 
 For each of the collections you listed in step 3, list the information you would like to save with the name of the information and the type.
 
 *Note: If you’re not afraid of writing code, you can skip this step and write the database in Django. Here’s how it should look like: [link]() and here’s the documentation: [link]()*
 
 Available types are:
-_ number
-_ text
-_ long text
-_ yes / no
-_ other collection (including User and Account)
-_ list of other collection (add a significant loading time, so use only if necessary)
-_ date
-_ date + time
-_ image
+- number
+- text
+- long text
+- yes / no
+- other collection (including User and Account)
+- list of other collection (add a significant loading time, so use only if necessary)
+- date
+- date + time
+- image
 
 Here’s a short example for School Idol Festival:
 
 ```
 Card
-_ id: number (unique)
-_ idol: Idol
-_ rarity: choice between N/R/SR/SSR/UR
-_ attribute: choice between All/Smile/Cool/Pure
-_ hp points: number
-_ image: image
-_ image idolized: image
-_ is promo?: yes / no
+- id: number (unique)
+- idol: Idol
+- rarity: choice between N/R/SR/SSR/UR
+- attribute: choice between All/Smile/Cool/Pure
+- hp points: number
+- image: image
+- image idolized: image
+- is promo?: yes / no
 
 Idol
-_ name (unique): text
-_ japanese name: text
-_ year: number
-_ image: image
+- name (unique): text
+- japanese name: text
+- year: number
+- image: image
 ```
 
-Step 6. Account
+# Step 6. Account
 
 What should be saved in a user’s account?
 
 Here’s a short example for School Idol Festival:
 
 ```
-_ nickname: text
-_ level: number
-_ center card: Card
+- nickname: text
+- level: number
+- center card: Card
 ```
 
-Step 7. What should be collectible in an account?
+# Step 7. What should be collectible in an account?
 
 For instance, for School Idol Festival, it makes sense to have a list of card in an account, but it doesn’t make sense to have a list of idols.
 
@@ -142,15 +149,15 @@ Here’s a short example for School Idol Festival:
 
 ```
 Cards should be collectible with:
-_ max leveled: yes / no
-_ date obtained: date
+- max leveled: yes / no
+- date obtained: date
 
 Songs should be collectible with:
-_ score: number
-_ difficulty: choice of easy / normal / hard / expert / master
+- score: number
+- difficulty: choice of easy / normal / hard / expert / master
 ```
 
-Step 8. Searching through and filtering collections
+# Step 8. Searching through and filtering collections
 
 Collections when displayed may have a side bar that allow users to search of filter the results displayed on the left.
 
@@ -158,30 +165,30 @@ Provide the following info (this is a short example with School Idol Festival):
 
 ```
 Card
-_ When searching, take into account: idol name, rarity
-_ Available filters: rarity, attribute, idol, is promo
+- When searching, take into account: idol name, rarity
+- Available filters: rarity, attribute, idol, is promo
 ```
 
-Step 9. Keep it simple.
+# Step 9. Keep it simple.
 
 Keep in mind that we want to launch the site as soon as possible, with the minimum features. 
 
 # During the development of the site
 
-### Step 1. Create social media accounts
+### # Step 1. Create social media accounts
 
-_ Twitter
-_ Facebook page
-_ Tumblr
-_ Reddit
+- Twitter
+- Facebook page
+- Tumblr
+- Reddit
 
 Once that’s done, ask Deby to synchronize them so we only have to update Twitter and it updates the others.
 
-### Step 2. Start teasing the community
+### # Step 2. Start teasing the community
 
 Post on Twitter screenshots and polls to get feedback from the future community
 
-### Step 3. Announce the development on existing social media, forums and groups
+### # Step 3. Announce the development on existing social media, forums and groups
 
 Search for Facebook groups, sub reddits, forums, Twitter accounts or any other platform about the game. Talk to the admins/moderators and tell them about the website, ask for their opinion. If they authorize it, post to announce the development of the site and link to the Twitter/Facebook/Tumblr. If it’s not possible to post, ask them to post for you.
 
@@ -189,21 +196,21 @@ Search for Facebook groups, sub reddits, forums, Twitter accounts or any other p
 
 Note that the site will start without activities for a few months, and the activities are going to be added later.
 
-### Step 1. Create a profile and give me your username so I can add you as a staff member
-### Step 2. Go to the wiki / help page and write pages to help people get started with the site
-### Step 3. Assign roles
+### # Step 1. Create a profile and give me your username so I can add you as a staff member
+### # Step 2. Go to the wiki / help page and write pages to help people get started with the site
+### # Step 3. Assign roles
 
-_ Growth Manager (will make sure the site has a big presence on existing social media, forums and groups and keeps getting new users every single day)
-_ Twitter Community Manager (will write 2-3+ tweets a day to maintain an active social media presence)
-_ Database Maintainer (will update our site the minute something gets released in the game to make sure everything stays up to date)
-_ Activities Moderator (will go through all activities everyday and report offensive or inappropriate ones)
-_ Decisive Moderator (will go through reports and make the decision to ignore, edit or delete what has been reported)
-_ Facebook Contact (will reply to private messages on Facebook when people contact us)
-_ Reddit Contact (will reply to private messages on Reddit when people contact us)
-_ Email Contact (will reply to emails when people contact us)
+- Growth Manager (will make sure the site has a big presence on existing social media, forums and groups and keeps getting new users every single day)
+- Twitter Community Manager (will write 2-3+ tweets a day to maintain an active social media presence)
+- Database Maintainer (will update our site the minute something gets released in the game to make sure everything stays up to date)
+- Activities Moderator (will go through all activities everyday and report offensive or inappropriate ones)
+- Decisive Moderator (will go through reports and make the decision to ignore, edit or delete what has been reported)
+- Facebook Contact (will reply to private messages on Facebook when people contact us)
+- Reddit Contact (will reply to private messages on Reddit when people contact us)
+- Email Contact (will reply to emails when people contact us)
 
 
-### Step 4. Announce the launch!
+### # Step 4. Announce the launch!
 
 Make it big. Organize a contest or a giveaway. Do something memorable.
 
