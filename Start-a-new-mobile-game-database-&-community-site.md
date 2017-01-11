@@ -41,6 +41,9 @@ With the team:
   - It has to be flat.
   - Resize it to 30x30 and see if it’s still easily recognizable. If it’s not, consider changing to a simpler symbol or making a simpler version (2 different versions).
   - Multiple colors are fine, but try to not use a lot of different colors. It also has to be available in all white or all black (making different versions is fine).
+
+
+
 - Create a full logo:
   - Include the logo icon in a full logo with the name of the site.
   - It must have a transparent background
