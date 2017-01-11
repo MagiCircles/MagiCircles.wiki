@@ -15,6 +15,8 @@ Jump to sections:
 
 ## Disclaimer
 
+This guide assumes that you're familiar with our sites: [School Idol Tomodachi](http://schoolido.lu/), [Cinderella Producers](http://cinderella.pro/), [Stardust Run](http://stardust.run/) and [fr.gl](http://fr.gl/).
+
 This part will ask you and the team for a lot of very specific and detailed information. Of course these can be changed afterwards, but keep in mind that it might mean re-coding and re-making a lot of things if it happens. For this reason, it's crucial that you take the time to do this right. Don't rush things. Ask the team for their opinion, check, check and re-check. Make sure everything makes sense. Work in teams on the same thing using Google Documents to collaborate. It can take weeks or even months before the development can even start, but that's fine. It's better to take more time and make a great site than rush things and fail to get users.
 
 ## Step 1. Join or start a team
@@ -105,15 +107,20 @@ With the team:
 
 With the team, discuss and provide the following info:
 
-- A slogan visible on the homepage (optional, default will be “The SuperGame Database & Community” with SuperGame being replaced with the name of the game)
+- A slogan visible on the homepage (optional) Default will be:
+
+>  “The SuperGame Database & Community”
+
+  with `SuperGame` being replaced with the name of the game
+
 - Full description of the site (optional) Default will be:
 
 > {site} provides an extended database of information about the game {game} and allows you to keep track of your progress in the game. You can create and customize your very own profile to share your progress and your collection to all your friends. You can also meet other players like you with the social network: read what the others are doing and share your adventures with the community. Comment, like and follow the other players to grow your network. Find players near you with the global map of all the players. And much more!
 
 - List of hashtags used on Twitter when people talk about the game
- - Cinderella Producers: #imas #deresute #デレステ
- - Stardust Run: #PokemonGO
- - School Idol Tomodachi: #LLSIF #LoveLive #スクフェス
+ - Cinderella Producers: `#imas #deresute #デレステ`
+ - Stardust Run: `#PokemonGO`
+ - School Idol Tomodachi: `#LLSIF #LoveLive #スクフェス`
 - An illustration of the game (used in the “about the game” section)
 
 ![Example of game illustrations](http://i.imgur.com/eVBDKfy.png)
@@ -128,9 +135,20 @@ With the team, discuss and provide the following info:
 > THE iDOLM@STER Cinderella Girls: Starlight Stage is a spin-off free-to-play rhythm game released for mobile devices.
 
 - A link to the official site of the game
-- Give names to the different levels of donators. See http://patreon.com/db0company for the lists we use for the other sites
+- Give names to the different levels of donators. See [our global fundraiser](http://patreon.com/db0company) for the lists we use for the other sites (scroll to `Special status`)
+
+```
+$10 or more: 
+$50 or more: 
+$100 or more: 
+$500 or more: 
+$800 or more: 
+```
+
 - Give a list of tags we will use on activities (example: idol, song, fan-made, achievement, community, comedy, unrelated, nsfw, …)
-- A call to action (will be used on the homepage to encourage people to join the site. By default, it’s “Join the community”)
+- A call to action (will be used on the homepage to encourage people to join the site) Default will be:
+
+> Join the community
 
 ## Step 3. Available collections
 
