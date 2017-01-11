@@ -294,3 +294,5 @@ Note that the site will start without activities for a few months, and the activ
 Make it big. Organize a contest or a giveaway. Do something memorable.
 
 # After the launch
+
+Read [the Staff Guide](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Staff-Guide).
