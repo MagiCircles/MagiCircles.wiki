@@ -13,6 +13,10 @@ Jump to sections:
 
 # Before the development can start
 
+## Disclaimer
+
+This part will ask you and the team for a lot of very specific and detailed information. Of course these can be changed afterwards, but keep in mind that it might mean re-coding and re-making a lot of things if it happens. For this reason, it's crucial that you take the time to do this right. Don't rush things. Ask the team for their opinion, check, check and re-check. Make sure everything makes sense. Work in teams on the same thing using Google Documents to collaborate. It can take weeks or even months before the development can even start, but that's fine :)
+
 ## Step 1. Join or start a team
 
 Send a DM to @schoolidolu with the following info:
@@ -102,7 +106,10 @@ With the team:
 With the team, discuss and provide the following info:
 
 - A slogan visible on the homepage (optional, default will be “The SuperGame Database & Community” with SuperGame being replaced with the name of the game)
-- Full description of the site (optional, default will be: {site} provides an extended database of information about the game {game} and allows you to keep track of your progress in the game. You can create and customize your very own profile to share your progress and your collection to all your friends. You can also meet other players like you with the social network: read what the others are doing and share your adventures with the community. Comment, like and follow the other players to grow your network. Find players near you with the global map of all the players. And much more!)
+- Full description of the site (optional) Default will be:
+
+> {site} provides an extended database of information about the game {game} and allows you to keep track of your progress in the game. You can create and customize your very own profile to share your progress and your collection to all your friends. You can also meet other players like you with the social network: read what the others are doing and share your adventures with the community. Comment, like and follow the other players to grow your network. Find players near you with the global map of all the players. And much more!
+
 - List of hashtags used on Twitter when people talk about the game
  - Cinderella Producers: #imas #deresute #デレステ
  - Stardust Run: #PokemonGO
@@ -256,6 +263,8 @@ Note that the site will start without activities for a few months, and the activ
 ## Step 1. Create a profile and give me your username so I can add you as a staff member
 ## Step 2. Go to the wiki / help page and write pages to help people get started with the site
 ## Step 3. Assign roles
+
+One person can have multiple roles, multiple persons can do the same role.
 
 - **Growth Manager**
 
