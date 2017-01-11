@@ -5,6 +5,14 @@ Eligible games must be:
 - Rhythm game AND/OR collectible, preferably both
 - 10 000+ downloads
 
+Jump to sections:
+- [Before the development can start](#before-the-development-can-start)
+- [During the development of the site](#during-the-development-of-the-site)
+- [Once the website is ready to launch](#once-the-website-is-ready-to-launch)
+- [After the launch](#after-the-launch)
+
+# Before the development can start
+
 ## Step 1. Join or start a team
 
 Send a DM to @schoolidolu with the following info:
@@ -241,7 +249,7 @@ Post on Twitter screenshots and polls to get feedback from the future community
 
 Search for Facebook groups, sub reddits, forums, Twitter accounts or any other platform about the game. Talk to the admins/moderators and tell them about the website, ask for their opinion. If they authorize it, post to announce the development of the site and link to the Twitter/Facebook/Tumblr. If it’s not possible to post, ask them to post for you.
 
-# Once the website is ready
+# Once the website is ready to launch
 
 Note that the site will start without activities for a few months, and the activities are going to be added later.
 
@@ -250,22 +258,39 @@ Note that the site will start without activities for a few months, and the activ
 ## Step 3. Assign roles
 
 - **Growth Manager**
+
   will make sure the site has a big presence on existing social media, forums and groups and keeps getting new users every single day
+
 - **Twitter Community Manager**
+
   will write 2-3+ tweets a day to maintain an active social media presence
+
 - **Database Maintainer**
+
   will update our site the minute something gets released in the game to make sure everything stays up to date
+
 - **Activities Moderator**
+
   will go through all activities everyday and report offensive or inappropriate ones
+
 - **Decisive Moderator**
+
   will go through reports and make the decision to ignore, edit or delete what has been reported
+
 - **Facebook Contact**
+
   will reply to private messages on Facebook when people contact us
+
 - **Reddit Contact**
+
   will reply to private messages on Reddit when people contact us
+
 - **Email Contact**
+
   will reply to emails when people contact us
 
 ## Step 4. Announce the launch!
 
 Make it big. Organize a contest or a giveaway. Do something memorable.
+
+# After the launch
