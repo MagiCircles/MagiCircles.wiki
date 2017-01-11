@@ -24,6 +24,8 @@ I’ll tell you if a team already exist or if you’re starting it :)
 
 It's generally better if you take full responsibility of the project when you start or join a team - all staff members are considered at the same level. However, if you just want to participate and can't take full responsibility, please tell us in advance.
 
+You may want to read [this guide](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Staff-Guide) to learn more about how staff teams work together.
+
 ### Team tools
 
 - Our teams work with Twitter group conversations or Discord chats. It generally starts on Twitter and might move to Discord if the team gets bigger and everybody agrees.
@@ -91,18 +93,29 @@ With the team:
 
 With the team, discuss and provide the following info:
 
-```
 - A slogan visible on the homepage (optional, default will be “The SuperGame Database & Community” with SuperGame being replaced with the name of the game)
-- Full description of the site (optional, default will be the one you see when you click about on cinderella producers)
+- Full description of the site (optional, default will be: {site} provides an extended database of information about the game {game} and allows you to keep track of your progress in the game. You can create and customize your very own profile to share your progress and your collection to all your friends. You can also meet other players like you with the social network: read what the others are doing and share your adventures with the community. Comment, like and follow the other players to grow your network. Find players near you with the global map of all the players. And much more!)
 - List of hashtags used on Twitter when people talk about the game
+ - Cinderella Producers: #imas #deresute #デレステ
+ - Stardust Run: #PokemonGO
+ - School Idol Tomodachi: #LLSIF #LoveLive #スクフェス
 - An illustration of the game (used in the “about the game” section)
+
+![Example of game illustrations](http://i.imgur.com/eVBDKfy.png)
+
 - A short description of the game (used in the “about the game” section)
+ - Stardust Run:
+
+> Pokémon Go is a free-to-play, location-based augmented reality game developed and published by Niantic for iOS and Android devices.
+
+ - Cinderella Producers:
+
+> THE iDOLM@STER Cinderella Girls: Starlight Stage is a spin-off free-to-play rhythm game released for mobile devices.
+
 - A link to the official site of the game
 - Give names to the different levels of donators. See http://patreon.com/db0company for the lists we use for the other sites
 - Give a list of tags we will use on activities (example: idol, song, fan-made, achievement, community, comedy, unrelated, nsfw, …)
 - A call to action (will be used on the homepage to encourage people to join the site. By default, it’s “Join the community”)
-
-```
 
 # Step 3. Available collections
 
@@ -116,7 +129,7 @@ With the team, discuss and provide the following info:
   - How would you call them? example: “Favorite Pokémon” / “Favorite performer”
   - Favorite characters are shown on the top of the profile
   - Do they have an image? It will be used on the top of the profile + on the map
-- Is there such a thing as a “color” in your game? For example, in School Idol Festival, we have attributes: All/Smile/Cool/Pure
+- Is there such a thing as a “color” in your game? For example, in School Idol Festival, we have attributes: All/Smile/Cool/Pure. Stardust Run doesn't use colors.
   - If so, provide a list of name, color code and background images (optional, see cinderella.pro for instance uses background images but school idol tomodachi doesn’t)
   - Should the names of the colors be translated in different languages or are they always the same?
 
@@ -124,7 +137,7 @@ With the team, discuss and provide the following info:
 
 For each of the collections you listed in step 3, list the information you would like to save with the name of the information and the type.
 
-*Note: If you’re not afraid of writing code, you can skip this step and write the database in Django. Here’s how it should look like: [link]() and here’s the documentation: [link]()*
+*Note: If you’re not afraid of writing code, you can skip this step and write the database in Django. Here’s how it should look like: [link](https://github.com/SchoolIdolTomodachi/StardustRun/blob/master/stardustrun/models.py) and here’s the documentation: [link](https://docs.djangoproject.com/en/1.10/topics/db/models/). This saves Deby a shitton of time.*
 
 Available types are:
 - number
@@ -137,22 +150,28 @@ Available types are:
 - date + time
 - image
 
+Specify when it's:
+- unique
+- required
+- if not required, what's the default value
+- if you don't specify a default value and it's not required, it will be empty by default
+
 Here’s a short example for School Idol Festival:
 
 ```
 Card
-- id: number (unique)
-- idol: Idol
-- rarity: choice between N/R/SR/SSR/UR
-- attribute: choice between All/Smile/Cool/Pure
+- id: number (unique, required)
+- idol: Idol (required)
+- rarity: choice between N/R/SR/SSR/UR (required)
+- attribute: choice between All/Smile/Cool/Pure (required)
 - hp points: number
 - image: image
 - image idolized: image
-- is promo?: yes / no
+- is promo?: yes / no (default: no)
 
 Idol
-- name (unique): text
-- japanese name: text
+- name (unique, required): text
+- Japanese name: text
 - year: number
 - image: image
 ```
