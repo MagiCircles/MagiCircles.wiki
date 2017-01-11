@@ -17,6 +17,8 @@ Jump to sections:
 
 This guide assumes that you're familiar with our sites: [School Idol Tomodachi](http://schoolido.lu/), [Cinderella Producers](http://cinderella.pro/), [Stardust Run](http://stardust.run/) and [fr.gl](http://fr.gl/).
 
+You DON'T need to be a developer nor understand any programming concept to join or start a team.
+
 This part will ask you and the team for a lot of very specific and detailed information. Of course these can be changed afterwards, but keep in mind that it might mean re-coding and re-making a lot of things if it happens. For this reason, it's crucial that you take the time to do this right. Don't rush things. Ask the team for their opinion, check, check and re-check. Make sure everything makes sense. Work in teams on the same thing using Google Documents to collaborate. It can take weeks or even months before the development can even start, but that's fine. It's better to take more time and make a great site than rush things and fail to get users.
 
 ## Step 1. Join or start a team
