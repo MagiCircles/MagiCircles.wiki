@@ -1,3 +1,5 @@
+Have you ever wondered: "it would be nice to have a School Idol Tomodachi but for XXX game"? We can do that together! If you're interested, this guide will help you go through the steps to start your own site about your favorite game.
+
 Eligible games must be:
 - mobile apps (Android/iOs)
 - Rhythm game AND/OR collectible, preferably both
