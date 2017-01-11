@@ -24,7 +24,7 @@ Your pronouns:
 Relevant experience: 
 Best way to contact you: 
 Things you’d like to work on: 
-When are you generally available: 
+When are you generally available + timezone + how long: 
 Google email address for Google Drive: 
 ```
 
