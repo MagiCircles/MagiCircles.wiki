@@ -42,15 +42,21 @@ With the team:
   - Resize it to 30x30 and see if it’s still easily recognizable. If it’s not, consider changing to a simpler symbol or making a simpler version (2 different versions).
   - Multiple colors are fine, but try to not use a lot of different colors. It also has to be available in all white or all black (making different versions is fine).
 
-
+![Example of icons](http://i.imgur.com/CIbw74c.jpg)
 
 - Create a full logo:
   - Include the logo icon in a full logo with the name of the site.
   - It must have a transparent background
+
+![Example of full logos](http://i.imgur.com/KTvryhy.jpg)
+
 - Create an illustration:
   - Will be used on social media for instance
   - Must have an actual background
   - Usually it’s just the full logo with a background :)
+
+![Example of illustrations](http://i.imgur.com/SLlNFhV.jpg)
+
 - Pick one dominant color and a secondary color.
   - These are going to be used throughout the site for buttons, banners, side bars, etc.
 - Pick one or 2 fonts:
