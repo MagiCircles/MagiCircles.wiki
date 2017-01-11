@@ -59,12 +59,31 @@ With the team:
 
 - Pick one dominant color and a secondary color.
   - These are going to be used throughout the site for buttons, banners, side bars, etc.
+
+![Example of colors](http://i.imgur.com/NOFcpC9.jpg)
+![Where are the colors used](http://i.imgur.com/MzHCLEr.png)
+
 - Pick one or 2 fonts:
-   - For the logo or big titles
-  - For everywhere else in the site (it may be the same if it’s a simple readable font)
-- For the main thing that you’d like to be able to collect (example: cards, pokémon), provide a short video (less than 10 seconds) of the game in which you go through the menu that opens your collections and scrolls a little bit.
+ - For the logo or big titles
+ - For everywhere else in the site (it may be the same if it’s a simple readable font)
+ - Make sure the fonts can be used for our site. Read the copyrights.
+
+![Font examples](http://i.imgur.com/ue3edz6.jpg)
+
+- For the main thing that you’d like to be able to collect (example: cards, pokémon), provide a short video (less than 10 seconds) of the game in which you go through the menu that opens your collections and scrolls a little bit. Also provide an image that will be displayed when the video is not loaded yet.
+ - Example: Stardust Run - [video](http://i.stardust.run/static/img/demo.mp4) - [image](http://i.stardust.run/static/img/demo.png)
+ - Example: Cinderella Producers - [video](https://www.youtube.com/watch?v=V762DS1V4Ys) - [image](http://i.imgur.com/amFaQnD.png)
+ - Example: School Idol Tomodachi - [video](http://i.schoolido.lu/static/OrderByRarity.mp4) - [image](http://i.schoolido.lu/static/OrderByRarity.png)
+
+![Example of demo images](http://i.imgur.com/8uAcOQd.png)
+
 - Provide an image that we’ll use to illustrate an “empty choice”.
+
+![Example of empty images](http://i.imgur.com/oUAXjdn.png)
+
 - (optional) Provide an illustration that will encourage people to donate and help pay for the server (for example the main character making a heart with their hands)
+
+![Example of donation illustrations](http://i.imgur.com/cAs2FXO.png)
 
 # Step 3. Various configurations
 
