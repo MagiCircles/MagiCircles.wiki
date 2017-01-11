@@ -5,7 +5,7 @@ Eligible games must be:
 - Rhythm game AND/OR collectible, preferably both
 - 10 000+ downloads
 
-# Step 1. Join or start a team
+## Step 1. Join or start a team
 
 Send a DM to @schoolidolu with the following info:
 
@@ -31,7 +31,7 @@ You may want to read [this guide](https://github.com/SchoolIdolTomodachi/MagiCir
 - Our teams work with Twitter group conversations or Discord chats. It generally starts on Twitter and might move to Discord if the team gets bigger and everybody agrees.
 - Create or join a shared Google Document so everybody can work together at the same time.
 
-# Step 2. Visual identity
+## Step 2. Visual identity
 
 With the team:
 
@@ -89,7 +89,7 @@ With the team:
 
 ![Example of donation illustrations](http://i.imgur.com/cAs2FXO.png)
 
-# Step 3. Various configurations
+## Step 3. Various configurations
 
 With the team, discuss and provide the following info:
 
@@ -117,13 +117,13 @@ With the team, discuss and provide the following info:
 - Give a list of tags we will use on activities (example: idol, song, fan-made, achievement, community, comedy, unrelated, nsfw, …)
 - A call to action (will be used on the homepage to encourage people to join the site. By default, it’s “Join the community”)
 
-# Step 3. Available collections
+## Step 3. Available collections
 
 - Think about what’s collectible or listable in the game. For example: idols, cards, songs.
 - Keep it simple at first and focus on what’s more important. We may add more in the future, but for the first version, we want to get started with the minimum.
 - Write down the list of “collections”
 
-# Step 4. Customizable profiles
+## Step 4. Customizable profiles
 
 - Is there such a thing as a “favorite character” in your game? If so:
   - How would you call them? example: “Favorite Pokémon” / “Favorite performer”
@@ -133,7 +133,7 @@ With the team, discuss and provide the following info:
   - If so, provide a list of name, color code and background images (optional, see cinderella.pro for instance uses background images but school idol tomodachi doesn’t)
   - Should the names of the colors be translated in different languages or are they always the same?
 
-# Step 5. Database
+## Step 5. Database
 
 For each of the collections you listed in step 3, list the information you would like to save with the name of the information and the type.
 
@@ -176,7 +176,7 @@ Idol
 - image: image
 ```
 
-# Step 6. Account
+## Step 6. Account
 
 What should be saved in a user’s account?
 
@@ -188,7 +188,7 @@ Here’s a short example for School Idol Festival:
 - center card: Card
 ```
 
-# Step 7. What should be collectible in an account?
+## Step 7. What should be collectible in an account?
 
 For instance, for School Idol Festival, it makes sense to have a list of card in an account, but it doesn’t make sense to have a list of idols.
 
@@ -206,7 +206,7 @@ Songs should be collectible with:
 - difficulty: choice of easy / normal / hard / expert / master
 ```
 
-# Step 8. Searching through and filtering collections
+## Step 8. Searching through and filtering collections
 
 Collections when displayed may have a side bar that allow users to search of filter the results displayed on the left.
 
@@ -218,26 +218,26 @@ Card
 - Available filters: rarity, attribute, idol, is promo
 ```
 
-# Step 9. Keep it simple.
+## Step 9. Keep it simple.
 
 Keep in mind that we want to launch the site as soon as possible, with the minimum features. 
 
 # During the development of the site
 
-### # Step 1. Create social media accounts
+## Step 1. Create social media accounts
 
 - Twitter
 - Facebook page
 - Tumblr
 - Reddit
 
-Once that’s done, ask Deby to synchronize them so we only have to update Twitter and it updates the others.
+Once that’s done, ask Deby to synchronize them so we only have to update Twitter and it updates the Facebook and Tumblr. If one team member wants to take care of updating them manually, that's also fine, but it shouldn't be the priority.
 
-### # Step 2. Start teasing the community
+## Step 2. Start teasing the community
 
 Post on Twitter screenshots and polls to get feedback from the future community
 
-### # Step 3. Announce the development on existing social media, forums and groups
+## Step 3. Announce the development on existing social media, forums and groups
 
 Search for Facebook groups, sub reddits, forums, Twitter accounts or any other platform about the game. Talk to the admins/moderators and tell them about the website, ask for their opinion. If they authorize it, post to announce the development of the site and link to the Twitter/Facebook/Tumblr. If it’s not possible to post, ask them to post for you.
 
@@ -245,23 +245,27 @@ Search for Facebook groups, sub reddits, forums, Twitter accounts or any other p
 
 Note that the site will start without activities for a few months, and the activities are going to be added later.
 
-### # Step 1. Create a profile and give me your username so I can add you as a staff member
-### # Step 2. Go to the wiki / help page and write pages to help people get started with the site
-### # Step 3. Assign roles
+## Step 1. Create a profile and give me your username so I can add you as a staff member
+## Step 2. Go to the wiki / help page and write pages to help people get started with the site
+## Step 3. Assign roles
 
-- Growth Manager (will make sure the site has a big presence on existing social media, forums and groups and keeps getting new users every single day)
-- Twitter Community Manager (will write 2-3+ tweets a day to maintain an active social media presence)
-- Database Maintainer (will update our site the minute something gets released in the game to make sure everything stays up to date)
-- Activities Moderator (will go through all activities everyday and report offensive or inappropriate ones)
-- Decisive Moderator (will go through reports and make the decision to ignore, edit or delete what has been reported)
-- Facebook Contact (will reply to private messages on Facebook when people contact us)
-- Reddit Contact (will reply to private messages on Reddit when people contact us)
-- Email Contact (will reply to emails when people contact us)
+- **Growth Manager**
+  will make sure the site has a big presence on existing social media, forums and groups and keeps getting new users every single day
+- **Twitter Community Manager**
+  will write 2-3+ tweets a day to maintain an active social media presence
+- **Database Maintainer**
+  will update our site the minute something gets released in the game to make sure everything stays up to date
+- **Activities Moderator**
+  will go through all activities everyday and report offensive or inappropriate ones
+- **Decisive Moderator**
+  will go through reports and make the decision to ignore, edit or delete what has been reported
+- **Facebook Contact**
+  will reply to private messages on Facebook when people contact us
+- **Reddit Contact**
+  will reply to private messages on Reddit when people contact us
+- **Email Contact**
+  will reply to emails when people contact us
 
-
-### # Step 4. Announce the launch!
+## Step 4. Announce the launch!
 
 Make it big. Organize a contest or a giveaway. Do something memorable.
-
-
-
