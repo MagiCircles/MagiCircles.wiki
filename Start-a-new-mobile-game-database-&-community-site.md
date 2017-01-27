@@ -32,6 +32,8 @@ I’ll tell you if a team already exist or if you’re starting it :)
 
 It's generally better if you take full responsibility of the project when you start or join a team - all staff members are considered at the same level. However, if you just want to participate and can't take full responsibility, please tell us in advance.
 
+If you think other people who are active in the existing community around the game could be interested in joining the project, please ask them! The more we are the merrier!
+
 You may want to read [this guide](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Staff-Guide) to learn more about how staff teams work together.
 
 ### Team tools
