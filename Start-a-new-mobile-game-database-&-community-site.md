@@ -16,7 +16,7 @@ Jump to sections:
 ## Step 1. Join or start a team
 
 
-#### [Click here to fill the form to join or start a team](https://goo.gl/forms/EDS5mAZ0eevGlpF82)
+### [Click here to fill the form to join or start a team](https://goo.gl/forms/EDS5mAZ0eevGlpF82)
 
 If you think other people who are active in the existing community around the game could be interested in joining the project, please ask them! The more we are the merrier!
 
