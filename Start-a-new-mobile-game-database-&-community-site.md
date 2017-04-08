@@ -15,30 +15,14 @@ Jump to sections:
 
 ## Step 1. Join or start a team
 
-Send a DM to @schoolidolu with the following info:
 
-```
-Mobile game you’d like to make a new site about: 
-How you'd like to be called: 
-Your pronouns: 
-Relevant experience: 
-Best way to contact you: 
-Things you’d like to work on: 
-When are you generally available + timezone + how long: 
-Google email address for Google Drive: 
-```
-
-I’ll tell you if a team already exist or if you’re starting it :)
-
-It's generally better if you take full responsibility of the project when you start or join a team - all staff members are considered at the same level. However, if you just want to participate and can't take full responsibility, please tell us in advance.
+#### [Click here to fill the form to join or start a team](https://goo.gl/forms/EDS5mAZ0eevGlpF82)
 
 If you think other people who are active in the existing community around the game could be interested in joining the project, please ask them! The more we are the merrier!
 
-You may want to read [this guide](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Staff-Guide) to learn more about how staff teams work together.
-
 ### Team tools
 
-- Our teams work with Twitter group conversations or Discord chats. It generally starts on Twitter and might move to Discord if the team gets bigger and everybody agrees.
+- Our teams all work on the same Discord server, with a private discussion for each website and some shared channels.
 - Create or join a shared Google Document so everybody can work together at the same time.
 
 ## Disclaimer
