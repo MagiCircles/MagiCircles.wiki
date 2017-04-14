@@ -15,6 +15,8 @@ If no artists or graphic designers are available, the rest of the staff team wil
 1. In the `#meta` channel, say "designer" or "artist" or "designer and artist".
 1. The admins will add you to the respective private groups.
 
+***
+
 ### Is this a paid job?
 
 All our administrators, staff members, artists, designers and translators are **volunteers**.
