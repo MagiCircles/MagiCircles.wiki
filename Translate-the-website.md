@@ -5,7 +5,7 @@
 1. In the `#meta` channel, say "translator".
 1. The admins will add you to the respective private groups.
 1. Once you get access to the private group(s), introduce yourself and the languages you can speak. The team(s) will be very happy to have you on board ^_^
-1. Start working on translations! **[Open translation tool](https://poeditor.com/join/project/h6kGEpdnmM)**
+1. Start working on translations: **[Open the translation tool](https://poeditor.com/join/project/h6kGEpdnmM)**~
 
 Thank you so much for your help!
 
