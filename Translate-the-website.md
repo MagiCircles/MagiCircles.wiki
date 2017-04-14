@@ -1,13 +1,19 @@
+## How to join the team?
+
+1. [Click here](discord.gg/MTjNFpG) to join our discord server.
+1. If you're not already in, go to the `#meta` channel.
+1. In the `#meta` channel, say "translator".
+1. The admins will add you to the respective private groups.
+1. Once you get access to the private group(s), introduce yourself and the languages you can speak. The team(s) will be very happy to have you on board ^_^
+1. Start working on translations! **[Open translation tool](https://poeditor.com/join/project/h6kGEpdnmM)**
+
 Thank you so much for your help!
 
-### [Click here to join the group of translators](https://poeditor.com/join/project/h6kGEpdnmM)
+## How does it work?
 
 We use a tool called POEditor. It's very easy to use!
 
-If you have any question, feel free to ask. [[Contact us]].
-
-How does it work?
----
+If you have any question, feel free to ask the Discord channel.
 
 - You can get more info about the context in the comments and ask questions in the comments as well:
 ![poeditor comments](http://i.imgur.com/Qwrs2xG.png)
