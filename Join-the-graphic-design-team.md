@@ -10,7 +10,7 @@ If no artists or graphic designers are available, the rest of the staff team wil
 
 # How to join the team?
 
-1. [Click here](discord.gg/MTjNFpG) to join our discord server.
+1. [Click here](http://discord.gg/MTjNFpG) to join our discord server.
 1. If you're not already in, go to the `#meta` channel.
 1. In the `#meta` channel, say "designer" or "artist" or "designer and artist".
 1. The admins will add you to the respective private groups.
