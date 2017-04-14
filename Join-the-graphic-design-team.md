@@ -24,7 +24,7 @@ All our administrators, staff members, artists, designers and translators are **
 
 **Our websites are made by fans and for fans** and don't have any affiliation with the game publishers. They also don't contain ads and don't generate revenue.
 
-We receive donations and funds from affiliate links, but 100% of this money goes towards paying back for the (expensive) monthly servers fees. Any extra is saved for future months or spent towards community activities and giveaways. For more details, read our F.A.Q. on [Patreon](https://www.patreon.com/db0company).
+We receive donations and funds from affiliate links, but 100% of this money goes towards paying back for the (expensive) monthly servers fees. Any extra is saved for future months or spent towards community activities and giveaways. For more details, read our F.A.Q. on Patreon: https://www.patreon.com/db0company.
 
 The reason why this page and this team exist is because a lot of people offer to help with graphic design and artworks on a regular basis, so we talked about it and decided to find a way to integrate the work of artists in our daily activities.
 
