@@ -14,7 +14,7 @@ If no artists or graphic designers are available, the rest of the staff team wil
 1. If you're not already in, go to the `#meta` channel.
 1. In the `#meta` channel, say "designer" or "artist" or "designer and artist".
 1. The admins will add you to the respective private groups.
-1. Once you get access to the private groups, introduce yourself and share some of your previous work. The team will be very happy to have you on board ^_^
+1. Once you get access to the private group(s), introduce yourself and share some of your previous work. The team(s) will be very happy to have you on board ^_^
 
 ***
 
