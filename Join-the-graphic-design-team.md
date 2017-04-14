@@ -22,7 +22,7 @@ If no artists or graphic designers are available, the rest of the staff team wil
 
 All our administrators, staff members, artists, designers and translators are **volunteers**.
 
-**Our websites are made by fans and for fans** and don't have any affiliation with the game publishers. They also don't contain ads and nobody gets any revenue.
+**Our websites are made by fans and for fans** and don't have any affiliation with the game publishers. They also don't contain ads and don't generate revenue.
 
 We receive donations and funds from affiliate links, but 100% of this money goes towards paying back for the (expensive) monthly servers fees. Any extra is saved for future months or spent towards community activities and giveaways.
 
