@@ -29,7 +29,7 @@ Our teams all work on the same Discord server, with a private discussion for eac
 
 You, and the staff team, will be asked to gather information before starting the development. It's long and takes time, but will help the development a lot.
 
-You'll get a details after you're confirmed as a staff member and join our Discord channel, but you can see a preview of what you'll need to provide [here](https://docs.google.com/document/d/1aGkQIiSGr-C42FAPhefS8pHtHpSLCsGPxwdi5qVt_oY/pub).
+You'll get details after you're confirmed as a staff member and join our Discord channel, but you can see a preview of what you'll need to provide [here](https://docs.google.com/document/d/1aGkQIiSGr-C42FAPhefS8pHtHpSLCsGPxwdi5qVt_oY/pub).
 
 # During the development of the site
 
@@ -46,20 +46,20 @@ Once that’s done, ask Deby to synchronize them so we only have to update Twitt
 
 Post on Twitter screenshots and polls to get feedback from the future community
 
-## Step 3. Announce the development on existing social media, forums and groups
+## Step 3. Announce the development of the website on existing social media, forums and groups
 
-Search for Facebook groups, sub reddits, forums, Twitter accounts or any other platform about the game. Talk to the admins/moderators and tell them about the website, ask for their opinion. If they authorize it, post to announce the development of the site and link to the Twitter/Facebook/Tumblr. If it’s not possible to post, ask them to post for you.
+Search for Facebook groups, subreddits, forums, Twitter accounts or any other platform about the game. Talk to the admins/moderators and tell them about the website, ask for their opinion. If they authorize it, post to announce the development of the site and link to the Twitter/Facebook/Tumblr. If it’s not possible to post, ask them to post for you.
 
 # Once the website is ready to launch
 
 Note that the site will start without activities for a few months, and the activities are going to be added later.
 
 - Step 1. Create a profile and give me your username so I can add you as a staff member
-- Step 2. Go to the wiki / help page and write pages to help people get started with the site
+- Step 2. Go to the wiki/help page and write pages to help people get started with the site
 - Step 3. Assign roles
 
 ###### Manager
-The leaders of our staff team are here to make sure that the website and its staff team are doing well! They make sure we all get things done together and the website keeps getting new users everyday.
+The leaders of our staff team are here to make sure that the website and its staff team are doing well! They make sure we all get things done together and the website keeps getting new users every day.
 
 - know everybody's job in the staff team,
 - follow what we are doing,
@@ -74,7 +74,7 @@ Will assist the administrator and the manager(s) of the website by knowing all t
 - keep in touch with all the staff members weekly,
 - help with lots of different things
 
-Of course, you can't be manager and assistant manager at the same time.
+Of course, you can't be a manager and assistant manager at the same time.
 
 ###### Database Maintainer
 
@@ -96,14 +96,14 @@ We got you covered with all the game news on Twitter! Thanks to our active team,
 
 ###### External Community Manager & Promoter
 
-We're also very active on other social media, such as Facebook, reddit and various forums! Our team will take the time to inform the other community about our website news and hopefully get more users from there, as well as valuable feedback to improve the website!
+We're also very active on other social media, such as Facebook, Reddit, and various forums! Our team will take the time to inform the other community about our website news and hopefully get more users from there, as well as valuable feedback to improve the website!
 
-- post on reddit/facebook/forums about game news with links to the website
+- post on Reddit/facebook/forums about the game news with links to the website
 - will make sure the site has a big presence on existing social media, forums and groups and keeps getting new users every single day
 
 ###### Users Support/Social Media Team
 
-We're also very active on other social media, such as Facebook, reddit and various forums! Our team will take the time to inform the other community about our website news and hopefully get more users from there, as well as valuable feedback to improve the website!
+We're also very active on other social media, such as Facebook, Reddit, and various forums! Our team will take the time to inform the other community about our website news and hopefully get more users from there, as well as valuable feedback to improve the website!
 
 - reply to messages on Twitter/Facebook/Reddit/Email/etc:
  - questions about the game,
@@ -113,9 +113,9 @@ We're also very active on other social media, such as Facebook, reddit and vario
 
 ###### Active Moderator
 
-We want all of our users of all ages to have a pleasant a safe stay in our website. That's why our team of moderators use the website everyday and report anything that might be inappropriate or invalid!
+We want all of our users of all ages to have a pleasant a safe stay in our website. That's why our team of moderators use the website every day and report anything that might be inappropriate or invalid!
 
-- use the website everyday and report anything inappropriate or invalid
+- use the website every day and report anything inappropriate or invalid
 
 ###### Decisive Moderator
 
