@@ -66,6 +66,16 @@ The leaders of our staff team are here to make sure that the website and its sta
 - coordinate special events,
 - make sure everybody is happy and doing well
 
+###### Assistant Manager / Team Coordinator
+
+Will assist the administrator and the manager(s) of the website by knowing all the team members and discussing with them on a regular basis to make sure they are all active. Will also help with administrative tasks if needed.
+
+- know everybody's job in the staff team,
+- keep in touch with all the staff members weekly,
+- help with lots of different things
+
+Of course, you can't be manager and assistant manager at the same time.
+
 ###### Database Maintainer
 
 We gather all the game data in one convenient place for you~ Some of our team members extract the assets and data directly from the game, some enter missing info manually. We do our best to publish all the game data as soon as it gets published!
