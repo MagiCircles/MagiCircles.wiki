@@ -122,6 +122,8 @@ This guide is for developers who would like to contribute to one of the websites
 
     # Or set as staff
     models.User.objects.filter(username=username).update(is_staff=True)
+
+    quit()
     ```
 
 ## Another issue?
