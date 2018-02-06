@@ -32,7 +32,7 @@ Get Started
     | [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | ```REPO=SchoolIdolTomodachi; PROJECT=sukutomo``` |
     | [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
     | [Bandori Party](https://github.com/MagiCircles/BandoriParty/) | ```REPO=BandoriParty; PROJECT=bang``` |
-    | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT= stardustrun``` |
+    | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
 
 3. Clone the repository
 
@@ -66,10 +66,6 @@ Get Started
     pip install --upgrade setuptools
     pip install -r requirements.txt
     ```
-
-    Common issues:
-
-    - Fail to install MySQL → open the `requirements.txt` file and remove the line for the `MySQL-python` dependency. We don't need it for development anyway (only for production).
 
 6. Create tables, initialize database (sqlite3)
 
