@@ -105,24 +105,24 @@ This guide is for developers who would like to contribute to one of the websites
 
 12. Create an admin or staff
 
-   All users, including administrators (= superuser) or staff, need to be created using the sign up form in the website: http://localhost:8000/signup/
+    All users, including administrators (= superuser) or staff, need to be created using the sign up form in the website: http://localhost:8000/signup/
 
-   After your user has been created, you may change it to super administrator by doing so:
+    After your user has been created, you may change it to super administrator by doing so:
 
-   ```shell
-   python manage.py shell
-   ```
+    ```shell
+    python manage.py shell
+    ```
 
-   ```python
-   from magi import models
-   username='YOURUSERNAME'
+    ```python
+    from magi import models
+    username='YOURUSERNAME' 
 
-   # Set as super user
-   models.User.objects.filter(username=username).update(is_superuser=True, is_staff=True)
+    # Set as super user
+    models.User.objects.filter(username=username).update(is_superuser=True, is_staff=True)
 
-   # Or set as staff
-   models.User.objects.filter(username=username).update(is_staff=True)
-   ```
+    # Or set as staff
+    models.User.objects.filter(username=username).update(is_staff=True)
+    ```
 
 ## Another issue?
 
