@@ -73,10 +73,11 @@ Get Started
     python manage.py migrate
     ```
 
-7. Generate the generated settings
+7. Generate the generated settings and CSS
 
     ```shell
-    python manage.py generate_settings
+    python manage.py generate_settings # this is optional for some websites
+    python manage.py generate_css
     ```
 
 8. Get the static files
