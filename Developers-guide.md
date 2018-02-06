@@ -102,6 +102,27 @@ Get Started
 
 11. Open your browser to [http://localhost:8000/](http://localhost:8000/) to see the website
 
+12. Create an admin or staff
+
+   All users, including administrators (= superuser) or staff, need to be created using the sign up form in the website: http://localhost:8000/signup/
+
+   After your user has been created, you may change it to super administrator by doing so:
+
+   ```shell
+   python manage.py shell
+   ```
+
+   ```python
+   from magi import models
+   username='YOURUSERNAME'
+
+   # Set as super user
+   models.User.objects.filter(username=username).update(is_superuser=True, is_staff=True)
+
+   # Or set as staff
+   models.User.objects.filter(username=username).update(is_staff=True)
+   ```
+
 ## Another issue?
 
 See the list of frequent problems with MagiCircles and how to solve them [here](https://github.com/MagiCircles/MagiCircles/blob/MagiCircles2/README.md#frequent-problems).
