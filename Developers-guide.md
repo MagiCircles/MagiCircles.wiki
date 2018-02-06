@@ -2,7 +2,7 @@ This guide is for developers who would like to contribute to one of the websites
 
 # Get started
 
-You will need to follow these steps only the first time you install your local development environment.
+*You will need to follow these steps only the first time you install your local development environment.*
 
 1. Install pre-requirements
 
