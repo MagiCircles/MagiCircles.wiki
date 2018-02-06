@@ -1,7 +1,8 @@
 This guide is for developers who would like to contribute to one of the websites made with MagiCircles.
 
-Get Started
------------
+# Get started
+
+You will need to follow these steps only the first time you install your local development environment.
 
 1. Install pre-requirements
 
@@ -127,7 +128,7 @@ Get Started
 
 See the list of frequent problems with MagiCircles and how to solve them [here](https://github.com/MagiCircles/MagiCircles/blob/MagiCircles2/README.md#frequent-problems).
 
-## Coming back to the project later
+# Coming back to the project later
 
 After the first install, you don't need to re-do all the steps every time. You just need to:
 
@@ -138,28 +139,37 @@ After the first install, you don't need to re-do all the steps every time. You j
 3. Restart the server:
     - `python manage.py runserver`
 
-
-## More
+# More
 
 - Compile localized messages
-
-  ```shell
-  python manage.py compilemessages
-  ```
+    ```shell
+    python manage.py compilemessages
+    ```
 
 - Fill the map with users locations
 
-  ```shell
-  python manage.py latlong
-  ```
+    ```shell
+    python manage.py latlong
+    ```
 
 - Force update MagiCircles to the latest commit
 
-  ```shell
-  pip install -r requirements.txt --upgrade
-  ```
+    ```shell
+    pip install -r requirements.txt --upgrade
+    ```
 
-## Advanced developer
+- When you add or modify models
+
+    ```shell
+    python manage.py makemigrations
+    python manage.py migrate
+    ```
+
+    Note: this will generate a migration file. Do not commit the migration file and let the person who will merge to master generate it to avoid conflicts with sequential migrations.
+
+# Advanced developer
+
+## Contribute to MagiCircles
 
 You may also want to contribute to MagiCircles while contributing to one of our projects. Here's the recommended way to do so:
 
