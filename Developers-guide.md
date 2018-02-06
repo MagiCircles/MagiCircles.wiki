@@ -101,6 +101,22 @@ Get Started
 
 11. Open your browser to [http://localhost:8000/](http://localhost:8000/) to see the website
 
+## Another issue?
+
+See the list of frequent problems with MagiCircles and how to solve them [here](https://github.com/MagiCircles/MagiCircles/blob/MagiCircles2/README.md#frequent-problems).
+
+## Coming back to the project later
+
+After the first install, you don't need to re-do all the steps every time. You just need to:
+
+1. Move back to the folder where the source code is with `cd`
+2. Restart your environment:
+    - Windows: `workon env`
+    - Other: `source env/bin/activate`
+3. Restart the server:
+    - `python manage.py runserver`
+
+
 ## More
 
 - Compile localized messages
@@ -121,6 +137,32 @@ Get Started
   pip install -r requirements.txt --upgrade
   ```
 
-## Another issue?
+## Advanced developer
 
-See the list of frequent problems with MagiCircles and how to solve them [here](https://github.com/MagiCircles/MagiCircles/blob/MagiCircles2/README.md#frequent-problems).
+You may also want to contribute to MagiCircles while contributing to one of our projects. Here's the recommended way to do so:
+
+1. Clone the MagiCircles repository at the same level as the project you're working on:
+
+    ```
+    projects/
+    -- SchoolIdolTomodachi/
+    -- MagiCircles/
+    ```
+
+    ```shell
+    cd .. # assuming you're in the project's folder
+    git clone https://github.com/MagiCircles/MagiCircles.git
+    ```
+
+2. Remove the version installed via `pip`:
+
+    ```shell
+    cd - # coming back to the project's folder
+    rm -r env/lib/python2.7/site-packages/magi
+    ```
+
+3. Add a symbolic link to MagiCircles repository in your project:
+
+    ```shell
+    ln -s ../MagiCircles/magi magi
+    ```
