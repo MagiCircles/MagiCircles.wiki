@@ -1,1 +1,1 @@
-Welcome to the MagiCircles wiki!
+Check the side bar →
