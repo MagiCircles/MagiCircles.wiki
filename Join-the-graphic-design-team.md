@@ -8,13 +8,14 @@ If multiple designers or artists are interested in making something, we'll try t
 
 If no artists or graphic designers are available, the rest of the staff team will figure something out using screenshots and basic tools.
 
-# How to join the team?
+## How to join the team?
 
-1. [Click here](https://discord.gg/fmc6fef) to join our discord server.
-1. If you're not already in, go to the `#meta` channel.
-1. In the `#meta` channel, say "designer" or "artist" or "designer and artist".
-1. The admins will add you to the respective private groups.
-1. Once you get access to the private group(s), introduce yourself and share some of your previous work. The team(s) will be very happy to have you on board ^_^
+1. [Click here](https://discord.gg/mehDTsv) to join our discord server. Follow the instructions.
+1. The admins will add you to the artists and designers private channels and welcome you.
+1. Once you get your access, introduce yourself and share some of your previous work in #share_art. The team(s) will be very happy to have you on board ^_^
+1. Check the pinned message in #art_design_requests and assign yourself to tasks you're interested in.
+
+Thank you so much!
 
 ***
 
