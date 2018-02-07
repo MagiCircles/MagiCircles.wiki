@@ -1,17 +1,17 @@
 ## How to join the team?
 
-1. [Click here](http://discord.gg/MTjNFpG) to join our discord server.
-1. If you're not already in, go to the `#meta` channel.
-1. In the `#meta` channel, say "translator".
-1. The admins will add you to the translators private group.
-1. Once you get access to the private group, introduce yourself and the languages you can speak. The team will be very happy to have you on board ^_^
-1. Start working on translations: **[Open the translation tool](https://poeditor.com/join/project/h6kGEpdnmM)**~
+1. [Click here](https://discord.gg/mehDTsv) to join our discord server. Follow the instructions.
+1. The admins will add you to the translators private channel(s) and welcome you.
+1. Once you get your access, introduce yourself and the languages you can speak. The team(s) will be very happy to have you on board ^_^
+1. Follow the guide below to get started with translations.
 
 Thank you so much for your help!
 
 ## How does it work?
 
 We use a tool called POEditor. It's very easy to use!
+
+#### **[Open the translation tool](https://poeditor.com/join/project/h6kGEpdnmM)**
 
 If you have any question, feel free to ask the Discord channel.
 
