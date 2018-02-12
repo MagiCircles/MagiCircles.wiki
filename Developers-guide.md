@@ -32,7 +32,7 @@ Thank you so much for your help!
       - [Install Python 2 (not 3!)](https://www.python.org/downloads/)
       - [Install Bower](https://ruleoftech.com/2015/setting-up-bower-and-gulp-in-windows)
 
-2. Open a terminal (command line prompt)
+2. Setup the project's variables
 
     Depending on the project you're working on, set up these variables to make sure the rest of the tutorial runs smoothly:
 
