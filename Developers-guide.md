@@ -134,6 +134,10 @@ Thank you so much for your help!
     quit()
     ```
 
+13. What next?
+
+    [[Getting started with MagiCircles]]
+
 ## Another issue?
 
 See the list of frequent problems with MagiCircles and how to solve them [here](https://github.com/MagiCircles/MagiCircles/blob/MagiCircles2/README.md#frequent-problems).
