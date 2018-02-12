@@ -17,7 +17,7 @@ Welcome to the staff team! You're now part of an incredible adventure of managin
 | Staff roles on the website | Yes. | Mention @db0 on the discord staff channel with your profile URL |
 | GitHub | Yes. | Create an account on GitHub: https://github.com/join |
 | Tweetdeck | If your roles include **[Community Manager]** or **[Users Support/Social Media Team]** (for Twitter only) | Mention @db0 on the discord staff channel with your Twitter @, then the first time you get access to it, follow this guide to configure your columns: [[Configure Tweetdeck]]. |
-| Disqus administration | If your role includes **[Decisive moderator]** | Mention @db0 on the discord staff channel with your discord username |
+| Disqus administration | If your role includes **[Decisive moderator]** | Mention @db0 on the discord staff channel with your profile URL |
 | Receive private messages and emails | If your roles include **[Users Support/Social Media Team]** | Mention @db0 on the discord staff channel and specify which platform depending on your exact role: <ul><li>Reddit private messages (one per team)</li><li>Facebook private messages (one per team, must be 18+ for open messages)</li><li>Emails</li></ul> | 
 | Google+ group where we share assets and resources for staff ([Link to the group](https://plus.google.com/communities/118285892680258114918?sqinv=bUtZVFhDQ3BxNWlESTRQUEMwdFdjQTJ2UGc5czd3)) | If you're staff for **[Bandori Party]** | Mention @violetR with your Google email address. |
 
