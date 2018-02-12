@@ -82,18 +82,18 @@ Thank you so much for your help!
     python manage.py migrate
     ```
 
-7. Generate the generated settings and CSS
-
-    ```shell
-    python manage.py generate_settings # this is optional for some websites
-    python manage.py generate_css
-    ```
-
-8. Get the static files
+7. Get the static files
 
     ```shell
     git clone https://github.com/MagiCircles/$REPO-Static.git
     mv $REPO-Static $PROJECT/static
+    ```
+
+8. Generate the generated settings and CSS
+
+    ```shell
+    python manage.py generate_settings # this is optional for some websites
+    python manage.py generate_css
     ```
 
 9. Download front-end dependencies
