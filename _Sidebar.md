@@ -2,8 +2,8 @@
 
 These guides work for any website made with MagiCircles.
 
-- [[How to change your profile picture?|Avatar]]
-- [[How to use a different profile picture for each different website?|Avatar]]
+- [[How to change your profile picture?|Change your profile picture]]
+- [[How to use a different profile picture for each different website?|Change your profile picture]]
 - [[How to add your location on the map?|Map]]
 - [[How can I format my description and my activities with Markdown?|Markdown]]
 - [[How to recover my password, username or email?|Locked out]]
