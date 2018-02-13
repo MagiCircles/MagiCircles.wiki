@@ -2,7 +2,7 @@
 |-|-|
 | `**Bold text**` | **Bold text** |
 | `*Italic text*` | *Italic text* |
-| `~strikethrough text~` | ~strikethrough text~ |
+| `~Strikethrough text~` | ~Strikethrough text~ |
 | `***Bold and italic text***` | ***Bold and italic text*** |
 | `***` Horizontal bar | ![](https://i.imgur.com/63hEAqX.png) |
 | `> Quote` | > Quote |
