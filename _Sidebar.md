@@ -1,7 +1,5 @@
 # User guides
 
-These guides work for any website made with MagiCircles.
-
 - [[How to change your profile picture?|Change your profile picture]]
 - [[How to use a different profile picture for each different website?|Change your profile picture]]
 - [[How to add your location on the map?|Map]]
@@ -24,7 +22,7 @@ These guides work for any website made with MagiCircles.
 - [[Community manager guide|Configure Tweetdeck]]
 - [[Translate the website]]
 
-# Developers guides
+# Developers
 
 - [[Contributing to a website made with MagiCircles|Developers guide]]
 - [[Getting started with MagiCircles]]
