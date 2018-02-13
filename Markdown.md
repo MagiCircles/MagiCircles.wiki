@@ -4,8 +4,8 @@
 | `*Italic text*` | *Italic text* |
 | `~strikethrough text~` | ~strikethrough text~ |
 | `***Bold and italic text***` | ***Bold and italic text*** |
-| `> Quote` | > Quote |
 | `***` Horizontal bar | ![](https://i.imgur.com/63hEAqX.png) |
+| `> Quote` | > Quote |
 | `# Big title` | # Big title |
 | `### Medium title` | ### Medium title |
 | `###### Small title` | ###### Small title |
