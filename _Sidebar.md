@@ -7,7 +7,7 @@ These guides work for any website made with MagiCircles.
 - [[How to add your location on the map?|Map]]
 - [[How can I format my description and my activities with Markdown?|Markdown]]
 - [[How to recover my password, username or email?|Locked out]]
-- [[Report a bug or suggest a feature]]
+- [[How to contact the staff team regarding an issue, a suggestion or a bug report?|Contact us]]
 
 # Join the staff & contributors teams
 
