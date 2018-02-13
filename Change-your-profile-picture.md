@@ -83,5 +83,6 @@ Make your selection, and then you're done! You'll be taken to the **My Gravatars
 ## Your settings
 
 - On [School Idol Tomodachi](http://schoolido.lu/edit/)
-- On [Bandori Party](http://bandori.party/settings/)
 - On [Cinderella Producers](http://cinderella.pro/settings)
+- On [Bandori Party](http://bandori.party/settings/)
+- On [Stardust Run](http://stardust.run/settings/)
