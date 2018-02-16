@@ -40,7 +40,7 @@ Thank you so much for your help!
 |---------|----------|  
 | [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | ```REPO=SchoolIdolTomodachi; PROJECT=sukutomo``` |
 | [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
-| [Bandori Party](https://github.com/MagiCircles/BandoriParty/) | ```REPO=BanGDream; PROJECT=bang``` |
+| [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```REPO=BanGDream; PROJECT=bang``` |
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
 
 3. Clone the repository
