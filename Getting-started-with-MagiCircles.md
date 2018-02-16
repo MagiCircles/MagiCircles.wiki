@@ -120,6 +120,14 @@ With that in mind, here is the basic vocabulary you'll see around the documentat
 Get started
 -----------
 
-| Contributing to an existing website? | Starting your own website with MagiCircles? | Contributing to MagiCircles? |
-|-|-|-|
-| Check out the [[Developers guide]] to follow instructions to set up a local working environment. | Head to [[Start a new website]] to discover how to get a new working website in seconds! | Awesome! The guide [[Contribute to MagiCircles]] will help you go through the behind the scenes of the framework. |
+### Contributing to an existing website?
+
+Check out the [[Developers guide]] to follow instructions to set up a local working environment.
+
+### Starting your own website with MagiCircles?
+
+Head to [[Start a new website]] to discover how to get a new working website in seconds!
+
+### Contributing to MagiCircles?
+
+Awesome! The guide [[Contribute to MagiCircles]] will help you go through the behind the scenes of the framework.
