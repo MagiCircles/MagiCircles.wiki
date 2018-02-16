@@ -36,12 +36,12 @@ Thank you so much for your help!
 
     Depending on the project you're working on, set up these variables to make sure the rest of the tutorial runs smoothly:
 
-    | Project | Commands |
-    |---------|----------|  
-    | [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | ```REPO=SchoolIdolTomodachi; PROJECT=sukutomo``` |
-    | [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
-    | [Bandori Party](https://github.com/MagiCircles/BandoriParty/) | ```REPO=BandoriParty; PROJECT=bang``` |
-    | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
+| Project | Commands |
+|---------|----------|  
+| [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | ```REPO=SchoolIdolTomodachi; PROJECT=sukutomo``` |
+| [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
+| [Bandori Party](https://github.com/MagiCircles/BandoriParty/) | ```REPO=BanGDream; PROJECT=bang``` |
+| [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
 
 3. Clone the repository
 
