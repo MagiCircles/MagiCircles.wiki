@@ -4,6 +4,8 @@ You have just been accepted to one of Circles' staff teams.
 
 Welcome to the staff team! You're now part of an incredible adventure of managing a community. It's a lot of fun but also a little bit of work ;)
 
+ℹ️ *Not a staff? → [Learn more about how you can join the staff](https://goo.gl/forms/EDS5mAZ0eevGlpF82)!*
+
 ## Getting started
 
 1. [Click here](https://discord.gg/mehDTsv) to join our discord server. Follow the instructions.
