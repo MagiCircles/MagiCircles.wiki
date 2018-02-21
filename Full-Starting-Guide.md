@@ -298,3 +298,5 @@ The Quick Start guide in [[Start a new website]] will do all this for you, but f
    Open [http://localhost:8000/](http://localhost:8000/) in your browser
 
 ![](http://i.imgur.com/8CfckKj.png)
+
+24. For next steps, follow the "Start coding!" section of [[Start a new website]] guide.
