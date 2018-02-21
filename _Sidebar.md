@@ -9,6 +9,7 @@
 
 # Join the staff & contributors teams
 
+- [[What is Circles?|About Circles]]
 - [[Join the graphic design team]]
 - [[Join the translators team|Translate the website]]
 - [[Join the developers team|Developers guide]]
