@@ -23,13 +23,16 @@ II. **Tutorials**
 4. [[Configuring the navbar]]
 5. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
-6. Recommendations
-    - [[Don't concatenate translated strings]]
-    - [[Internal cache for foreign keys in models]]
-    - [[Calling functions in templates]]
-    - [[Utility functions for models]]
-    - [[Generated Settings]]
-    - [[Avoid generating translation terms for terms already available in Django framework]]
+6. [[Recommendations]]
+    - [[General recommendations]]
+        - [[Don't concatenate translated strings]]
+        - [[Avoid generating translation terms for terms already available in Django framework]]
+        - [[Calling functions in templates]]
+        - [[Generated Settings]]
+    - [[Models recommendations]]
+        - [[Override __unicode__ in models]]
+        - [[Internal cache for foreign keys in models]]
+        - [[Utility functions for models]]
 
 III. **API**
 
