@@ -112,6 +112,8 @@ git push
 23. Start setting up your settings, custom pages and collections.
     - Follow the [[Tutorials]]
 
+# → Next: [[Tutorials]]
+
 ## Any issue?
 
 See the list of frequent problems with MagiCircles and how to solve them on [[Frequent problems]].
