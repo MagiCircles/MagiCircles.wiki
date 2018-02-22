@@ -1,1 +1,65 @@
-WIP
+I. **Introduction**
+
+- [[Getting started with MagiCircles]]
+- [[Developers guide]]
+- [[Start a new website]]
+
+II. **Tutorials**
+
+1. [[Files tree]]
+2. [[Collections]]
+    1. [[MagiModel]]
+    2. [[MagiCollection]]
+        - [[Collectible]]
+        - [[CuteForm]]
+        - [[Item Types]]
+        - [[Account collection]]
+        - [[API]]
+    3. [[MagiForm]]
+    4. [[MagiFilters]]
+    5. [[MagiField]]
+3. [[Single pages]]
+4. [[Configuring the navbar]]
+5. [[Enable and disable existing collections and pages]]
+    - [[Disable activities]]
+6. [Recommendations](#recommendations)
+    - [[Don't concatenate translated strings]]
+    - [[Internal cache for foreign keys in models]]
+    - [[Calling functions in templates]]
+    - [[Utility functions for models]]
+    - [[Generated Settings]]
+    - [[Avoid generating translation terms for terms already available in Django framework]]
+
+III. **API**
+
+- [[Default collections and pages]]
+- [[Website Settings]]
+- [[MagiCollection Settings]]
+    1. [[MagiCollection Settings - All views]]
+    1. [[MagiCollection Settings - List view]]
+    1. [[MagiCollection Settings - Item view]]
+    1. [[MagiCollection Settings - Add view]]
+    1. [[MagiCollection Settings - Edit view]]
+
+IV. **Utils**
+
+- [[MagiModel Utils]]
+- [Python](#python)
+    - [Models upload](#models-upload)
+    - [Access MagiCollections](#access-magicollections)
+    - [Optimize images with TinyPNG](#optimize-images-with-tinypng)
+    - [Validators](#validators)
+    - [Other tools](#other-tools)
+- [Templates](#templates)
+    - [Tools](#tools)
+- [Javascript](#javascript)
+    - [HTML elements with automatic Javascript behavior](#html-elements-with-automatic-javascript-behavior)
+    - [Commons](#commons)
+
+V. **More**
+
+- [[Contribute to MagiCircles]]
+- [[Migrate from MagiCircles1 to MagiCircles2]]
+- [[Production Environment]]
+- [[Translations]]
+- [[Flaticon]]
