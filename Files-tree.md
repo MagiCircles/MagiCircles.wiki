@@ -1,3 +1,5 @@
+*← Previous: [[Local setup]] or [[Start a new website]]
+
 This is the recommended file tree for your MagiCircles projects.
 
 Required files are marked with ✳️. Any other file is optional and you should only create them if needed.
