@@ -1,4 +1,4 @@
-*← Previous: [[Local setup]] or [[Start a new website]]
+*← Previous: [[Local setup]] or [[Start a new website]]*
 
 This is the recommended file tree for your MagiCircles projects.
 
