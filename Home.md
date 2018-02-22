@@ -122,7 +122,7 @@ Get started
 
 ### → Contributing to an existing website?
 
-Check out the [[Local setup]] guide to follow instructions to set up a local working environment.
+Check out the [[Local setup]] guide to follow instructions to set up a local working environment. After that, start reading the [[tutorials]].
 
 ### → Starting your own website with MagiCircles?
 
