@@ -26,3 +26,7 @@ Frequent problems
   ```python
   python manage.py runserver 0.0.0.0:1234
   ```
+
+- **CSS not found or missing dependencies**
+
+  Make sure you install the static files and install the dependencies with bower. See [[Start a new website]] and [[Local setup]] to check if you didn't forget any step.
