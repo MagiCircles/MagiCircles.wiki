@@ -30,7 +30,7 @@ II. **Tutorials**
         - [[Calling functions in templates]]
         - [[Generated Settings]]
     - [[Models recommendations]]
-        - [[Override __unicode__ in models]]
+        - [[Override unicode in models]]
         - [[Internal cache for foreign keys in models]]
         - [[Utility functions for models]]
 
