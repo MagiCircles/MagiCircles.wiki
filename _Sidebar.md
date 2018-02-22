@@ -23,18 +23,20 @@ II. **Tutorials**
 4. [[Configuring the navbar]]
 5. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
-6. [[Recommendations]]
-    - [[General recommendations]]
-        - [[Don't concatenate translated strings]]
-        - [[Avoid generating translation terms for terms already available in Django framework]]
-        - [[Calling functions in templates]]
-        - [[Generated Settings]]
-    - [[Models recommendations]]
-        - [[Override unicode in models]]
-        - [[Internal cache for foreign keys in models]]
-        - [[Utility functions for models]]
 
-III. **API**
+III. **Recommendations**
+
+- [[General recommendations]]
+    - [[Don't concatenate translated strings]]
+    - [[Avoid generating translation terms for terms already available in Django framework]]
+    - [[Calling functions in templates]]
+    - [[Generated Settings]]
+- [[Models recommendations]]
+    - [[Override unicode in models]]
+    - [[Internal cache for foreign keys in models]]
+    - [[Utility functions for models]]
+
+IV. **API**
 
 - [[Default collections and pages]]
 - [[Website settings]]
@@ -45,7 +47,7 @@ III. **API**
     1. [[Add view|MagiCollection settings - Add view]]
     1. [[Edit view|MagiCollection settings - Edit view]]
 
-IV. **Utils**
+V. **Utils**
 
 - [[MagiModel Utils]]
 - [[Python Utils]]
@@ -60,7 +62,7 @@ IV. **Utils**
     - [HTML elements with automatic Javascript behavior](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#html-elements-with-automatic-javascript-behavior)
     - [Commons](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#commons)
 
-V. **More**
+VI. **More**
 
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
