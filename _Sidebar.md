@@ -22,7 +22,7 @@ II. **Tutorials**
 4. [[Configuring the navbar]]
 5. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
-6. [Recommendations](#recommendations)
+6. Recommendations
     - [[Don't concatenate translated strings]]
     - [[Internal cache for foreign keys in models]]
     - [[Calling functions in templates]]
@@ -44,17 +44,17 @@ III. **API**
 IV. **Utils**
 
 - [[MagiModel Utils]]
-- [Python](#python)
-    - [Models upload](#models-upload)
-    - [Access MagiCollections](#access-magicollections)
-    - [Optimize images with TinyPNG](#optimize-images-with-tinypng)
-    - [Validators](#validators)
-    - [Other tools](#other-tools)
-- [Templates](#templates)
-    - [Tools](#tools)
-- [Javascript](#javascript)
-    - [HTML elements with automatic Javascript behavior](#html-elements-with-automatic-javascript-behavior)
-    - [Commons](#commons)
+- [[Python Utils]]
+    - [Models upload](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#models-upload)
+    - [Access MagiCollections](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#access-magicollections)
+    - [Optimize images with TinyPNG](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#optimize-images-with-tinypng)
+    - [Validators](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#validators)
+    - [Other tools](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#other-tools)
+- [[Templates Utils]]
+    - [Tools](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#tools)
+- [[Javascript Utils]]
+    - [HTML elements with automatic Javascript behavior](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#html-elements-with-automatic-javascript-behavior)
+    - [Commons](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#commons)
 
 V. **More**
 
