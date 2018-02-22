@@ -1,3 +1,5 @@
+*← Previous: [[Files tree]]*
+
 ![](http://i.imgur.com/9M0K2G3.png)
 
 MagiCircles' most powerful feature is the collections, or "MagiCollections".
@@ -26,3 +28,5 @@ Collections are generally composed of:
   - See ⎡[[MagiFilters]]⎦
 - (Optional) Fields views: a class that lets you configure how each field in an item looks like when displayed using the default item view, list table view or list ordering.
   - See ⎡[[MagiField]]⎦
+
+# → Next: [[MagiModel]]
