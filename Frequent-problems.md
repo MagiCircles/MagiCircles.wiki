@@ -4,7 +4,9 @@ Frequent problems
 
 - **I can't install / get errors for some requirements**
 
-  You may ignore the following requirements which are not needed in a development environment:
+  ⚠️ Make sure you're using Python 2 and not Python 3.
+
+  If you know for sure you're using Python 2, you may ignore the following requirements which are not needed in a development environment:
      - `mysql`: uses sqlite3 in development
      - `less`: compiling to `.css` is only needed in production, development environment will render the less file in the browser
      - `gettext`: only needed to generate translations
