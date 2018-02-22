@@ -126,7 +126,7 @@
 
     → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
 
-    → Start reading the MagiCircles [[Tutorials]]
+# → Next: Start reading the MagiCircles [[Tutorials]]
 
 ## Another issue?
 
