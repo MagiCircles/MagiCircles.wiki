@@ -1,7 +1,7 @@
 I. **Introduction**
 
 - [[Getting started with MagiCircles]]
-- [[Developers guide]]
+- [[Local setup]]
 - [[Start a new website]]
 
 II. **Tutorials**
