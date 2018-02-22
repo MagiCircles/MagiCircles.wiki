@@ -1,3 +1,5 @@
+*← Previous: [[Getting started with MagiCircles|Home]]*
+
 Requirements
 ------------
 
