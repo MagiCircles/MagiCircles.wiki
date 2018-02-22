@@ -205,6 +205,6 @@ You may also want to contribute to MagiCircles while contributing to one of our 
 
 # What next?
 
-    → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
+→ If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
 
-    → Start reading the MagiCircles [[Tutorials]]
+→ Start reading the MagiCircles [[Tutorials]]
