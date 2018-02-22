@@ -1,6 +1,6 @@
 - [MagiModel collection utils](#magimodel-collection-utils)
 - [MagiModel images](#magimodel-images)
-- [BaseAccount model)(#baseaccount-model)
+- [BaseAccount model](#baseaccount-model)
 - [Save choices values as integer rather than strings](#save-choices-values-as-integer-rather-than-strings)
 - [Store comma separated values](#store-comma-separated-values)
 - [Transform images before saving them](#transform-images-before-saving-them)
