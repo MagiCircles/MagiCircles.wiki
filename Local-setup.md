@@ -130,7 +130,7 @@
 
 ## Another issue?
 
-See the list of frequent problems with MagiCircles and how to solve them [here](https://github.com/MagiCircles/MagiCircles/blob/MagiCircles2/README.md#frequent-problems).
+See the list of frequent problems with MagiCircles and how to solve them on [[Frequent problems]].
 
 # Coming back to the project later
 
