@@ -1,4 +1,6 @@
-*You will need to follow these steps only the first time you install your local development environment.*
+*← Previous: [[Getting started with MagiCircles|Home]]*
+
+You will need to follow these steps only the first time you install your local development environment.
 
 1. Install pre-requirements
 
