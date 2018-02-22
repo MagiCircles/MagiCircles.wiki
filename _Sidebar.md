@@ -34,13 +34,13 @@ II. **Tutorials**
 III. **API**
 
 - [[Default collections and pages]]
-- [[Website Settings]]
-- [[MagiCollection Settings]]
-    1. [[MagiCollection Settings - All views]]
-    1. [[MagiCollection Settings - List view]]
-    1. [[MagiCollection Settings - Item view]]
-    1. [[MagiCollection Settings - Add view]]
-    1. [[MagiCollection Settings - Edit view]]
+- [[Website settings]]
+- [[MagiCollection settings]]
+    1. [[All views|MagiCollection settings - All views]]
+    1. [[List view|MagiCollection settings - List view]]
+    1. [[Item view|MagiCollection settings - Item view]]
+    1. [[Add view|MagiCollection settings - Add view]]
+    1. [[Edit view|MagiCollection settings - Edit view]]
 
 IV. **Utils**
 
