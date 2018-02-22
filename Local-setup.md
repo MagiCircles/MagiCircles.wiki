@@ -124,7 +124,9 @@
 
 13. What next?
 
-    [[Getting started with MagiCircles]]
+    → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
+
+    → Start reading the MagiCircles [[Tutorials]]
 
 ## Another issue?
 
@@ -200,3 +202,9 @@ You may also want to contribute to MagiCircles while contributing to one of our 
     ```shell
     ln -s ../MagiCircles/magi magi
     ```
+
+# What next?
+
+    → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
+
+    → Start reading the MagiCircles [[Tutorials]]
