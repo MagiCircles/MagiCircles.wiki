@@ -34,7 +34,11 @@ III. **Recommendations**
 - [[Models recommendations]]
     - [[Override unicode in models]]
     - [[Internal cache for foreign keys in models]]
-    - [[Utility functions for models]]
+    - [[Create utility functions in models]]
+    - [Save choices values as integer rather than strings](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#save-choices-values-as-integer-rather-than-strings)
+    - [Store comma separated values](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#store-comma-separated-values)
+    - [Transform images before saving them](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#transform-images-before-saving-them)
+    - [Check choices at form level instead of model level](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#check-choices-at-form-level-instead-of-model-level)
 
 IV. **API**
 
