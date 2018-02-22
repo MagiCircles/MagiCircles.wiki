@@ -3,6 +3,7 @@ I. **Introduction**
 - [[Getting started with MagiCircles|Home]]
 - [[Local setup]]
 - [[Start a new website]]
+- [[Frequent problems]]
 
 II. **Tutorials**
 
