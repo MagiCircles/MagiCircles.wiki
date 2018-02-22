@@ -54,6 +54,12 @@ IV. **API**
 V. **Utils**
 
 - [[MagiModel Utils]]
+    - [MagiModel images](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#magimodel-images)
+    - [BaseAccount model](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#baseaccount-model)
+    - [Save choices values as integer rather than strings](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#save-choices-values-as-integer-rather-than-strings)
+    - [Store comma separated values](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#store-comma-separated-values)
+    - [Transform images before saving them](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#transform-images-before-saving-them)
+    - [Check choices at form level instead of model level](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#check-choices-at-form-level-instead-of-model-level)
 - [[Python Utils]]
     - [Models upload](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#models-upload)
     - [Access MagiCollections](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#access-magicollections)
