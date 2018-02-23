@@ -13,4 +13,4 @@ class Idol(MagiModel):
     i_language = models.CharField(max_length=10)
 ```
 
-# → Next: [[Transform images before saving them]]
+# → Next: [[Python utils]]
