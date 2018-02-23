@@ -1,3 +1,4 @@
+*← Previous: [[Local setup]] or [[Start a new website]]*
 
 Frequent problems
 -----------------
