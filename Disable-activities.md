@@ -1,5 +1,7 @@
 *↑ Parent: [[Enable and disable existing collections and pages]]*
 
+## Disable activities
+
 `sample/settings.py`:
 
 ```python
