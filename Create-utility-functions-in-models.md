@@ -1,4 +1,6 @@
-*← Previous: [[Models recommendations]]*
+*↑ Parent: [[Models recommendations]]*
+
+*← Previous: [[Use an internal cache for foreign keys in models]]*
 
 It's very likely that you'll need to do something to the fields of your models, and you won't be using most of them as they are stored in the database. In that case, it's recommended to add properties to your model classes.
 
