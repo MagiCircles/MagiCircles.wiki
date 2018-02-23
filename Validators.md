@@ -1,0 +1,17 @@
+*← Previous: [[Python utils]]*
+
+Validators may be used on forms and models.
+
+#### FutureOnlyValidator and PastOnlyValidator
+
+```python
+from magi.utils import PastOnlyValidator
+
+class Account(MagiModel):
+    ...
+    start_date = models.DateField(validators=[PastOnlyValidator])
+```
+
+In this example, if you try to set the start_date to some time in the future, it will raise an error.
+
+# → Next: [[Template utils]]
