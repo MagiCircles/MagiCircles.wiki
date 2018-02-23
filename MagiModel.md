@@ -46,7 +46,7 @@ class Idol(MagiModel):
 
 Thanks to `MagiModel`, you'll have access to some properties on all your objects which can be useful. You can also name some of your fields a certain way to unlock some features, like interger choices and CSV.
 
-See ⎡[MagiModel Utils](#magimodel-utils)⎦.
+See ⎡[[MagiModel utils]]⎦.
 
 You may use `BaseMagiModel` if you'd like to enjoy MagiModel's features without tying it to a collection.
 
