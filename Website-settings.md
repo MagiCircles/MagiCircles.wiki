@@ -34,7 +34,7 @@ Optional settings:
 | EMAIL_IMAGE | Path of the image in `sample/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
 | EMPTY_IMAGE | Path of the image for empty values in cute form in `sample/static/img` folder | "empty.png" |
 | ENABLED_NAVBAR_LISTS | See ⎡[[Configure the navbar]]⎦ | |
-| ENABLED_PAGES | See ⎡[[Single pages]])⎦ | |
+| ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
 | FAVORITE_CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
 | FAVORITE_CHARACTER_NAME | String that will be localized to specify what's a "character". Must contain `{nth}` (example: "{nth} Favorite Idol") | "{nth} Favorite Character" |
 | FAVORITE_CHARACTER_TO_URL | A function that will return the URL to get more info about that character. This function takes a link object with value (full name), raw_value (id), image | lambda _: '#' |
