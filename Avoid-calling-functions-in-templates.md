@@ -1,4 +1,6 @@
-*← Previous: [[General recommendations]]*
+*↑ Parent: [[General recommendations]]*
+
+*← Previous: [[Avoid generating translation terms for terms already available in Django framework]]*
 
 While Django provides `templatetags`, it is recommended to avoid having too many `load` inside your template, especially when it's likely to be included multiple times (in a forloop for example), because they slow down the generation of the HTML page.
 
