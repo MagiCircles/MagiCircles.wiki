@@ -1,4 +1,6 @@
-*← Previous: [[General recommendations]]*
+*↑ Parent: [[General recommendations]]*
+
+*← Previous: [[Don't concatenate translated strings]]*
 
 Every time you add a new term to translate, check if it's not already provided by the Django Framework, to avoid adding more work to our translators when the terms don't need to be transated again.
 
