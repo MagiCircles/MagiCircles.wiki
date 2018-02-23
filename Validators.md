@@ -16,4 +16,4 @@ class Account(MagiModel):
 
 In this example, if you try to set the start_date to some time in the future, it will raise an error.
 
-# → Next: [[Template utils]]
+# → Next: [[Templates utils]]
