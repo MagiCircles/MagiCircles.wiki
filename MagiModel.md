@@ -1,4 +1,4 @@
-*← Previous: [[Collections]]*
+*↑ Parent: [[Collections]]*
 
 A **model** is a python object *(read more about "objects" and "classes" in programming if you're not familiar with it)* that maps the content of a table in a database. Each kind of item (cards, events, etc) will have a model.
 
