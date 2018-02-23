@@ -53,22 +53,22 @@ IV. **API**
 
 V. **Utils**
 
-- [[MagiModel Utils]]
+- [[MagiModel utils]]
     - [MagiModel images](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#magimodel-images)
     - [BaseAccount model](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#baseaccount-model)
     - [Save choices values as integer rather than strings](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#save-choices-values-as-integer-rather-than-strings)
     - [Store comma separated values](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#store-comma-separated-values)
     - [Transform images before saving them](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#transform-images-before-saving-them)
     - [Check choices at form level instead of model level](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-Utils#check-choices-at-form-level-instead-of-model-level)
-- [[Python Utils]]
+- [[Python utils]]
     - [Models upload](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#models-upload)
     - [Access MagiCollections](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#access-magicollections)
     - [Optimize images with TinyPNG](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#optimize-images-with-tinypng)
     - [Validators](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#validators)
     - [Other tools](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#other-tools)
-- [[Templates Utils]]
+- [[Templates utils]]
     - [Tools](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#tools)
-- [[Javascript Utils]]
+- [[Javascript utils]]
     - [HTML elements with automatic Javascript behavior](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#html-elements-with-automatic-javascript-behavior)
     - [Commons](https://github.com/MagiCircles/MagiCircles/wiki/Python-Utils#commons)
 
