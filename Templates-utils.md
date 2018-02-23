@@ -24,7 +24,7 @@ Note that using template tags, either provided ones below or your own, adds a si
 | padzeros | Pad an integer with zeros | value, length | string |
 | split | Returns a list of strings from a string | string, splitter=',') | list |
 | startswith | Check if a string starts with another string | string, string | bool |
-| t | Translated string for terms in `django_translated`, see ⎡[Avoid generating translation terms for terms already available in Django framework](#avoid-generating-translation-terms-for-terms-already-available-in-django-framework)⎦ | string | localized string |
+| t | Translated string for terms in `django_translated`, see ⎡[[Avoid generating translation terms for terms already available in Django framework]]⎦ | string | localized string |
 | times | Create a range from 0 to value | value | list of integers |
 | trans_anon_format | Same than `trans_format` but parameters that are not named. Equivalent of `_('hello {}').format('Deby')` | string, **kwargs | string |
 | trans_format | Same than `format` but with a translated string. Equivalent of `_('hello {name}!').format(name='Deby')` | string, **kwargs | string |
