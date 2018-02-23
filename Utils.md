@@ -1,6 +1,6 @@
 *← Previous: [[References]]*
 
-# ↓ Children
+# ↓ Content
 
 - [[MagiModel utils]]
 - [[Python utils]]
