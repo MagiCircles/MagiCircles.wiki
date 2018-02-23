@@ -1,4 +1,4 @@
-*← Previous: [[Python utils]]*
+*↑ Parent: [[Python utils]]*
 
 - From anywhere:
   ```python
