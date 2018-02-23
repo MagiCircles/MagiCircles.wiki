@@ -1,4 +1,6 @@
-*← Previous: [[MagiModel utils]] or [[Models recommendations]]*
+*↑ Parent: [[Models recommendations]] and [[MagiModel utils]]*
+
+*← Previous: [[Save choices values as integer rather than strings]]*
 
 While the recommended Django way of storing a list of values in a model is to use a separate model with `ManyToMany`, it can be quite costly, since you will need extra queries to retrieve the values. For simple list of values like strings, you can store them as comma separated values.
 
