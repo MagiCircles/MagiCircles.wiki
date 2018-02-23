@@ -23,6 +23,7 @@ II. **Tutorials**
 4. [[Configuring the navbar]]
 5. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
+6. [[Translations]]
 
 III. **Recommendations**
 
