@@ -1,4 +1,4 @@
-*← Previous: [[Python utils]]
+*← Previous: [[Python utils]]*
 
 - From anywhere:
   ```python
