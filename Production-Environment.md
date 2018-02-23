@@ -23,12 +23,7 @@
    STATIC_ROOT = os.path.join(BASE_DIR, 'collected')
    ```
 
-2. Edit your LESS file `sample/static/less/style.less` to use the full paths for dependencies:
-   ```css
-   @import "../../../env/lib/python2.7/site-packages/magi/static/less/main.less";
-   @import "../../../env/lib/python2.7/site-packages/magi/static/less/mixins/buttons.less";
-   @import "../../../env/lib/python2.7/site-packages/magi/static/less/mixins/a.less";
-   ```
+2. Edit your LESS file `sample/static/less/style.less` to use the full paths for dependencies by commenting the indicated lines and uncommenting the indicated lines.
 
 3. Compile the CSS:
    ```shell
