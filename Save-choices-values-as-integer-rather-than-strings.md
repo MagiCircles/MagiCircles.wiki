@@ -1,0 +1,135 @@
+*← Previous: [[MagiModel utils]]*
+
+Instead of saving your choice field as a string which values is from a list of string choices, use integers. It makes the database queries faster when filtering.
+
+To do that, start your field name with `i_` like so:
+
+```python
+from magi.models import MagiModel, i_choices
+
+class Card(MagiModel):
+
+    POWER_CHOICES = (
+        _('Happy'),
+        _('Cool'),
+        _('Rock'),
+    )
+    i_power = models.PositiveIntegerField(choices=i_choices(POWER_CHOICES), default=0)
+```
+
+It will be stored as an integer in the database, but you can easily access the human readable value with:
+
+```python
+card.power   # will return _('Cool')
+card.i_power # will return 1
+```
+
+Note: your model must contain the list of choices with the right naming: `power` -> `POWER_CHOICES`, `super_power` -> `SUPER_POWER_CHOICES`.
+
+Note: Do not use dictionaries, as the order is not guaranteed. You may use an OrderedDict instead of a list of tuples if needed.
+
+If you need a clear way to compare the value, you may want to use untranslated values:
+
+```python
+if card.power == _('Happy'): # comparing translated strings doesn't work
+   ...
+```
+
+To do so, you can provide a string key to your choices like so:
+
+```python
+from magi.models import MagiModel, i_choices
+
+class Card(MagiModel):
+
+    POWER_CHOICES = (
+        ('happy', _('Happy')),
+        ('cool', _('Cool')),
+        ('rock', _('Rock')),
+    )
+    i_power = models.PositiveIntegerField(choices=i_choices(POWER_CHOICES), default=0)
+```
+
+You may now do:
+
+```python
+if card.power == 'happy':
+   ...
+```
+
+And you can access the translated value with:
+
+```python
+card.t_power # translated "Happy"
+```
+
+If filtering by these choices is done very often, you may also set a db index:
+```python
+    i_power = models.PositiveIntegerField(choices=i_choices(POWER_CHOICES), default=0, db_index=True)
+```
+
+If you need to initialize or update the value outside of the context of a form, you may want to retrieve the integer value for a given string field. You can do so using the class method `get_i`:
+
+```python
+new_card = models.Card.objects.create(name='Julia', i_power=models.Card.get_i('power', 'rock'))
+# or
+new_card.i_power = models.Card.get_i('power', 'cool')
+```
+
+Similarly, you may retrieve the integer value from the string value using `get_reverse_i`:
+
+```python
+print models.Card.get_reverse_i('cool') # will print 1
+```
+
+Note: If you want to change your choices in the future, keep in mind that you might need to update your database manually to reflect the correct integer values.
+
+You can still call your field `i_something` if you would like to enjoy the handy shortcuts provided by i_ but still want to store your value as something else than an integer. You just need to specify that your choices don't use i_choices using `SOMETHING_WITHOUT_I_CHOICES` like so:
+
+```python
+class Article(BaseMagiModel):
+    LANGUAGE_CHOICES = (
+        ('en', _('English')),
+        ('es', _('Spanish')),
+        ('ru', _('Russian')),
+        ('it', _('Italian')),
+    )
+    LANGUAGE_WITHOUT_I_CHOICES = True
+    i_language = models.CharField(_('Language'), max_length=10, choices=LANGUAGE_CHOICES, default='en')
+
+print article.language # will print en
+print article.i_language # will print en
+print article.t_language # will print English
+```
+
+If you want to provide more details for a specific choice, you can use a sub dictionary and create the choices from there, then use `getInfoFromChoices` to retrieve the details easily like so:
+
+```python
+from magi.item_model import BaseMagiModel, getInfoFromChoices
+
+class Article(BaseMagiModel):
+    LANGUAGES = OrderedDict([
+        ('ja', {
+            'translation': _('Japanese'),
+            'image': 'ja',
+        }),
+        ('en', {
+            'translation': _('English'),
+            'image': 'us',
+        }),
+        ('tw', {
+            'translation': _('Taiwanese'),
+            'image': 'tw',
+        }),
+        ('kr', {
+            'translation': _('Korean'),
+            'image': 'kr',
+        }),
+    ])
+    LANGUAGE_CHOICES = [(_name, _info['translation']) for _name, _info in LANGUAGES.items()]
+    i_language = models.PositiveIntegerField(_('Language'), choices=i_choices(LANGUAGE_CHOICES))
+    language_image = property(getInfoFromChoices('language', LANGUAGES, 'image'))
+    language_image_url = property(lambda _a: staticImageURL(_a.language_image, folder=u'language', extension='png'))
+```
+
+# → Next: [[Transform images before saving them]]
