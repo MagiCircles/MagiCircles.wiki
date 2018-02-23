@@ -1,4 +1,6 @@
-*← Previous: [[MagiModel utils]]*
+*↑ Parent: [[MagiModel utils]]*
+
+*← Previous: [[Transform images before saving them]]*
 
 It's recommended to add the choices in your field and let django validators and your database engine do the work for you.
 
