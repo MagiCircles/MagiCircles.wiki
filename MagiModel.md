@@ -107,7 +107,7 @@ In our example above, book would be retrieved when the propety `owner` is access
       queryset = models.Chapter.objects.select_related('book')
   ```
 - Use the provided `CacheOwner` - Or save a cache of the book in your model (recommended)
-    - See ⎡[Internal cache for foreign keys in models](#internal-cache-for-foreign-keys-in-models)⎦
+    - See ⎡[[Use an internal cache for foreign keys in models]]⎦
 
 # ℹ︎ See also: [[Models recommendations]]
 # → Next: [[MagiCollection]]
