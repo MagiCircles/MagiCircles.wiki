@@ -1,6 +1,6 @@
 *← Previous: [[Introduction|Home]]*
 
-# ↓ Children
+# ↓ Content
 
 1. [[Files tree]]
 2. [[Collections]]
