@@ -1,4 +1,6 @@
-*← Previous: [[Python utils]]*
+*↑ Parent: [[Python utils]]*
+
+*← Previous: [[Optimize images with TinyPNG]]*
 
 Validators may be used on forms and models.
 
