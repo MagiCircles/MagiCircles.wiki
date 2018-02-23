@@ -36,6 +36,7 @@ These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
 # → Next
 
+- [[Models upload]]
 - [[MagiModel images]]
 - [[BaseAccount model]]
 - [[Save choices values as integer rather than strings]]
