@@ -13,6 +13,8 @@ All the following functions are available in all pages. You can call them from a
 | genericAjaxError | You may use this function to handle errors in your ajax calls. It will simply display the error in an alert | xhr, ajaxOptions, thrownError | None |
 | directAddCollectible | To be used with buttons to add an item to your collection. Instead of loading the form to add in a modal, will attempt to load it in the background and submit it, then update the counter of total collected items. uniquePerOwner can also be set in data-unique-per-owner. | buttons, uniquePerOwner (optional, default=False) | None |
 
-# → Next
+# ↓ Children
 
 - [[HTML elements with automatic Javascript behavior]]
+
+# → Next: [[More]]
