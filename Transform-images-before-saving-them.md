@@ -4,4 +4,4 @@ You may provide a `tinypng_settings` dictionary in your MagiModel to let your fu
 
 For the full details of the dictionary, see ⎡[[Optimize images with TinyPNG]]⎦.
 
-# → Next: [[Check choices at form level instead of model level]]
+# → Next: [[Check choices at form level instead of model level]] or [[Default collections and pages]]
