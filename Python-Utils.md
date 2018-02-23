@@ -1,1 +1,37 @@
-WIP
+* ← Previous: [[MagiModel utils]]*
+
+Python utility functions are in `magi.utils`.
+
+```python
+from magi.utils import ordinalNumber
+
+print ordinalNumber(1) # 1st
+```
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| AttrDict | Make a python dictionary act like an object (ie you can do `the_dict.something` instead of `the_dict['something']`) | dict | AttrDict object |
+| ajaxContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
+| cuteFormFieldsForContext | See ⎡[CuteForm](#cuteform)⎦. | cuteform_fields, context, form=None | None |
+| custom_item_template | To be used in MagiCollections when using a custom template instead of the default one. | view | string |
+| dumpModel | Take an instance of a model and transform it into a dictonary with all its info (easily flattenable). Allows to delete an instance without losing data (used by Report collection) | instance | dictionary |
+| emailContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
+| getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
+| globalContext | Default context required by MagiCircles | request | dict |
+| justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
+| ordinalNumber | Returns 1st, 2nd, 3rd, 4th, etc. Not localized. | n | string |
+| propertyFromCollection | To be used in a view, will set the value to the value in the parent collection | property_name | any |
+| randomString | Generates a random string | length, choice=(string.ascii_letters + string.digits) | string |
+| redirectToProfile | Raises an exception that will make the current request redirect to the profile of the authenticated user. If specified, will redirect to a specific account anchor within the profile. | request, account=None | None (raises an exception) |
+| redirectWhenNotAuthenticated | Will check if the current user is authenticated, and if not, will redirect to the signup page with `next` set as the `current_url` | request, context, next_title=None | None (raises an exception) |
+| send_email | Send an email | subject, template_name, to=[], context={}, from_email=django_settings.AWS_SES_RETURN_PATH | None |
+| setSubField | Mostly used when overriding `to_fields`. See ⎡[to_fields method](#to_fields-method)⎦. | fields, field_name, value, key='icon' | None (updates fields in place) |
+| staticImageURL | Returns the full URL of a static asset (in `sample/static/img/...`) | path, folder=None, extension=None | string |
+| torfc2822 | Date format frequently used in Javascript | date | string |
+| tourldash | Takes any string and returns a URL-friendly string. Example: "Hi! You're awesome." becomes "Hi-You-re-awesome" | string | string |
+
+# → Next
+
+- [[Access MagiCollections]]
+- [[Optimize images with TinyPNG]]
+- [[Validators]]
