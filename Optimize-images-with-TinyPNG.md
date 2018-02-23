@@ -1,4 +1,6 @@
-*← Previous: [[Python utils]]*
+*↑ Parent: [[Python utils]]*
+
+*← Previous: [[Access MagiCollections]]*
 
 If you use the recommended MagiForm classes, you don't need to worry about optimizing images yourself. Outside of this context, you may use `shrinkImageFromData`:
 
