@@ -1,4 +1,4 @@
-* ← Previous: [[MagiModel utils]]*
+*← Previous: [[MagiModel utils]]*
 
 Python utility functions are in `magi.utils`.
 
