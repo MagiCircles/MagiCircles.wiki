@@ -1,4 +1,6 @@
-*← Previous: [[General recommendations]]*
+*↑ Parent: [[General recommendations]]*
+
+*← Previous: [[Avoid calling functions in templates]]*
 
 Some values shouldn't be calculated from the database every time, so it's recommended to write a script in `sample/management/commands/generate_settings.py` that will update the settings and call that script in a cron or a scheduler.
 
