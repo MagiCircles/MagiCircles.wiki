@@ -1,4 +1,4 @@
-I. **[[Introduction]]**
+I. **[[Introduction|Home]]**
 
 - [[Getting started with MagiCircles|Home]]
 - [[Local setup]]
