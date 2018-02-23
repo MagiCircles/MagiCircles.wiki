@@ -132,4 +132,4 @@ class Article(BaseMagiModel):
     language_image_url = property(lambda _a: staticImageURL(_a.language_image, folder=u'language', extension='png'))
 ```
 
-# → Next: [[Transform images before saving them]]
+# → Next: [[Store comma separated values]]
