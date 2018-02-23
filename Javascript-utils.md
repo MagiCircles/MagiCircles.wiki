@@ -13,6 +13,31 @@ All the following functions are available in all pages. You can call them from a
 | genericAjaxError | You may use this function to handle errors in your ajax calls. It will simply display the error in an alert | xhr, ajaxOptions, thrownError | None |
 | directAddCollectible | To be used with buttons to add an item to your collection. Instead of loading the form to add in a modal, will attempt to load it in the background and submit it, then update the counter of total collected items. uniquePerOwner can also be set in data-unique-per-owner. | buttons, uniquePerOwner (optional, default=False) | None |
 
+### Commons
+
+A bunch of "common" functions are called together when:
+- on load of any page
+- when a view is loaded in a modal
+- when a new pagination page is loaded
+
+You may call `loadCommons` again if needed, for example if you load new HTMl within the page. You may also call these functions individually.
+
+Functions called (in this order):
+
+| Name | Description |
+|------|-------------|
+| loadToolTips | Load Bootstrap tooltips. [Learn more](http://getbootstrap.com/javascript/#tooltips). |
+| loadPopovers | Load Bootstrap popovers. [Learn more](http://getbootstrap.com/javascript/#popovers) |
+| formloaders | See ⎡[Make a form only submittable once](#make-a-form-only-submittable-once)⎦. |
+| dateInputSupport | Check if the current browser has support for HTML5 date input and if not (= just a text input), will show a help text with the date format. |
+| hideStaffButtons | See ⎡[Hide staff-only buttons](#hide-staff-only-buttons)⎦. |
+| ajaxModals | See ⎡[Load an Ajax page in a modal](#load-an-ajax-page-in-a-modal)⎦.
+| loadCountdowns | See ⎡[Countdowns](#countdowns)⎦ |
+| loadTimezones | See ⎡[Timezones](#timezones)⎦ |
+| loadMarkdown | See ⎡[Markdown](#markdown)⎦ |
+| reloadDisqus | Will force reload Disqus script that displays the total number of comments in the link to the comment section of a page. |
+| directAddCollectible($('[data-quick-add-to-collection="true"]')) | Will load Javascript utility to quickly add collectibles to your collection. |
+
 # ↓ Children
 
 - [[HTML elements with automatic Javascript behavior]]
