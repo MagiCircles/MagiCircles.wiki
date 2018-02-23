@@ -1,8 +1,5 @@
 *← Previous: [[Local setup]] or [[Start a new website]]*
 
-Frequent problems
------------------
-
 - **I can't install / get errors for some requirements**
 
   ⚠️ Make sure you're using Python 2 and not Python 3.
