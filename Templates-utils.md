@@ -1,3 +1,5 @@
+*↑ Parent: [[Utils]]*
+
 *← Previous: [[Python utils]]*
 
 MagiCircles provides a set of utility functions for templates. You can load them using `tools`:
