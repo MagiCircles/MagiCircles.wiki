@@ -1,4 +1,6 @@
-*← Previous: [[MagiModel utils]] or [[Models recommendations]]*
+*↑ Parent: [[Models recommendations]] and [[MagiModel utils]]*
+
+*← Previous: [*[[Models recommendations]]*] [[Create utility functions in models]] and [*[[MagiModel utils]]*] [[BaseAccount model]]*
 
 Instead of saving your choice field as a string which values is from a list of string choices, use integers. It makes the database queries faster when filtering.
 
