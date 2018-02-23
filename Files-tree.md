@@ -8,7 +8,7 @@ Required files are marked with ✳️. Any other file is optional and you should
     - ✳️`settings.py`: the settings of your website: [[Website settings]]
     - ✳️`models.py`: your models: [[MagiModel]]
     - ✳️`magicollections.py`: your magicollections: [[MagiCollection]]
-    - `forms.py`: your forms: [[MagiForm]] (including [filter forms: [[MagiFiltersForm]])
+    - `forms.py`: your forms: [[MagiForm]] (including filter forms: [[MagiFiltersForm]])
     - `views.py`: your standalone pages: [[Single pages]]
     - `utils.py`: your utility functions
     - `admin.py`: settings of your admin panel (for super users only)
