@@ -1,6 +1,6 @@
 *↑ Parent: [[MagiModel utils]]*
 
-*← Previous: [[MModels upload]]*
+*← Previous: [[Models upload]]*
 
 If your model contains images, you may access the following properties for each of the images, where `image` is the name of the field:
 
