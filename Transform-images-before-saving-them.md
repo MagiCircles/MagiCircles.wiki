@@ -1,4 +1,4 @@
-*← Previous: [[MagiModel utils]]
+*← Previous: [[MagiModel utils]]*
 
 You may provide a `tinypng_settings` dictionary in your MagiModel to let your future MagiForm know how to transform your images before saving them.
 
