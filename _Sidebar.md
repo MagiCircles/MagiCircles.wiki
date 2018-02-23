@@ -45,11 +45,11 @@ IV. **API**
 - [[Default collections and pages]]
 - [[Website settings]]
 - [[MagiCollection settings]]
-    1. [[All views|MagiCollection settings - All views]]
-    1. [[List view|MagiCollection settings - List view]]
-    1. [[Item view|MagiCollection settings - Item view]]
-    1. [[Add view|MagiCollection settings - Add view]]
-    1. [[Edit view|MagiCollection settings - Edit view]]
+    1. [[All views|MagiCollection settings in All views]]
+    1. [[List view|MagiCollection settings in List view]]
+    1. [[Item view|MagiCollection settings in Item view]]
+    1. [[Add view|MagiCollection settings in Add view]]
+    1. [[Edit view|MagiCollection settings in Edit view]]
 
 V. **Utils**
 
