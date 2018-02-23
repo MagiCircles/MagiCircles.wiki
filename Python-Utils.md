@@ -38,4 +38,4 @@ print ordinalNumber(1) # 1st
 - [[Optimize images with TinyPNG]]
 - [[Validators]]
 
-# → Next: [[Template utils]]
+# → Next: [[Templates utils]]
