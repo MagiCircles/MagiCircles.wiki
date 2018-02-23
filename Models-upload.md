@@ -1,4 +1,4 @@
-*← Previous: [[MagiModel utils]]*
+*↑ Parent: [[MagiModel utils]]*
 
 ```python
 from magi.utils import uploadToRandom, uploadItem
