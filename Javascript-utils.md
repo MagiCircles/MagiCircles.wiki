@@ -1,3 +1,4 @@
+*↑ Parent: [[Utils]]*
 *← Previous: [[Templates utils]]*
 
 All the following functions are available in all pages. You can call them from any javascript file, as long as it's included after the inclusion of all the main Javascript files.
