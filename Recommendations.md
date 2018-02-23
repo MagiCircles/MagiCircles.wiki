@@ -1,6 +1,6 @@
 *← Previous: [[Tutorials]]*
 
-# ↓ Children
+# ↓ Content
 
 - [[General recommendations]]
 - [[Models recommendations]]
