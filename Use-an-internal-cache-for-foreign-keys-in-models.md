@@ -1,4 +1,6 @@
-*← Previous: [[Models recommendations]]*
+*↑ Parent: [[Models recommendations]]*
+
+*← Previous: [[Override unicode in models]]*
 
 Use an internal cache for fields in forein keys that are accessed often, to avoid extra `JOIN` in your queries (ie `select_related`) which slow down the queries.
 
