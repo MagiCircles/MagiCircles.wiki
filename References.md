@@ -1,6 +1,6 @@
 *← Previous: [[Recommendations]]*
 
-# ↓ Children
+# ↓ Content
 
 - [[Default collections and pages]]
 - [[Website settings]]
