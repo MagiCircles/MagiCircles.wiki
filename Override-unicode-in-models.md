@@ -1,4 +1,4 @@
-*← Previous: [[Models recommendations]]*
+*↑ Parent: [[Models recommendations]]*
 
 MagiModel already has a `__unicode__` method, but since it's used extensively, it's highly recommended to override it and not rely on its default value.
 
