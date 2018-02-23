@@ -1,3 +1,5 @@
+*↑ Parent: [[Utils]]*
+
 All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following class methods:
 
 | Name | Description | Parameters | Return value |
@@ -34,7 +36,7 @@ All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the 
 
 These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
-# → Next
+# ↓ Children
 
 - [[Models upload]]
 - [[MagiModel images]]
@@ -43,3 +45,5 @@ These properties are only available for `MagiModel` and not `BaseMagiModel`.
 - [[Store comma separated values]]
 - [[Transform images before saving them]]
 - [[Check choices at form level instead of model level]]
+
+# → Next: [[Python utils]]
