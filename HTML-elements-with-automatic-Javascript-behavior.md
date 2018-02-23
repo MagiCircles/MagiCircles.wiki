@@ -1,4 +1,4 @@
-*↑ Parent: [[Javascript utils]]
+*↑ Parent: [[Javascript utils]]*
 
 ### HTML elements with automatic Javascript behavior
 
