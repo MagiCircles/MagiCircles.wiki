@@ -1,4 +1,4 @@
-*← Previous: [[General recommendations]]*
+*↑ Parent: [[General recommendations]]*
 
 In some languages, the order of the words in a sentence might not be what you expect. If you force the order of words with concatenation, you make the translators' job very hard, if not impossible.
 
