@@ -127,7 +127,7 @@
 
 1. **Make your models inherit from MagiModel**
 
-    See ⎡[MagiModel](#models)⎦ documentation.
+    See ⎡[[MagiModel]]⎦ documentation.
 
     - Add `collection_name` before your model's fields
     - If your model uses `account` to determine the owner, make it inherit from `AccountAsOwnerModel`
@@ -229,11 +229,11 @@
 
 1. **Make your forms inherit from MagiForm or MagiFiltersForm**
 
-    See ⎡[MagiForm](#magiform)⎦ and ⎡[MagiFilter](#magifilter)⎦ documentations.
+    See ⎡[[MagiForm]]⎦ and ⎡[[MagiFiltersForm]]⎦ documentations.
 
-    Do not use `get_queryset` (previously `filter_queryset`) to filter the result of the filters side bar. Instead, use [MagiFiltersForm](#magifilter).
+    Do not use `get_queryset` (previously `filter_queryset`) to filter the result of the filters side bar. Instead, use [[MagiFiltersForm]].
 
-    Do not use `before_save` and `after_save` if possible, and prefer customizing your [MagiForm](#magiform).
+    Do not use `before_save` and `after_save` if possible, and prefer customizing your [[MagiForm]].
 
     If you used to manually call TinyPNG for your images, you may now remove this code since MagiForm will do it for you.
 
@@ -254,7 +254,7 @@
     <a href="{{ card.item_url }}">{{ card.open_sentence }}}</a>
     ```
 
-    See all sentences helpers in ⎡[MagiModel documentation](#inherit-from-magimodel-and-provide-a-name)⎦
+    See all sentences helpers in ⎡[[MagiModel]]⎦ and ⎡[[MagiModel utils]]⎦.
 
     ```
     emacs `gs "'Open'" | \grep -v bower | \grep -v locale | \grep -v collected`
@@ -268,7 +268,7 @@
     Some languages don't have the same order of words for these sentences, so it is not recommended to concatenate words.
     It also applies to any other sentences you created like that.
 
-    See ⎡[Don't concatenate translated strings](#dont-concatenate-translated-string)⎦.
+    See ⎡[[Don't concatenate translated strings]]⎦.
 
 
 1. **Use links helpers in MagiModel**
@@ -284,7 +284,7 @@
     <a href="{{ card.item_url }}">...</a>
     ```
 
-    See all links helpers in ⎡[MagiModel documentation](#inherit-from-magimodel-and-provide-a-name)⎦
+    See all links helpers in ⎡[[MagiModel]]⎦ and ⎡[[MagiModel utils]]⎦.
 
     ```
     emacs `gs "/card" | \grep -v bower | \grep -v locale | \grep -v collected`
