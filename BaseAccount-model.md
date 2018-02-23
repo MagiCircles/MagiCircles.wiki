@@ -1,4 +1,6 @@
-*← Previous: [[MagiModel utils]]*
+*↑ Parent: [[MagiModel utils]]*
+
+*← Previous: [[MagiModel images]]*
 
 You have to provide the model class that corresponds to an account (see [Start a new website](#start-a-new-website)):
 
