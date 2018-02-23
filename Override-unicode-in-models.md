@@ -21,7 +21,7 @@ def __unicode__(self):
     return self.name
 ```
 
-  If you want to use an internal cache (see ⎡[[Internal cache for foreign keys in models]]⎦) in your unicode function, only do it when the object has actually been created, like so:
+  If you want to use an internal cache (see ⎡[[Use an internal cache for foreign keys in models]]⎦) in your unicode function, only do it when the object has actually been created, like so:
 
 ```python
 def __unicode__(self):
