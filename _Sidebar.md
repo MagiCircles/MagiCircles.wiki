@@ -1,11 +1,11 @@
-I. **Introduction**
+I. **[[Introduction]]**
 
 - [[Getting started with MagiCircles|Home]]
 - [[Local setup]]
 - [[Start a new website]]
 - [[Frequent problems]]
 
-II. **Tutorials**
+II. **[[Tutorials]]**
 
 1. [[Files tree]]
 2. [[Collections]]
@@ -25,7 +25,7 @@ II. **Tutorials**
     - [[Disable activities]]
 6. [[Translations]]
 
-III. **Recommendations**
+III. **[[Recommendations]]**
 
 - [[General recommendations]]
     - [[Don't concatenate translated strings]]
@@ -40,7 +40,7 @@ III. **Recommendations**
     - [[Store comma separated values]]
     - [[Transform images before saving them]]
 
-IV. **API**
+IV. **[[References]]**
 
 - [[Default collections and pages]]
 - [[Website settings]]
@@ -51,7 +51,7 @@ IV. **API**
     1. [[Add view|MagiCollection settings in Add view]]
     1. [[Edit view|MagiCollection settings in Edit view]]
 
-V. **Utils**
+V. **[[Utils]]**
 
 - [[MagiModel utils]]
     - [[Models upload]]
@@ -69,7 +69,7 @@ V. **Utils**
 - [[Javascript utils]]
     - [[HTML elements with automatic Javascript behavior]]
 
-VI. **More**
+VI. **[[More]]**
 
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
