@@ -1,4 +1,4 @@
-*↑ Parent: [[Website settings]]*
+*↑ Parent: [[MagiCollection settings]]*
 
 - All views share the following settings (can be overriden):
 
