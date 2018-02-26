@@ -20,15 +20,15 @@
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
 | enabled | Is the collection enabled? When not, it won't be initialized at all and won't be available when getting a collection by name. | True | |
-| filter_cuteform | See ⎡[CuteForm](#cuteform)⎦. Can be overriden in ListView, AddView and EditView. | | |
+| filter_cuteform | See ⎡[[CuteForm]]⎦. Can be overriden in ListView, AddView and EditView. | | |
 | form_class | Form class to add / edit an item. Can be a method (see below). Can be overriden per view. | AutoForm | IdolForm |
-| icon | String name of a [flaticon](#flaticon) that illustrates the collection (used in navbar) | None | 'album' |
+| icon | String name of a [[flaticon]] that illustrates the collection (used in navbar) | None | 'album' |
 | image | Path to image that illustrates the collection (used in navbar + when adding/editing items + when share_image not available) | None | 'card.png' |
 | item_buttons_classes | Only used in ListView and ItemView. Classes used for the buttons under items. Can be overriden in ItemView and ListView. | ['btn', 'btn-secondary', 'btn-lines'] | |
 | multipart | Are Add/Edit forms multipart (ie contain files upload)? Can be overriden per view. |
 | name | Name of the collection, unique | Lowercased name of the class without `collection` | 'card' |
 | navbar_link | Should a link to the list view of this collection appear in the nav bar? | True | |
-| navbar_link_list | Name of the [nav bar list](#nav-bar-lists) in which the link is going to appear | None | 'more' |
+| navbar_link_list | Name of the nav bar list (See ⎡[[Configuring the navbar]]⎦) in which the link is going to appear | None | 'more' |
 | navbar_link_list_divider_after | When `navbar_link_list` is specific, whould display a divider after the button? | False | |
 | navbar_link_list_divider_before | When `navbar_link_list` is specific, whould display a divider before the button? | False | |
 | navbar_link_title | When `navbar_link` is True, title displayed as a button | Value of plural_title | _('Friends') |
@@ -46,7 +46,7 @@
 | show_item_buttons_as_icons | Should only icons be displayed in buttons under each items? False = also shows text. Can be overriden in ItemView and ListView. | False | |
 | show_item_buttons_in_one_line | Show butons under each item in one line? False = displays buttons each under the other. Can be overriden in ItemView and ListView. | True | |
 | show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be overriden in ItemView and ListView. | True | |
-| types | See ⎡[Item Types](#item-types)⎦ | | |
+| types | See ⎡[[Item Types]]⎦ | | |
 
 # ↓ Children
 
