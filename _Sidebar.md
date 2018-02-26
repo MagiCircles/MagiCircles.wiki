@@ -1,6 +1,7 @@
 I. **[[Introduction|Home]]**
 
 - [[Getting started with MagiCircles|Home]]
+- [[Join the MagiCircles family]]
 - [[Local setup]]
 - [[Start a new website]]
 - [[Frequent problems]]
