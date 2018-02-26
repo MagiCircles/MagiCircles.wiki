@@ -1,0 +1,36 @@
+*↑ Parent: [[MagiCollection]]*
+
+*← Previous: [[CuteForm]]*
+
+List views can have alternative views. For example, you may want to provide a condensed table of data to show stats.
+
+Your alt view must provide:
+- `verbose_name`
+
+You can provide (which will override the value provided in [[MagiCollection settings in List view]]):
+- `template`
+- `display_style`
+- `display_style_table_fields`
+- `per_line`
+
+```python
+class CardCollection(MagiCollection):
+    ...
+    class ListView(MagiCollection.ListView):
+        ...
+        alt_views = MagiCollection.ListView.alt_views + [
+            ('statistics', {
+                'verbose_name': _('Statistics'),
+                'template': 'default_item_table_view',
+                'display_style': 'table',
+                'display_style_table_fields': [
+                    'image', 'image_trained',
+                    'smile_min', 'smile_max', 'smile_trained_max',
+                    'pure_min', 'pure_max', 'pure_trained_max',
+                    'cool_min', 'cool_max', 'cool_trained_max',
+                ],
+            }),
+        ]
+```
+
+# → Next: [[Item Types]]
