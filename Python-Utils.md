@@ -27,7 +27,7 @@ print ordinalNumber(1) # 1st
 | redirectToProfile | Raises an exception that will make the current request redirect to the profile of the authenticated user. If specified, will redirect to a specific account anchor within the profile. | request, account=None | None (raises an exception) |
 | redirectWhenNotAuthenticated | Will check if the current user is authenticated, and if not, will redirect to the signup page with `next` set as the `current_url` | request, context, next_title=None | None (raises an exception) |
 | send_email | Send an email | subject, template_name, to=[], context={}, from_email=django_settings.AWS_SES_RETURN_PATH | None |
-| setSubField | Mostly used when overriding `to_fields`. See ⎡[to_fields method](#to_fields-method)⎦. | fields, field_name, value, key='icon' | None (updates fields in place) |
+| setSubField | Mostly used when overriding `to_fields`. See ⎡[[MagiFields]]⎦. | fields, field_name, value, key='icon' | None (updates fields in place) |
 | staticImageURL | Returns the full URL of a static asset (in `sample/static/img/...`) | path, folder=None, extension=None | string |
 | torfc2822 | Date format frequently used in Javascript | date | string |
 | tourldash | Takes any string and returns a URL-friendly string. Example: "Hi! You're awesome." becomes "Hi-You-re-awesome" | string | string |
