@@ -1,4 +1,4 @@
-*↑ Parent: [[Tutorials]]*
+*↑ Parent: [[References]]*
 
 This is the recommended file tree for your MagiCircles projects.
 
@@ -55,4 +55,4 @@ Required files are marked with ✳️. Any other file is optional and you should
 - ✳️`manage.py`: default django script script to run commands
 - ✳️`requirements.txt`: your python dependencies
 
-# → Next: [[Collections]]
+# → Next: [[Default collections and pages]]
