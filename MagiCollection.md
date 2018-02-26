@@ -21,7 +21,6 @@ For each collection, you may also override the fields and methods. When overridi
 - [[CuteForm]]
 - [[Alt views]]
 - [[Item Types]]
-- [[Account collection]]
 - [[API]]
 
 # → Next: [[MagiForm]]
