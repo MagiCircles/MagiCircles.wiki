@@ -36,7 +36,7 @@ All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the 
 
 These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
-# ↓ Children
+# ↓ Content
 
 - [[Models upload]]
 - [[MagiModel images]]
