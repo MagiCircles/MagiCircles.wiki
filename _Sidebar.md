@@ -14,6 +14,7 @@ II. **[[Tutorials]]**
         - [[Views]]
         - [[Collectible]]
         - [[CuteForm]]
+        - [[Alt views]]
         - [[Item Types]]
         - [[Account collection]]
         - [[API]]
@@ -51,6 +52,8 @@ IV. **[[References]]**
     - [[Item view|MagiCollection settings in Item view]]
     - [[Add view|MagiCollection settings in Add view]]
     - [[Edit view|MagiCollection settings in Edit view]]
+    - [[Account collection settings]]
+- [[Abstract models]]
 
 V. **[[Utils]]**
 
