@@ -1,0 +1,17 @@
+*↑ Parent: [[MagiCollection settings]]*
+
+*← Previous: [[MagiCollection settings in Edit view]]*
+
+You can override the following variables in account collection:
+
+| View | Name | Type | Description |
+|------|------|------|-------------|
+| Add view | simpler_form | Form class | If you provide it, it will use it instead of the form_class by default and display an "Advanced" button to switch back to the full form. |
+
+You can override the following methods in account collection:
+
+| View | Name | Parameters | Return value | Description |
+|------|------|------------|--------------|-------------|
+| None | get_profile_account_tabs | request, context, account | Ordered dict that: <ul><li>MUST contain name, callback (except for about)</li><li>May contain icon, image, callback</li></ul> | List of tabs displayed on profile page, called by ItemView of User (corresponds to profile view) |
+
+# → Next: [[Abstract models]]
