@@ -2,6 +2,8 @@
 
 *← Previous: [[Translations]]*
 
+![](https://i.imgur.com/kFanWs3.png)
+
 1. Enable StaffConfiguration collection:
 
     ```python
@@ -34,6 +36,12 @@
 from django.conf import settings as django_settings
 
 STAFF_CONFIGURATIONS = django_settings.STAFF_CONFIGURATIONS
+```
+
+5. In production, you can run this command to populate the database with the default staff configurations:
+
+```shell
+python manage.py populate_staffconfigurations
 ```
 
 # → Next: [[Recommendations]]
