@@ -25,6 +25,7 @@ II. **[[Tutorials]]**
 4. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
 5. [[Translations]]
+6. [[Allow your staff team to change configurations]]
 
 III. **[[Recommendations]]**
 
