@@ -1,0 +1,62 @@
+*↑ Parent: [[References]]*
+
+*← Previous: [[Website settings]]*
+
+- Required settings:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| queryset | Queryset to get the items, don't forget to use `select_related` when you always use fields in foreign key (or use a cache in model). | *required* | models.Card.objects.all() |
+
+- Highly recommended settings:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| plural_title | Localized title for multiple items, visible for website's users | Capitalized key + 's' | _('Cards') |
+| title | Localized title for one item, visible for website's users  | Capitalized key | _('Card') |
+
+- Other available settings:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| enabled | Is the collection enabled? When not, it won't be initialized at all and won't be available when getting a collection by name. | True | |
+| filter_cuteform | See ⎡[CuteForm](#cuteform)⎦. Can be overriden in ListView, AddView and EditView. | | |
+| form_class | Form class to add / edit an item. Can be a method (see below). Can be overriden per view. | AutoForm | IdolForm |
+| icon | String name of a [flaticon](#flaticon) that illustrates the collection (used in navbar) | None | 'album' |
+| image | Path to image that illustrates the collection (used in navbar + when adding/editing items + when share_image not available) | None | 'card.png' |
+| item_buttons_classes | Only used in ListView and ItemView. Classes used for the buttons under items. Can be overriden in ItemView and ListView. | ['btn', 'btn-secondary', 'btn-lines'] | |
+| multipart | Are Add/Edit forms multipart (ie contain files upload)? Can be overriden per view. |
+| name | Name of the collection, unique | Lowercased name of the class without `collection` | 'card' |
+| navbar_link | Should a link to the list view of this collection appear in the nav bar? | True | |
+| navbar_link_list | Name of the [nav bar list](#nav-bar-lists) in which the link is going to appear | None | 'more' |
+| navbar_link_list_divider_after | When `navbar_link_list` is specific, whould display a divider after the button? | False | |
+| navbar_link_list_divider_before | When `navbar_link_list` is specific, whould display a divider before the button? | False | |
+| navbar_link_title | When `navbar_link` is True, title displayed as a button | Value of plural_title | _('Friends') |
+| plural_name | Multiple items string, used in URLs | key + 's' | 'cards' |
+| report_allow_edit | Should staff members be allowed to delete a reported item? Otherwise, only administrators will be able to. | True | |
+| report_allow_edit | Should staff members be allowed to edit a reported item? Otherwise, only administrators will be able to. | True | |
+| report_delete_templates | A dictionary of reasons why a reported item should be deleted. The key is a short title for the reason, and the value is a fully detailed message that will be sent to the owner when the item gets deleted. Both shouldn't be localized. | {} | ```{ 'Illegal content': 'Something you shared in this activity was illegal so it has been edited.' }```|
+| report_edit_templates | A dictionary of reasons why a reported item should be edited. The key is a short title for the reason, and the value is a fully detailed message that will be sent to the owner when the item gets edited. Both shouldn't be localized. | {} | ```{ 'Illegal content': 'Something you shared in this activity was illegal so it has been edited.' }```|
+| reportable | When the `ReportCollection` is enabled and this is set to `True`, items can be reported. Staff will then be able to review reports and ignore, edit the item or delete it if necessary. | True | |
+| share_image | Path to image people can see when they share the pages of this collection on social media, can be a callable that takes (collection, view, item=None). Can be overriden per view. | Value of image | 'sample_screenshot.png' |
+| show_collect_button | Should button(s) to add a collectible to your collection be displayed under each item? When multiple collectible exist, you may provide a dictionary of { collectibleCollectionName: boolean }. Can be overriden in ItemView and ListView. | True |
+| show_edit_button | Should the edit button under each item be displayed? (Note: will not be displayed regardless of this setting if the edit view is disabled or the current user doesn't have permissions.) Can be overriden in ItemView and ListView. | True | |
+| show_edit_button_superuser_only | If the edit button under each item is available for staff only, should it be shown for super users only? Note: it doesn't prevent staff to go to the edit page themselves if they have permission. Can be overriden in ItemView and ListView. | False | |
+| show_item_buttons | Let MagiCircles display the buttons under each items automatically? Set to False if you'd like to insert the buttons yourself. To insert the buttons anywhere in your item template, use `{% include 'include/below_item.html' with buttons_only=True show_item_buttons=True %}`. Can be overriden in ItemView and ListView. | True | |
+| show_item_buttons_as_icons | Should only icons be displayed in buttons under each items? False = also shows text. Can be overriden in ItemView and ListView. | False | |
+| show_item_buttons_in_one_line | Show butons under each item in one line? False = displays buttons each under the other. Can be overriden in ItemView and ListView. | True | |
+| show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be overriden in ItemView and ListView. | True | |
+| types | See ⎡[Item Types](#item-types)⎦ | | |
+
+
+# ↓ Children
+
+- [[All views|MagiCollection settings in All views]]
+- [[List view|MagiCollection settings in List view]]
+- [[Item view|MagiCollection settings in Item view]]
+- [[Add view|MagiCollection settings in Add view]]
+- [[Edit view|MagiCollection settings in Edit view]]
+
+# ℹ︎ See also: [[Magicollection]]
+
+# → Next: [[Utils]]
