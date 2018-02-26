@@ -32,4 +32,4 @@ For each type, you may specify the following settings in its dictionary:
 
 The type will be passed to the formClass when it's initialized, which allows you to reuse the same form class for all your types if you'd like.
 
-# → Next: [[Account collection]]
+# → Next: [[API]]
