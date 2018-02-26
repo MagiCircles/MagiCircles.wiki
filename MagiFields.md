@@ -4,7 +4,7 @@
 
 ![](https://i.imgur.com/1cxcweW.png)
 
-`MagiField` is a class planned to be developed in the future, allowing you to customize fields based view. The plan is to make it very similar to how you customize forms in Django.
+`MagiFields` is a class planned to be developed in the future, allowing you to customize fields based view. The plan is to make it very similar to how you customize forms in Django.
 
 At the moment, the feature is not developed yet.
 
