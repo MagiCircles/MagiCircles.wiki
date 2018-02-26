@@ -32,4 +32,4 @@ When providing your own form, in addition to what [Django forms](https://docs.dj
 
 # ℹ︎ See also: [[MagiForm]]
 
-# → Next: [[Utils]]
+# → Next: [[MagiFiltersForm settings]]
