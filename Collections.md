@@ -1,7 +1,5 @@
 *↑ Parent: [[Tutorials]]*
 
-*← Previous: [[Files tree]]*
-
 ![](http://i.imgur.com/9M0K2G3.png)
 
 MagiCircles' most powerful feature is the collections, or "MagiCollections".
