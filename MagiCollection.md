@@ -19,6 +19,7 @@ For each collection, you may also override the fields and methods. When overridi
 - [[Views]]
 - [[Collectible]]
 - [[CuteForm]]
+- [[Alt views]]
 - [[Item Types]]
 - [[Account collection]]
 - [[API]]
