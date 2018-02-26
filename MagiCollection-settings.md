@@ -48,7 +48,6 @@
 | show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be overriden in ItemView and ListView. | True | |
 | types | See ⎡[Item Types](#item-types)⎦ | | |
 
-
 # ↓ Children
 
 - [[All views|MagiCollection settings in All views]]
