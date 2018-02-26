@@ -1,5 +1,11 @@
 *← Previous: [[Getting started with MagiCircles|Home]]*
 
+#### Planning to contribute to a website made with MagiCircles?
+
+If you didn't already, make sure you [join the developers team](https://github.com/MagiCircles/Circles/wiki/Developers-guide) before getting started.
+
+## Local setup
+
 You will need to follow these steps only the first time you install your local development environment.
 
 1. Install pre-requirements
