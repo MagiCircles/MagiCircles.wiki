@@ -8,5 +8,6 @@
 - [[Abstract models]]
 - [[MagiForm settings]]
 - [[MagiFiltersForm settings]]
+- [[Single pages settings]]
 
 # → Next: [[Utils]]
