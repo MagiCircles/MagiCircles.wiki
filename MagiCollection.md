@@ -14,7 +14,7 @@ For each collection, you may also override the fields and methods. When overridi
 
 # ℹ︎ See also: [[MagiCollection settings]]
 
-# ↓ Children
+# ↓ Content
 
 - [[Views]]
 - [[Collectible]]
