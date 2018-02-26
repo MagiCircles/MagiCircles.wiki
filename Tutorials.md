@@ -2,11 +2,10 @@
 
 # ↓ Content
 
-1. [[Files tree]]
-2. [[Collections]]
-3. [[Single pages]]
-4. [[Configuring the navbar]]
-5. [[Enable and disable existing collections and pages]]
-6. [[Translations]]
+1. [[Collections]]
+2. [[Single pages]]
+3. [[Configuring the navbar]]
+4. [[Enable and disable existing collections and pages]]
+5. [[Translations]]
 
 # → Next: [[Recommendations]]
