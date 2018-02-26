@@ -48,6 +48,29 @@
 | show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be overriden in ItemView and ListView. | True | |
 | types | See ⎡[[Item Types]]⎦ | | |
 
+- All collections provide the following properties (not meant to be overriden):
+
+| Key | Value | Example |
+|-----|-------|---------|
+| add_sentence | Localized sentence you can use for a button to the AddView | 'Add card' |
+| edit_sentence | Localized sentence you can use for a button to the EditView | 'Edit card' |
+
+- All collections provide the following tools (not meant to be overriden):
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| get_add_url | Get the URL of the AddView for this collection | ajax=False, type=None | URL (string), example: `/cards/add/` or `/cards/add/rare/` (with type = `rare`) |
+| get_list_url | Get the URL of the ListView for this collection | ajax=False | URL (string), example: `/cards/` |
+
+- Available methods (can be overriden):
+
+| Name | Description | Parameters | Return value | Default |
+|------|-------------|------------|--------------|---------|
+| buttons_per_item | Used to display buttons below item, only for ItemView and ListView. Any new dictionary within the returned dictionary of buttons must contain the following keys: show, has_permissions, title, url, classes and may contain icon, image, url, open_in_new_window, ajax_url, ajax_title, extra_attributes. Can be overriden in ItemView and ListView. | view, request, context, item | Dictionary of dictionary | Will automatically determine and fill up buttons for collectibles, edit, report. |
+| form_class | Form class to add / edit an item. Doesn't have to be a method (see above). Can be overriden per view. | request, context | A form class | AutoForm |
+| get_queryset | Queryset used to retrieve the item(s). Can be overriden per view. | queryset, parameters, request | Django queryset | The queryset given as parameters |
+| to_fields | See ⎡[[MagiFields]]⎦ |
+
 # ↓ Children
 
 - [[All views|MagiCollection settings in All views]]
