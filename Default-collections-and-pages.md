@@ -59,7 +59,7 @@ Ajax:
 
 These 2 collections allow [the author of MagiCircles](http://db0.company) to monetize the platforms, pay for the server and pay for the development time needed to make these websites available.
 
-For this reason, it is not allowed to enable these 2 collections if you are using MagiCircles yourself. Only [the author of MagiCircles](http://db0.company) is allowed to monetize websites that use MagiCircles, except when given explicit authorization. [[Learn more|Home]].
+For this reason, it is not allowed to enable these 2 collections if you are using MagiCircles yourself (outside of Circles). Only [the author of MagiCircles](http://db0.company) is allowed to monetize websites that use MagiCircles, except when given explicit authorization. [[Join Circles]].
 
 # ℹ︎ See also: [[Enable and disable existing collections and pages]]
 
