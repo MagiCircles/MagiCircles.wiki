@@ -1,5 +1,7 @@
 *↑ Parent: [[References]]*
 
+*← Previous: [[Files tree]]*
+
 Some pages and collections are provided by default.
 
 ## Default pages
