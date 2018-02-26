@@ -6,5 +6,6 @@
 - [[Website settings]]
 - [[MagiCollection settings]]
 - [[Abstract models]]
+- [[MagiForm settings]]
 
 # → Next: [[Utils]]
