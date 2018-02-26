@@ -32,7 +32,7 @@ print ordinalNumber(1) # 1st
 | torfc2822 | Date format frequently used in Javascript | date | string |
 | tourldash | Takes any string and returns a URL-friendly string. Example: "Hi! You're awesome." becomes "Hi-You-re-awesome" | string | string |
 
-# ↓ Children
+# ↓ Content
 
 - [[Access MagiCollections]]
 - [[Optimize images with TinyPNG]]
