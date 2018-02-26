@@ -34,5 +34,5 @@ See also: [[MagiCollection methods in All views|MagiCollection settings in All v
 
 # ℹ︎ See also: [[Views]]
 
-# → Next: [[Utils]]
+# → Next: [[Account collection settings]]
 
