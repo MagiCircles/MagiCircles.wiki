@@ -44,7 +44,7 @@ Technologies
 
 It's open source and open for contributions.
 
-⚠️ If you plan to create your own website using MagiCircles, you might want to know that **you won't be able to monetize it**, and it's probably easier for you if you [[join the MagiCircles family]].
+⚠️ If you plan to create your own website using MagiCircles, you might want to know that **you won't be able to monetize it**, and it's probably easier for you if you [[join Circles]].
 
 Core concepts summary
 ---------------------
@@ -92,4 +92,4 @@ Check out the [[Local setup]] guide to follow instructions to set up a local wor
 
 ### → Starting your own website with MagiCircles?
 
-[[Join the MagiCircles family]] (or learn about restrictions if you don't).
+[[Join Circles]] (or learn about restrictions if you don't).
