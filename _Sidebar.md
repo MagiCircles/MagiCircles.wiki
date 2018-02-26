@@ -8,8 +8,7 @@ I. **[[Introduction|Home]]**
 
 II. **[[Tutorials]]**
 
-1. [[Files tree]]
-2. [[Collections]]
+1. [[Collections]]
     1. [[MagiModel]]
     2. [[MagiCollection]]
         - [[Views]]
@@ -21,11 +20,11 @@ II. **[[Tutorials]]**
     3. [[MagiForm]]
     4. [[MagiFiltersForm]]
     5. [[MagiFields]]
-3. [[Single pages]]
-4. [[Configuring the navbar]]
-5. [[Enable and disable existing collections and pages]]
+2. [[Single pages]]
+3. [[Configuring the navbar]]
+4. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
-6. [[Translations]]
+5. [[Translations]]
 
 III. **[[Recommendations]]**
 
@@ -44,6 +43,7 @@ III. **[[Recommendations]]**
 
 IV. **[[References]]**
 
+- [[Files tree]]
 - [[Default collections and pages]]
 - [[Website settings]]
 - [[MagiCollection settings]]
