@@ -27,7 +27,7 @@ Collections are generally composed of:
 - (Optional) The form: one or more classes that inherit from `MagiForm` that correspond to django forms, with some extra checks. Used to add/edit.
   - See ⎡[[MagiForm]]⎦
 - (Optional) The filters: class that inherits from `MagiFilter` that correspond to a django form and is used to search / filter results in the list page.
-  - See ⎡[[MagiFilters]]⎦
+  - See ⎡[[MagiFiltersForm]]⎦
 - (Optional) Fields views: a class that lets you configure how each field in an item looks like when displayed using the default item view, list table view or list ordering.
   - See ⎡[[MagiField]]⎦
 
