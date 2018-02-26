@@ -77,7 +77,7 @@ When customizing your collectible's MagiCollection, keep in mind that [[Item typ
 
 The selector to the item foreign key inside the collectible item model will be inferred from the model name (`Card` model -> `card`) but you can specify it within the collectible item model:
 
-```shell
+```python
 class StarterCard(AccountAsOwnerModel):
     collection_name = 'startercard'
     selector_to_collected_item = 'starter'
