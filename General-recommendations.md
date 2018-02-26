@@ -1,6 +1,6 @@
 *↑ Parent: [[Recommendations]]*
 
-# ↓ Children
+# ↓ Content
 
 - [[Don't concatenate translated strings]]
 - [[Avoid generating translation terms for terms already available in Django framework]]
