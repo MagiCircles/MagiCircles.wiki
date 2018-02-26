@@ -7,5 +7,6 @@
 3. [[Configuring the navbar]]
 4. [[Enable and disable existing collections and pages]]
 5. [[Translations]]
+6. [[Allow your staff team to change configurations]]
 
 # → Next: [[Recommendations]]
