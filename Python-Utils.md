@@ -14,7 +14,7 @@ print ordinalNumber(1) # 1st
 |------|-------------|------------|--------------|
 | AttrDict | Make a python dictionary act like an object (ie you can do `the_dict.something` instead of `the_dict['something']`) | dict | AttrDict object |
 | ajaxContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
-| cuteFormFieldsForContext | See ⎡[CuteForm](#cuteform)⎦. | cuteform_fields, context, form=None | None |
+| cuteFormFieldsForContext | See ⎡[[CuteForm]]⎦. | cuteform_fields, context, form=None | None |
 | custom_item_template | To be used in MagiCollections when using a custom template instead of the default one. | view | string |
 | dumpModel | Take an instance of a model and transform it into a dictonary with all its info (easily flattenable). Allows to delete an instance without losing data (used by Report collection) | instance | dictionary |
 | emailContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
