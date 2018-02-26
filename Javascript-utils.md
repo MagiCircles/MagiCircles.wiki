@@ -38,7 +38,7 @@ Functions called (in this order):
 | reloadDisqus | Will force reload Disqus script that displays the total number of comments in the link to the comment section of a page. |
 | directAddCollectible($('[data-quick-add-to-collection="true"]')) | Will load Javascript utility to quickly add collectibles to your collection. |
 
-# ↓ Children
+# ↓ Content
 
 - [[HTML elements with automatic Javascript behavior]]
 
