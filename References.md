@@ -7,5 +7,6 @@
 - [[MagiCollection settings]]
 - [[Abstract models]]
 - [[MagiForm settings]]
+- [[MagiFiltersForm settings]]
 
 # → Next: [[Utils]]
