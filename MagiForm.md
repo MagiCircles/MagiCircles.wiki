@@ -2,6 +2,8 @@
 
 *← Previous: [[MagiCollection]]*
 
+![](http://i.imgur.com/CjYBkCO.png)
+
 To customize the form that will be used when adding and editing an item, you can create your own form class in `forms.py`. Your class must inherit from `MagiForm`.
 
 If you don't provide a custom form class, `AutoForm` will be used, which will automatically detect which fields to display, which widget should be used for each and whether or not it's required.
@@ -22,8 +24,6 @@ class EventForm(AutoForm):
 ```
 
 MagiForm's behavior is similar to [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/), while `AutoForm` will try to detect automatically what should be the fields in the form.
-
-![](http://i.imgur.com/CjYBkCO.png)
 
 If you want to add some extra logic at the initialization of the form, you can override `__init__`:
 
