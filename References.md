@@ -2,6 +2,7 @@
 
 # ↓ Content
 
+- [[Files tree]]
 - [[Default collections and pages]]
 - [[Website settings]]
 - [[MagiCollection settings]]
