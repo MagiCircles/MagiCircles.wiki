@@ -1,5 +1,7 @@
 *← Previous: [[Getting started with MagiCircles|Home]]*
 
+![](http://i.imgur.com/nsFXA0Z.png)
+
 We have a group of over 150 people who all work together to maintain and grow websites made with MagiCircles.
 
 If you want to start a website with MagiCircles, we recommend you to join us:
@@ -12,8 +14,6 @@ If you want to start a website with MagiCircles, we recommend you to join us:
 - You'll have opportunities to meet great people who might even want to join your staff team to help you grow and maintain your website.
 
 ### [→ Join the MagiCircles family ←](https://goo.gl/forms/EDS5mAZ0eevGlpF82)
-
-![](http://i.imgur.com/nsFXA0Z.png)
 
 #### Not interested?
 
