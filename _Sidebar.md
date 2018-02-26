@@ -16,11 +16,10 @@ II. **[[Tutorials]]**
         - [[CuteForm]]
         - [[Alt views]]
         - [[Item Types]]
-        - [[Account collection]]
         - [[API]]
     3. [[MagiForm]]
-    4. [[MagiFilters]]
-    5. [[MagiField]]
+    4. [[MagiFiltersForm]]
+    5. [[MagiFields]]
 3. [[Single pages]]
 4. [[Configuring the navbar]]
 5. [[Enable and disable existing collections and pages]]
@@ -54,6 +53,9 @@ IV. **[[References]]**
     - [[Edit view|MagiCollection settings in Edit view]]
     - [[Account collection settings]]
 - [[Abstract models]]
+- [[MagiForm settings]]
+- [[MagiFiltersForm settings]]
+- [[Single pages settings]]
 
 V. **[[Utils]]**
 
