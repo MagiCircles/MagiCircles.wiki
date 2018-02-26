@@ -23,7 +23,7 @@ The settings of a navbar list may contain:
 
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
-| icon | String name of a [flaticon](#flaticon) that illustrates the nav bar list | None | 'fingers' |
+| icon | String name of a [[flaticon]] that illustrates the nav bar list | None | 'fingers' |
 | image | Path to image that illustrates the nav bar list | None | 'stuff.png' |
 | title | Localized name of the list or function that takes the context and return a string | *required* |
 
