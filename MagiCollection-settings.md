@@ -58,4 +58,6 @@
 
 # ℹ︎ See also: [[Magicollection]]
 
+# ℹ︎ See also: [[Views]]
+
 # → Next: [[Utils]]
