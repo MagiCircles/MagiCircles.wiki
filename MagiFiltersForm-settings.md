@@ -16,4 +16,4 @@ In your `MagiFiltersForm`, you may configure your fields using `MagiFilter` obje
 | to_value | function that takes the value and transforms the value if needed. May receive a string or a list. | None (will not transform the value) | lambda value: value + 1 |
 
 # ℹ︎ See also: [[MagiFiltersForm]]
-# → Next: [[Utils]]
+# → Next: [[Single pages settings]]
