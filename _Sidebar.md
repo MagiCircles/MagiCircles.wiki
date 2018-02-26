@@ -11,6 +11,7 @@ II. **[[Tutorials]]**
 2. [[Collections]]
     1. [[MagiModel]]
     2. [[MagiCollection]]
+        - [[Views]]
         - [[Collectible]]
         - [[CuteForm]]
         - [[Item Types]]
@@ -24,7 +25,6 @@ II. **[[Tutorials]]**
 5. [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
 6. [[Translations]]
-7. [[Allow your staff team to change configurations]]
 
 III. **[[Recommendations]]**
 
@@ -46,11 +46,11 @@ IV. **[[References]]**
 - [[Default collections and pages]]
 - [[Website settings]]
 - [[MagiCollection settings]]
-    1. [[All views|MagiCollection settings in All views]]
-    1. [[List view|MagiCollection settings in List view]]
-    1. [[Item view|MagiCollection settings in Item view]]
-    1. [[Add view|MagiCollection settings in Add view]]
-    1. [[Edit view|MagiCollection settings in Edit view]]
+    - [[All views|MagiCollection settings in All views]]
+    - [[List view|MagiCollection settings in List view]]
+    - [[Item view|MagiCollection settings in Item view]]
+    - [[Add view|MagiCollection settings in Add view]]
+    - [[Edit view|MagiCollection settings in Edit view]]
 
 V. **[[Utils]]**
 
@@ -75,5 +75,4 @@ VI. **[[More]]**
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
 - [[Production Environment]]
-- [[Translations]]
 - [[Flaticon]]
