@@ -1,4 +1,4 @@
-*← Previous: [[Getting started with MagiCircles|Home]]*
+*← Previous: [[Join Circles]]*
 
 Requirements
 ------------
