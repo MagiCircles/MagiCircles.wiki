@@ -13,7 +13,7 @@ List view for a staff member will hide all the staff buttons by default and you 
 
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
-| filter_form | Django form that will appear on the right side panel and allow people to search / filter. It's recommended to make it inherit from `MagiFilter`. | None (no side bar) | [Example](https://gist.github.com/db0company/819ec1900fb207f865be69b92ce62c8e#file-magicirclesexamples-py-L8) |
+| filter_form | Django form that will appear on the right side panel and allow people to search / filter. It's recommended to make it inherit from [[MagiFiltersForm]]. | None (no side bar) | [Example](https://gist.github.com/db0company/819ec1900fb207f865be69b92ce62c8e#file-magicirclesexamples-py-L8) |
 | ajax_pagination_callback | The name of a javascript function to call everytime a new page loads (including the first time) | None | "updateCards" (See [Example](https://gist.github.com/db0company/b9fde532eafb333beb57ab7903e69749#file-magicirclesexamples-js-L1)) |
 | alt_views | See ⎡[[Alt views]]⎦. | [] | |
 | auto_reloader | Should items be automatically reloaded when there is a change in ajax? (for example, when an item is edited through a modal within the same page) | True | |
