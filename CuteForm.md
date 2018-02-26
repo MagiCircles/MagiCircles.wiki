@@ -1,0 +1,68 @@
+*↑ Parent: [[MagiCollection]]*
+
+*← Previous: [[Collectible]]*
+
+![](http://i.imgur.com/nL7JVGw.png)
+
+CuteForm is a Javascript library that transforms your form `<select>` into selectable images. [Learn more](http://db0company.github.io/CuteForm/).
+
+Because it is used a lot by forms and filter forms in MagiCircles, an integration is provided directly within the collections, so you don't need to add extra Javascript dependencies.
+
+The setting `filter_cuteform` in the collection itself, or in the list view, add view and item view seperately allow you to customize your cuteform settings.
+
+You may also configure cuteform for your own form in your own standalone pages or anywhere else using the utility function `cuteFormFieldsForContext`, which takes the same dictionary expected by `filter_cuteform` in collection, as well as the context and an optional `form` object.
+
+Dictionary of:
+- Key = field name
+- Value = dictionary of:
+    - `type`: CuteFormType.Images, .HTML, .YesNo or .OnlyNone, will be images if not specified
+    - `to_cuteform`: 'key' or 'value' or lambda that takes key and value, will be 'key' if not specified
+    - `choices`: list of pair, if not specified will use form
+    - `selector`: will be #id_{field_name} if not specified
+    - `transform`: when to_cuteform is a lambda: CuteFormTransform.No, .ImagePath, .Flaticon, .FlaticonWithText
+    - `image_folder`: only when to_cuteform = 'images' or transform = .ImagePath, will specify the images path
+
+Example:
+
+```python
+from magi.magicollections import MagiCollection
+class CardCollection(MagiCollection):
+    queryset = models.Card.objects.all()
+    ...
+
+    _skill_icons = { _i: _c['icon'] for _i, _c in models.Card.SKILL_TYPES.items() }
+    filter_cuteform = {
+        'member_id': {
+            'to_cuteform': lambda k, v: FAVORITE_CHARACTERS_IMAGES[k],
+            'extra_settings': {
+                'modal': 'true',
+                'modal-text': 'true',
+            },
+        },
+        'i_rarity': {
+            'type': CuteFormType.HTML,
+            'to_cuteform': lambda k, v: rarity_to_stars_images(k),
+        },
+        'is_promo': {
+            'type': CuteFormType.OnlyNone,
+        },
+        'i_attribute': {},
+        'trainable': {
+            'type': CuteFormType.OnlyNone,
+        },
+        'i_skill_type': {
+            'to_cuteform': lambda k, v: CardCollection._skill_icons[k],
+            'transform': CuteFormTransform.Flaticon,
+        },
+        'member_band': {
+            'image_folder': 'band',
+            'to_cuteform': 'value',
+            'extra_settings': {
+                'modal': 'true',
+                'modal-text': 'true',
+            },
+        },
+    }
+```
+
+# → Next: [[Alt views]]
