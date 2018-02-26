@@ -78,9 +78,10 @@
 - [[Item view|MagiCollection settings in Item view]]
 - [[Add view|MagiCollection settings in Add view]]
 - [[Edit view|MagiCollection settings in Edit view]]
+- [[Account collection settings]]
 
 # ℹ︎ See also: [[Magicollection]]
 
 # ℹ︎ See also: [[Views]]
 
-# → Next: [[Utils]]
+# → Next: [[Abstract models]]
