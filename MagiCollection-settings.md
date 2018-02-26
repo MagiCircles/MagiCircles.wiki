@@ -71,7 +71,7 @@
 | get_queryset | Queryset used to retrieve the item(s). Can be overriden per view. | queryset, parameters, request | Django queryset | The queryset given as parameters |
 | to_fields | See ⎡[[MagiFields]]⎦ |
 
-# ↓ Children
+# ↓ Content
 
 - [[All views|MagiCollection settings in All views]]
 - [[List view|MagiCollection settings in List view]]
