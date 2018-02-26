@@ -1,6 +1,6 @@
 *← Previous: [[General recommendations]]*
 
-# ↓ Children
+# ↓ Content
 
 - [[Override unicode in models]]
 - [[Use an internal cache for foreign keys in models]]
