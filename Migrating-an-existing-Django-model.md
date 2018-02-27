@@ -14,4 +14,6 @@
 
 4. Make sure you check all the boxes in the **checklist** at the end of [[MagiModel]].
 
+Try your best to follow everything MagiCircles offers, but don't worry about getting anything wrong or forgetting anything. The other developers will take the time to review everything and help, so it's totally fine!
+
 # → Next: [[Production Environment]]
