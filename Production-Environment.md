@@ -1,6 +1,6 @@
 *↑ Parent: [[More]]*
 
-*← Previous: [[Migrate from MagiCircles1 to MagiCircles2]]*
+*← Previous: [[Migrating an existing Django model]]*
 
 1. Create your production settings file in `sample_project/local_settings.py`:
    ```python
