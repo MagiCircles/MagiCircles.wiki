@@ -30,4 +30,4 @@ def __unicode__(self):
     return u'{rarity}'.format(rarity=self.rarity)
 ```
 
-# → Next: [[Use an internal cache for foreign keys in models]]
+# → Next: [[Optimize queries]]
