@@ -14,6 +14,28 @@ For now, you can configure your fields using the `to_fields` method.
 
 `to_fields` is a method in collections. It can also be overrided per view for ItemView and ListView.
 
+Example:
+
+```python
+
+    def to_fields(self, view, item, *args, **kwargs):
+        # Call the super, provide icons and images
+        fields = super(EventCollection, self).to_fields(view, item, *args, icons={
+            'name': 'world',
+            'start_date': 'date', 'end_date': 'date',
+        }, images={
+            'taiwanese_image': staticImageURL('language/tw.png'),
+        }, **kwargs)
+        # Delete fields on certain conditions
+        if item.name == item.japanese_name and 'japanese_name' in fields:
+            del(fields['japanese_name'])
+        # Modify existing field
+        setSubField(fields, 'start_date', key='timezones', value=['Asia/Tokyo', 'Local time'])
+        setSubField(fields, 'end_date', key='timezones', value=['Asia/Tokyo', 'Local time'])
+
+        return fields
+```
+
 - Where is it called?
     - **ListView:** Will be called when `ordering` is specified to show the field(s) details, with `only_fields` in parameters. For example, if you order the list by level, the level is going to be displayed under the item, because it's very likely that you'll want to compare that between the items.
     - **ListView:** Will be called when `display_style` is `table`, with force_all_fields=True and only_fields = the value of `display_style_table_fields`.
@@ -72,5 +94,133 @@ In ItemView, when using the default template:
 In ListView, when `display_style` is `table`:
 
 ![](https://i.imgur.com/UFuEOyd.png)
+
+More complex example:
+
+```python
+        def to_fields(self, item, extra_fields=None, exclude_fields=None, order=None, *args, **kwargs):
+            if extra_fields is None: extra_fields = []
+            if exclude_fields is None: exclude_fields = []
+            if order is None: order = []
+            # Add id field
+            extra_fields.append(('id', {
+                'verbose_name': _(u'ID'),
+                'type': 'text',
+                'value': item.id,
+                'icon': 'id',
+            }))
+            # Add title field
+            title = item.japanese_name if item.japanese_name else (item.name if item.name and get_language() != 'ja' else None)
+            value = item.name if item.name and get_language() != 'ja' and title != item.name else None
+            if title or value:
+                extra_fields.append(('card_name', {
+                    'verbose_name': _('Title'),
+                    'type': 'title_text' if title and value else 'text',
+                    'title': title,
+                    'value': value or title,
+                    'icon': 'id',
+                }))
+
+            # Add skill details
+            if item.i_skill_type:
+                extra_fields.append(('japanese_skill', {
+                    'verbose_name': string_concat(_('Skill'), ' (', t['Japanese'], ')') if get_language() != 'ja' else _('Skill'),
+                    'icon': item.skill_icon,
+                    'type': 'title_text',
+                    'title': mark_safe(u'{} <span class="text-muted">({})</span>'.format(item.japanese_skill_type, item.japanese_side_skill_type)
+                                       if item.i_side_skill_type else item.japanese_skill_type),
+                    'value': item.japanese_full_skill,
+                }))
+            # Add gacha and events
+            if item.cached_event:
+                extra_fields.append(('event', {
+                    'verbose_name': u'{}: {}'.format(
+                        _('Event'),
+                        item.cached_event.japanese_name if get_language() == 'ja' else item.cached_event.name),
+                    'icon': 'event',
+                    'value': item.cached_event.image_url,
+                    'type': 'image_link',
+                    'link': item.cached_event.item_url,
+                    'ajax_link': item.cached_event.ajax_item_url,
+                    'link_text': item.cached_event.japanese_name if get_language() == 'ja' else item.cached_event.name,
+                }))
+            if item.cached_gacha:
+                extra_fields.append(('gacha', {
+                    'icon': 'max-bond',
+                    'verbose_name': u'{}: {}'.format(
+                        _('Gacha'),
+                        item.cached_gacha.japanese_name if get_language() == 'ja' else item.cached_gacha.name),
+                    'value': item.cached_gacha.image_url,
+                    'type': 'image_link',
+                    'link': item.cached_gacha.item_url,
+                    'ajax_link': item.cached_gacha.ajax_item_url,
+                    'link_text': item.cached_gacha.japanese_name if get_language() == 'ja' else item.cached_gacha.name,
+                }))
+            # Add images fields
+            for image, verbose_name in [('image', _('Icon')), ('art', _('Art')), ('transparent', _('Transparent'))]:
+                if getattr(item, image):
+                    extra_fields.append((u'{}s'.format(image), {
+                        'verbose_name': verbose_name,
+                        'type': 'images',
+                        'images': [{
+                            'value': image_url,
+                            'verbose_name': verbose_name,
+                        } for image_url in [
+                            getattr(item, u'{}_url'.format(image)),
+                            getattr(item, u'{}_trained_url'.format(image)),
+                        ] if image_url],
+                        'icon': 'pictures',
+                    }))
+            # Add chibis
+            if item.cached_chibis:
+                extra_fields.append(('chibis', {
+                    'icon': 'pictures',
+                    'type': 'images',
+                    'verbose_name': _('Chibi'),
+                    'images': [{
+                        'value': chibi.image_url,
+                        'verbose_name': _('Chibi'),
+                    } for chibi in item.cached_chibis],
+                }))
+
+            # Exclude fields
+            if exclude_fields == 1:
+                exclude_fields = []
+            else:
+                exclude_fields += [
+                    'name', 'japanese_name', 'skill_name', 'i_side_skill_type',
+                    'image_trained', 'art', 'art_trained', 'transparent', 'transparent_trained',
+                    'performance_min', 'performance_max', 'performance_trained_max',
+                    'technique_min', 'technique_max', 'technique_trained_max',
+                    'visual_min', 'visual_max', 'visual_trained_max',
+                    'i_skill_note_type', 'skill_stamina', 'skill_duration',
+                    'skill_percentage', 'skill_alt_percentage', 'i_skill_special',
+                ] + (['versions', 'skill_type'] if get_language() == 'ja' else [])
+            # Order
+            if not order:
+                order = [
+                    'id', 'card_name', 'member', 'rarity', 'attribute', 'versions', 'is_promo', 'release_date',
+                    'japanese_skill_name', 'skill_type', 'japanese_skill',
+                    'gacha', 'images', 'arts', 'transparents',
+                ]
+
+            fields = super(CardCollection.ItemView, self).to_fields(item, *args, extra_fields=extra_fields, exclude_fields=exclude_fields, order=order, **kwargs)
+            # Modify existing fields
+            # skill name
+            setSubField(fields, 'japanese_skill_name', key='verbose_name', value=_('Skill name'))
+            setSubField(fields, 'japanese_skill_name', key='icon', value='skill')
+            if item.skill_name:
+                setSubField(fields, 'japanese_skill_name', key='type', value='title_text')
+                setSubField(fields, 'japanese_skill_name', key='title', value=item.japanese_skill_name)
+                setSubField(fields, 'japanese_skill_name', key='value', value=item.skill_name)
+            # skill details
+            setSubField(fields, 'skill_type', key='type', value='title_text')
+            setSubField(fields, 'skill_type', key='title',
+                        value=lambda k: mark_safe(u'{} <span class="text-muted">({})</span>'.format(item.t_skill_type, item.t_side_skill_type)
+                        if item.i_side_skill_type else item.t_skill_type))
+            setSubField(fields, 'skill_type', key='value', value=item.full_skill)
+            setSubField(fields, 'skill_type', key='icon', value=lambda k: item.skill_icon)
+            return fields
+```
 
 # → Next: [[Single pages]]
