@@ -109,5 +109,20 @@ In our example above, book would be retrieved when the propety `owner` is access
 - Use the provided `CacheOwner` - Or save a cache of the book in your model (recommended)
     - See ⎡[[Use an internal cache for foreign keys in models]]⎦
 
+# Checklist
+
+When you're creating a model, make sure you make full use of all the features MagiCircles has to offer using this simple checklist:
+
+- [ ] Inherits from `MagiModel` or one of the [[abstract models]]
+- [ ] Has a `collection_name`
+- [ ] Has an owner field *(or uses AccountAsOwnerModel abstract model or provides properties to retrieve the owner)*
+- [ ] `__unicode__` has been overrided (see [[Override unicode in models]])
+- [ ] All your images use `uploadItem` (see [[Models upload]])
+- [ ] Provide utility functions when needed (see [[Create utility functions in models]])
+- [ ] All your choices fields start with `i_` and use `i_choices` (see [[Save choices values as integer rather than strings]])
+- [ ] All your list fields start with `c_`, and provide choices if needed (such as "tags") (see [[Store comma separated values]])
+- [ ] All your optional fields have a `null=True` (do not use `blank=True`!)
+- [ ] All your fields that can be seen by a user (non-internal) have a first parameter `_('Name')` to provide a translated name (for foreign keys, use `verbose_name=_('Name')`)
+
 # ℹ︎ See also: [[Models recommendations]]
 # → Next: [[MagiCollection]]
