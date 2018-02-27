@@ -27,4 +27,4 @@ The settings of a navbar list may contain:
 | image | Path to image that illustrates the nav bar list | None | 'stuff.png' |
 | title | Localized name of the list or function that takes the context and return a string | *required* |
 
-# → Next: [[Enable and disable existing collections and pages]]
+# → Next: [[Recommendations]]
