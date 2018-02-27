@@ -14,6 +14,8 @@ You have to provide the model class that corresponds to an account (see [Start a
 
 By using `BaseAccount` and the default `AccountCollection` classes, MagiCircles will provide default templates and default behavior.
 
+### Fields you may want to add in your account model
+
 Some fields are not in `BaseAccount`, but if you add them in your `Account` model, templates and logic will know how to handle expected behavior:
 
 | Expected field name | Recommended field type | Behavior |
@@ -28,5 +30,20 @@ Note that even though you need the exact same field name, you can give it a labe
 If you want to personalize the templates and behavior of the default accounts, you can override variables and methods in both `Account` model and `AccountCollection` class.
 
 Note that you can't remove any model field in `BaseAccount`. If you don't want to use one, just delete it from the fields in the form so it never gets populated.
+
+### All fields in BaseAccount
+
+Base account contains the following fields:
+
+| Field name | Type | Description |
+|------------|------|-------------|
+| owner | ForeignKey(User) | See [[MagiModel]], section "Have an owner" |
+| creation | DateTimeField | Will save the date of creation of the account |
+| nickname | CharField | Useful to allow users to differentiate their multiple accounts using their own names |
+| start_date | DateField | Users can manually enter when they started playing |
+| level | PositiveIntegerField | Most games have a level per account, so MagiCircles provides it by default. Can be ignores if needed. |
+| default_tab | CharField | When using the default templates for profile accounts, will use this to open the account of the user's choice first |
+| cached_leaderboard | Property(int) | Calculated leaderboard position according to level of other players' accounts |
+| leaderboard_image_url | Property(string) | Only use this when `cached_leaderboard` is 1, 2 or 3. Returns an image to display that shows a medal |
 
 # → Next: [[Save choices values as integer rather than strings]]
