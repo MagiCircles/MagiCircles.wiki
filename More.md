@@ -2,6 +2,10 @@
 
 # ↓ Content
 
+- [[Enable and disable existing collections and pages]]
+    - [[Disable activities]]
+- [[Translations]]
+- [[Allow your staff team to change configurations]]
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
 - [[Production Environment]]
