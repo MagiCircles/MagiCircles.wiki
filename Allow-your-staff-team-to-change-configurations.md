@@ -1,4 +1,4 @@
-*↑ Parent: [[Tutorials]]*
+*↑ Parent: [[More]]*
 
 *← Previous: [[Translations]]*
 
@@ -44,4 +44,4 @@ STAFF_CONFIGURATIONS = django_settings.STAFF_CONFIGURATIONS
 python manage.py populate_staffconfigurations
 ```
 
-# → Next: [[Recommendations]]
+# → Next: [[Contribute to MagiCircles]]
