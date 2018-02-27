@@ -22,14 +22,11 @@ II. **[[Tutorials]]**
     5. [[MagiFields]]
 2. [[Single pages]]
 3. [[Configuring the navbar]]
-4. [[Enable and disable existing collections and pages]]
-    - [[Disable activities]]
-5. [[Translations]]
-6. [[Allow your staff team to change configurations]]
 
 III. **[[Recommendations]]**
 
 - [[General recommendations]]
+    - [[Optimize queries]]
     - [[Don't concatenate translated strings]]
     - [[Avoid generating translation terms for terms already available in Django framework]]
     - [[Avoid calling functions in templates]]
@@ -77,8 +74,12 @@ V. **[[Utils]]**
 - [[Javascript utils]]
     - [[HTML elements with automatic Javascript behavior]]
 
-VI. **[[More]]**
+VI. **[[More]]** (Advanced tutorials)
 
+- [[Enable and disable existing collections and pages]]
+    - [[Disable activities]]
+- [[Translations]]
+- [[Allow your staff team to change configurations]]
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
 - [[Production Environment]]
