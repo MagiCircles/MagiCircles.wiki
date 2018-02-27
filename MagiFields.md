@@ -17,6 +17,11 @@ For now, you can configure your fields using the `to_fields` method.
 Example:
 
 ```python
+from magi.utils import setSubField, staticImageURL
+
+class EventCollection(MagiCollection):
+    queryset = models.Event.objects.all()
+    ...
 
     def to_fields(self, view, item, *args, **kwargs):
         # Call the super, provide icons and images
