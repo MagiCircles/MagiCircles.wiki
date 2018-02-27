@@ -1,6 +1,4 @@
-*↑ Parent: [[Tutorials]]*
-
-*← Previous: [[Configuring the navbar]]*
+*↑ Parent: [[More]]*
 
 You may enable or disable them at your convenience, or override their default configurations.
 
