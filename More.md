@@ -8,6 +8,7 @@
 - [[Allow your staff team to change configurations]]
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
+- [[Migrating an existing Django model]]
 - [[Production Environment]]
 - [[Translations]]
 - [[Flaticon]]
