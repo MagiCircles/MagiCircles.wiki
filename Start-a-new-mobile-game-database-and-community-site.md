@@ -1,0 +1,1 @@
+Moved to https://github.com/MagiCircles/Circles/wiki/Start-your-own-website
