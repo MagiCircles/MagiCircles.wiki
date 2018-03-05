@@ -44,5 +44,7 @@ WIP script to generate all translations
 
 7. Export the translation from POEditor to GitHub.
 
+8. Pull on your local and test.
+
 # ℹ︎ See also: [[General recommendations]]
 # → Next: [[Allow your staff team to change configurations]]
