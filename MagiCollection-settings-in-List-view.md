@@ -17,7 +17,7 @@ List view for a staff member will hide all the staff buttons by default and you 
 | ajax_pagination_callback | The name of a javascript function to call everytime a new page loads (including the first time) | None | "updateCards" (See [Example](https://gist.github.com/db0company/b9fde532eafb333beb57ab7903e69749#file-magicirclesexamples-js-L1)) |
 | alt_views | See ⎡[[Alt views]]⎦. | [] | |
 | auto_reloader | Should items be automatically reloaded when there is a change in ajax? (for example, when an item is edited through a modal within the same page) | True | |
-| display_style | Choice between `rows` and `table` | `rows` | |
+| display_style | Choice between `rows` and `table`. Some features are not available in `table`, so you should prefer `rows` when possible. | `rows` | |
 | display_style_table_fields | When `display_style` is `table`, provide the list of fields displayed in the table | ['image', 'name'] | |
 | item_buttons_classes | Classes used for the buttons under items. Can be specified in collection. | Value from collection | |
 | item_template | Path of the HTML template in `sample/templates/items/` to display the item (without `.html`). If you don't want to use the default one, it's highly recommended to use the standard name for custom templates. To do so, use `custom_item_template` in `magi.utils`. | "default_item_in_list" | "cardDetails" |
