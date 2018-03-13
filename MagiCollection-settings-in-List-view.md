@@ -45,7 +45,7 @@ List view for a staff member will hide all the staff buttons by default and you 
 | show_item_buttons | Let MagiCircles display the buttons under each items automatically? Set to False if you'd like to insert the buttons yourself. To insert the buttons anywhere in your item template, use `{% include 'include/below_item.html' with buttons_only=True show_item_buttons=True %}`. Can be specified in collection. | Value from collection | |
 | show_item_buttons_as_icons | Should only icons be displayed in buttons under each items? False = also shows text. Can be specified in collection. | Value from collection | |
 | show_item_buttons_in_one_line | Show butons under each item in one line? False = displays buttons each under the other. Can be specified in collection. | Value from collection | |
-| show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be specified in collection. | Value from collection | |
+| show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be specified in collection. If you're searching for a way to disable reports, use `reportable` in [[MagiCollection settings]]. | Value from collection | |
 
 See also: [[MagiCollection settings in All views]].
 
