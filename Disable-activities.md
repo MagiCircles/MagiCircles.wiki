@@ -34,7 +34,10 @@ ENABLED_PAGES['index']['enabled'] = True
 `sample/magicollections.py`:
 
 ```python
+from magi.models import Notification
 from magi.magicollections import ActivityCollection as _ActivityCollection
+
+Notification.MESSAGES[0][1]['url'] = u'/news/{}/{}/'
 
 class ActivityCollection(_ActivityCollection):
     enabled = False
