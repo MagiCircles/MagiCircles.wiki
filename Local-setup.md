@@ -38,6 +38,7 @@ You will need to follow these steps only the first time you install your local d
 | [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
 | [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```REPO=BanGDream; PROJECT=bang``` |
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
+| Maji Love | ```REPO='MajiLove'; PROJECT='majilove'``` |
 
 3. Clone the repository
 
