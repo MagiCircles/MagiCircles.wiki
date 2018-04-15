@@ -73,6 +73,7 @@ cd ${GITFOLDER}/
    ```shell
    virtualenv env
    source env/bin/activate
+   pip install pip==9.0.1
    pip install -r requirements.txt
    python manage.py makemigrations ${PROJECTNAME}
    python manage.py migrate
