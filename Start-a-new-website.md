@@ -1,5 +1,9 @@
 *← Previous: [[Join Circles]]*
 
+# Starting your own website with MagiCircles?
+
+### → [[Join Circles]] (or learn about restrictions if you don't).
+
 Requirements
 ------------
 
