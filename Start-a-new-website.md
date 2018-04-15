@@ -50,7 +50,7 @@ This section allows you to get a website up and running in a few minutes. If you
 
 ```shell
 git clone ${GITHUB}
-git clone -b MagiCircles2 https://github.com/SchoolIdolTomodachi/MagiCircles.git
+git clone https://github.com/SchoolIdolTomodachi/MagiCircles.git
 GITFOLDER=`echo ${GITHUB} | rev | cut -d/ -f1 | rev | cut -d. -f1`
 cp -r MagiCircles/sample_project/* ${GITFOLDER}/
 cp -r MagiCircles/sample_project/.bowerrc ${GITFOLDER}/
