@@ -50,11 +50,12 @@ This section allows you to get a website up and running in a few minutes. If you
 
 ```shell
 git clone ${GITHUB}
-git clone https://github.com/SchoolIdolTomodachi/MagiCircles.git
+git clone https://github.com/SchoolIdolTomodachi/MagiCircles.git _tmpMagiCircles
 GITFOLDER=`echo ${GITHUB} | rev | cut -d/ -f1 | rev | cut -d. -f1`
-cp -r MagiCircles/sample_project/* ${GITFOLDER}/
-cp -r MagiCircles/sample_project/.bowerrc ${GITFOLDER}/
-cp -r MagiCircles/sample_project/.gitignore ${GITFOLDER}/
+cp -r _tmpMagiCircles/sample_project/* ${GITFOLDER}/
+cp -r _tmpMagiCircles/sample_project/.bowerrc ${GITFOLDER}/
+cp -r _tmpMagiCircles/sample_project/.gitignore ${GITFOLDER}/
+rm -rf _tmpMagiCircles
 cd ${GITFOLDER}/
 ```
 
@@ -90,7 +91,7 @@ Start coding!
 
 ```
 git add .gitignore .bowerrc bower.json manage.py requirements.txt ${PROJECTNAME} ${PROJECTNAME}_project
-git commit -m "Getting started with MagiCircles2"
+git commit -m "Getting started with MagiCircles"
 git push
 ```
 
