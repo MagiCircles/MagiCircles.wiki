@@ -70,6 +70,7 @@ You will need to follow these steps only the first time you install your local d
 
     ```shell
     pip install --upgrade setuptools
+    pip install pip==9.0.1
     pip install -r requirements.txt
     ```
 
