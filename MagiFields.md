@@ -67,7 +67,7 @@ class EventCollection(MagiCollection):
         - optional: icon, image, link, link_text, ajax_link, images
     - Available types:
         - text
-        - title_text (needs 'title')
+        - title_text (needs 'title', optional 'image')
         - text_annotation (needs 'annotation', which corresponds to a small, grey text under the main text)
         - image (needs images with 'value', 'ajax_link')
         - images
