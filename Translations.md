@@ -30,8 +30,9 @@ WIP script to generate all translations
 
     ```shell
     NEWLANG='tr'
-    mkdir -p sample/locale/$NEWLANG/LC_MESSAGES/ && touch sample/locale/$NEWLANG/LC_MESSAGES/django.po
-    git add sample/locale/$NEWLANG/LC_MESSAGES/django.po
+    PROJECT='sample'
+    mkdir -p $PROJECT/locale/$NEWLANG/LC_MESSAGES/ && touch $PROJECT/locale/$NEWLANG/LC_MESSAGES/django.po
+    git add $PROJECT/locale/$NEWLANG/LC_MESSAGES/django.po
     git commit -m "Add new language $NEWLANG"
     git push
     ```
