@@ -38,7 +38,13 @@ Technologies
 
 *Do you need to know all these technologies before using MagiCircles?*
 
-**No!** Basic knowledge of Python surely helps a bit, but you don't need to learn anything else. The MagiCircles framework is based on Django, but it overrides most of its basic concepts such as views and routers. For this reason, it's recommended to dive straight into the MagiCircles documentation without taking the time to learn Django. Knowing Django models can also help, but you can learn as you learn MagiCircles.
+↳ **No!**
+
+> **Basic knowledge of Python helps.**
+>
+> The MagiCircles framework is based on Django, but it overrides most of its basic concepts such as views and routers. For this reason, it's recommended to dive straight into the MagiCircles documentation without taking the time to learn Django. Knowing Django models can also help, but you can learn as you learn MagiCircles.
+>
+> No knowledge of Javascript and CSS are required.
 
 [![](http://i.imgur.com/oQbvhxD.png)](http://i.imgur.com/oQbvhxD.png)
 
