@@ -64,7 +64,7 @@ Optional settings:
 | SITE_LONG_DESCRIPTION | A long description of what the website does. Used on the about page. May be a callable that doesn't take any argument | A long text |
 | SITE_NAV_LOGO | Path of the image displayed instead of the website name in the nav bar | None |
 | STATIC_FILES_VERSION | A number or string that you can change when you update the css or js file of your project to force update the cache of your users in production | '1' |
-| TOTAL_DONATORS | Total number of donators (you may use magi.tools.totalDonators to save this value in the [[generated settings|Use generated settings]]) | 2 |
+| TOTAL_DONATORS | Total number of donators. You may use magi.tools.totalDonators to save this value in the generated settings ([[Use generated settings]]) | 2 |
 | TRANSLATION_HELP_URL | URL with guide or tools to allow people to contribute to the website's translation | [link](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Translate-the-website) |
 | TWITTER_HANDLE | Official Twitter account of this website | "schoolidolu" |
 | USER_COLORS | List of tuples (raw value, full localizable color name, CSS elements name (`btn-xx`, `panel-xx`, ...), hex code of the color) | None |
