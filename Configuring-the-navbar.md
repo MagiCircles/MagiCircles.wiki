@@ -26,5 +26,11 @@ The settings of a navbar list may contain:
 | icon | String name of a [[flaticon]] that illustrates the nav bar list | None | 'fingers' |
 | image | Path to image that illustrates the nav bar list | None | 'stuff.png' |
 | title | Localized name of the list or function that takes the context and return a string | *required* |
+| headers | A list of (header name, dict with icon or image, title) which will be displayed as headers within the dropdown list | None |  `'headers': [ ('social-header', { 'icon': 'settings', 'title': 'Social stuff', }) ]` |
+| order | The list of link names and header names in the order you'd like to see them under the navbar. For collections, the name will generally be `name_list` (example: `activity_list`) | None (order not guaranteed) | `['activity_list', 'account_list', 'donate_list', 'social-header', 'discord', 'twitter']` |
+
+Example of a dropdown list, ordered, with a divider, and a header:
+
+![](https://i.imgur.com/WrCLlht.png)
 
 # → Next: [[Recommendations]]
