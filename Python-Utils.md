@@ -21,6 +21,7 @@ print ordinalNumber(1) # 1st
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
 | globalContext | Default context required by MagiCircles | request | dict |
 | justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
+| modelHasField | Does this model class contain the field field_name in database? | model, field_name | bool |
 | ordinalNumber | Returns 1st, 2nd, 3rd, 4th, etc. Not localized. | n | string |
 | propertyFromCollection | To be used in a view, will set the value to the value in the parent collection | property_name | any |
 | randomString | Generates a random string | length, choice=(string.ascii_letters + string.digits) | string |
