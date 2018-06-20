@@ -12,6 +12,30 @@ It provides a method `filter_queryset` that takes a queryset, the parameters (as
 
 If your collection provides alt views, a selector to pick the view will also be available in the side bar filters.
 
+- in `magicollections.py`:
+
+    ```python
+    from magi.magicollections import MagiCollection
+    from sample import forms
+
+    class CardCollection(MagiCollection):
+        ...
+        class ListView(MagiCollection.ListView):
+            ...
+            filter_form = forms.CardFilterForm
+    ```
+
+- in `forms.py`:
+
+    ```python
+    from magi.forms import MagiFiltersForm
+    from sample import models
+
+    class CardFilterForm(MagiFiltersForm):
+        class Meta:
+            model = models.Card
+    ```
+
 ### Search and ordering
 
 Search and ordering fields are provided by default, but you need to specify `search_fields` and `ordering_fields` to enable them.
