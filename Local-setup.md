@@ -27,6 +27,7 @@ You will need to follow these steps only the first time you install your local d
 
       - [Install Python 2 (not 3!)](https://www.python.org/downloads/)
       - [Install Bower](https://ruleoftech.com/2015/setting-up-bower-and-gulp-in-windows)
+      - From this point on if you installed Git for Windows you can switch to using the Git BASH shell instead of the normal command line, there will be a few steps that are different for that, but mostly follow windows steps except that all `python manage.py` commands should be `winpty python manage.py` instead
 
 2. Setup the project's variables
 
@@ -62,6 +63,15 @@ You will need to follow these steps only the first time you install your local d
 
       ```shell
       pip install virtualenvwrapper-win
+      mkvirtualenv env
+      workon env
+      ```
+
+    - Git BASH
+
+      ```shell
+      pip install virtualenvwrapper
+      source virtualenvwrapper.sh
       mkvirtualenv env
       workon env
       ```
