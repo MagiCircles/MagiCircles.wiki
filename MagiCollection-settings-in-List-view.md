@@ -31,7 +31,7 @@ List view for a staff member will hide all the staff buttons by default and you 
 | show_edit_button | Should a button to edit the item be displayed under the item (if the user has permissions to edit)? Set this to `False` is your template already includes a button to edit the item. | True | |
 | show_item_buttons_as_icons | When buttons are enabled (edit, report, collectible, ...), should the buttons be displayed as icons or as full width buttons? | False | |
 | authentication_required | Should the page be available only for authenticated users? | False | |
-| distinct | When retrieving the items from the database, should the query include a `distinct`? ⚠️ Makes the page much slower, only use if you cannot guarantee that items will only appear once. | False | |
+| distinct | When retrieving the items from the database, should the query include a `distinct`? ⚠️ Makes the page much slower, only use if you cannot guarantee that items will only appear once. You should always use distinct when filtering through a nested lookup with many to many fields. | False | |
 | add_button_subtitle | A button to add an item will be displayed on top of the page, with a subtitle. | _('Become a contributor to help us fill the database') | _('Share your adventures!') |
 | show_title | Should a title be displayed on top of the page? If set to `True`, the title will be the `plural_title` in the collection. | False | |
 | full_width | By default, the page will be in a bootstrap container, which will limit its width to a maximum, depending on the screen size. You may change this to `True` to always get the full width | False | |
