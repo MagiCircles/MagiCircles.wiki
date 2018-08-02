@@ -17,6 +17,7 @@
 | max_per_user | By default, users can add as many as they'd like. You can restrict to a max number of added per user to avoid spam. | None | 3000 |
 | max_per_user_per_day | Will limit how many a user can add within 24 hours. | None | 24 |
 | max_per_user_per_hour | Will limit how many a user can add within an hour. | None | 3 |
+| max_per_user_per_minute | Will limit how many a user can add within a minute. | None | 1 |
 | multipart | Should the HTML form allow multipart (uploaded files)? Can be specified in collection. | False | |
 | otherbuttons_template | Template path (without `.html`) for extra buttons at the end of the form | None | "include/cardsExtraButtons" |
 | savem2m | Should we call save_m2m to save the manytomany items after saving this model? | False | |
