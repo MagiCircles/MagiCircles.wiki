@@ -10,7 +10,7 @@ What AutoForm and MagiForm provide that differ from regular [Django forms](https
 - Will use the provided choices for `c_` fields and save values in CSV (See [[Store comma separated values]])
 - Will use soft choices to show the correct widget (See [[Check choices at form level instead of model level]])
 - In add view, if the [[MagiCollection settings in Add view]] `unique_per_owner` is `True`, will first check that the unique item exists and if it does will redirect to the edit view
-- If `max_per_user`, `max_per_user_per_day` or `max_per_user_per_hour` is provided in [[MagiCollection settings in Add view]], will throw an error when user try to add more
+- If `max_per_user`, `max_per_user_per_day`, `max_per_user_per_hour` or `max_per_user_per_minute` is provided in [[MagiCollection settings in Add view]], will throw an error when user try to add more
 
 In Meta, you may provide the following settings:
 
