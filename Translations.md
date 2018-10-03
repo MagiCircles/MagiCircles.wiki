@@ -12,7 +12,7 @@ WIP script to generate all translations
 
 1. Find the language code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
 
-2. Update `sample_project/settings.py` to add the language, example:
+2. Update `${PROJECT}_project/settings.py` to add the language, example:
 
     ```python
     LANGUAGES = (
@@ -30,7 +30,6 @@ WIP script to generate all translations
 
     ```shell
     NEWLANG='tr'
-    PROJECT='sample'
     mkdir -p $PROJECT/locale/$NEWLANG/LC_MESSAGES/ && touch $PROJECT/locale/$NEWLANG/LC_MESSAGES/django.po
     git add $PROJECT/locale/$NEWLANG/LC_MESSAGES/django.po
     git commit -m "Add new language $NEWLANG"
