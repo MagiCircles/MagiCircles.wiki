@@ -92,11 +92,11 @@
     If your code base is quite big, you may want to replace it automatically:
 
     ```shell
-    find sample/ -type f -name '*.py' -exec sed -i 's/web\./magi\./g;s/from web/from magi/g;s#web/#magi/#g;'"s/'web'/'magi'/g;"'s/web_tags/magi_tags/g;' \{\} \;
-    find sample/templates/ -type f -name '*.html' -exec sed -i 's/web\./magi\./g;s/from web/from magi/g;s#web/#magi/#g;'"s/'web'/'magi'/g;"'s/web_tags/magi_tags/g;' \{\} \;
+    find ${PROJECT}/ -type f -name '*.py' -exec sed -i 's/web\./magi\./g;s/from web/from magi/g;s#web/#magi/#g;'"s/'web'/'magi'/g;"'s/web_tags/magi_tags/g;' \{\} \;
+    find ${PROJECT}/templates/ -type f -name '*.html' -exec sed -i 's/web\./magi\./g;s/from web/from magi/g;s#web/#magi/#g;'"s/'web'/'magi'/g;"'s/web_tags/magi_tags/g;' \{\} \;
     ```
 
-1. **Add the new required settings in `sample/settings.py`**
+1. **Add the new required settings in `${PROJECT}/settings.py`**
 
     ```python
     MIDDLEWARE_CLASSES = (
@@ -134,7 +134,7 @@
 
 1. **Remove ENABLED_COLLECTIONS dictionary and configure your collections with MagiCollection objects**
 
-    Previously in `sample/settings.py`:
+    Previously in `${PROJECT}/settings.py`:
     ```python
     ENABLED_COLLECTIONS['card'] = {
         'queryset': models.Card.objects.all(),
@@ -143,7 +143,7 @@
         },
     }
     ```
-    should be in `sample/magicollections.py`:
+    should be in `${PROJECT}/magicollections.py`:
     ```python
     class CardCollection(MagiCollection):
         queryset = models.Card.objects.all()
@@ -212,7 +212,7 @@
     ```
 
     This will use the standard name for template, which is the collection name + "Item". For example: `idolItem`.
-    It will now load your template file in `sample/templates/items/idolItem.html`.
+    It will now load your template file in `${PROJECT}/templates/items/idolItem.html`.
 
     Though it's recommended to use the standard name for your custom templates, you may use your own template name:
 
@@ -223,7 +223,7 @@
             item_template = 'idolDetails'
     ```
 
-    In that case, it will load the template file in `sample/templates/items/idolDetails.html`.
+    In that case, it will load the template file in `${PROJECT}/templates/items/idolDetails.html`.
 
     If you already had a custom template called `default`, you'll need to rename it.
 
