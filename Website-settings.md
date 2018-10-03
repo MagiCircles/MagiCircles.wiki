@@ -1,6 +1,6 @@
 *← Previous: [[Default collections and pages]]*
 
-Your settings file is located in `sample/settings.py`.
+Your settings file is located in `${PROJECT}/settings.py`.
 
 Required settings:
 
@@ -10,7 +10,7 @@ Required settings:
 | COLOR | The dominant hex color of the website, must be the same than @mainColor in LESS ("#4a86e8") |
 | DISQUS_SHORTNAME | Go to [Disqus](https://disqus.com/admin/create/) to create a new website and provide the shortname of your new website here. It will be used to display comment sections under some of your pages or collections. :warning: Make sure you disable adertisments in your disqus website settings! |
 | GAME_NAME | Full name of the game that the website is about ("Sample Game") |
-| SITE_IMAGE | Path of the image in `sample/static/img` folder ("sample.png"). This image is used as the main illustration of the website, shared on social media. It is recommended to avoid transparency in this image.  |
+| SITE_IMAGE | Path of the image in `${PROJECT}/static/img` folder ("sample.png"). This image is used as the main illustration of the website, shared on social media. It is recommended to avoid transparency in this image.  |
 | SITE_NAME | Full name of the website (can be different from `SITE` in django settings) ("Sample Website") |
 | SITE_STATIC_URL | Full URL of the static files (images, javascript, uploaded files), differs in production and development, ends with a `/` ("//i.sample.com/") |
 | SITE_URL | Full URL of the website, ends with a `/` ("http://sample.com/") |
@@ -19,7 +19,7 @@ Optional settings:
 
 | Setting | About | Default value |
 |---------|-------|---------------|
-| ABOUT_PHOTO | Path of the image in `sample/static/img` folder | "engildeby.gif" |
+| ABOUT_PHOTO | Path of the image in `${PROJECT}/static/img` folder | "engildeby.gif" |
 | ACCOUNT_TAB_ORDERING | List of tabs names in the order you would like them to appear for each profile account tabs. Missing tab names in this list will just appear at the end.  | None (order not guaranteed) |
 | ACTIVITY_TAGS | List of tuples (raw value, full localizable tag name) for the tags that can be added ao an activity | None |
 | BUG_TRACKER_URL | Full URL where people can see issues (doesn't have to be github) | Full URL created from the GITHUB_REPOSITORY value |
@@ -31,8 +31,8 @@ Optional settings:
 | CONTRIBUTE_URL | Full URL of the guide (or README) for developers who would like to contribute | [link](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki/Contribute) |
 | DONATE_IMAGE | Path of the image in DONATE_IMAGES_FOLDER | None |
 | DONATORS_STATUS_CHOICES | List of tuples (status, full string) for the statuses of donators, statuses must be THANKS, SUPPORTER, LOVER, AMBASSADOR, PRODUCER and DEVOTEE | "Thanks", "Player", "Super Player", "Extreme Player", "Master Player", "Ultimate Player" |
-| EMAIL_IMAGE | Path of the image in `sample/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
-| EMPTY_IMAGE | Path of the image for empty values in cute form in `sample/static/img` folder | "empty.png" |
+| EMAIL_IMAGE | Path of the image in `${PROJECT}/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
+| EMPTY_IMAGE | Path of the image for empty values in cute form in `${PROJECT}/static/img` folder | "empty.png" |
 | ENABLED_NAVBAR_LISTS | See ⎡[[Configure the navbar]]⎦ | |
 | ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
 | FAVORITE_CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
