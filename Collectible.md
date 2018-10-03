@@ -24,7 +24,7 @@ Then specify this model in the collection you want to make collectible with that
 
 ```python
 from magi.magicollections import MagiCollection
-from sample import models
+from . import models
 
 class CardCollection(MagiCollection):
     collectible = models.CollectibleCard
@@ -36,7 +36,7 @@ You can customize the MagiCollection of the collectible itself:
 
 ```python
 from magi.magicollections import MagiCollection
-from sample import models
+from . import models
 
 def to_CollectibleCardCollection(cls):
     class _CollectibleCardCollection(cls):
@@ -63,7 +63,7 @@ def to_CollectibleCardForm(cls):
 
 # in magicollections.py
 
-from sample import forms
+from . import forms
 
 def to_CollectibleCardCollection(cls):
     class _CollectibleCardCollection(cls):
@@ -91,7 +91,7 @@ You may provide multiple collectibles for one collection. For example, you may w
 
 ```python
 from magi.magicollections import MagiCollection
-from sample import models
+from . import models
 
 class CardCollection(MagiCollection):
     collectible = [
@@ -104,7 +104,7 @@ In that case, you can customize the MagiCollection for each separately like so:
 
 ```python
 from magi.magicollections import MagiCollection
-from sample import models
+from . import models
 
 def to_CollectibleCardCollection(cls):
     class _CollectibleCardCollection(cls):
