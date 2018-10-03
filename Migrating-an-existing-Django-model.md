@@ -4,7 +4,7 @@
 
 1. Make sure you read the entire documentation for [[MagiModel]], [[Models recommendations]] and [[MagiModel utils]] to make sure you're aware of all the features.
 
-2. Create the model in `sample/models.py`.
+2. Create the model in `${PROJECT}/models.py`.
 
 3. Go through each fields in the old model and ask yourself:
 
