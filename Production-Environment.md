@@ -2,7 +2,7 @@
 
 *← Previous: [[Migrating an existing Django model]]*
 
-1. Create your production settings file in `sample_project/local_settings.py`:
+1. Create your production settings file in `${PROJECT}_project/local_settings.py`:
    ```python
    SECRET_KEY = '#yt2*mvya*ulaxd+6jtr#%ouyco*2%3ngb=u-_$44j^86g0$$3'
    DEBUG = False
@@ -23,11 +23,11 @@
    STATIC_ROOT = os.path.join(BASE_DIR, 'collected')
    ```
 
-2. Edit your LESS file `sample/static/less/style.less` to use the full paths for dependencies by commenting the indicated lines and uncommenting the indicated lines.
+2. Edit your LESS file `${PROJECT}/static/less/style.less` to use the full paths for dependencies by commenting the indicated lines and uncommenting the indicated lines.
 
 3. Compile the CSS:
    ```shell
-   lessc sample/static/less/style.less sample/static/css/style.css
+   lessc ${PROJECT}/static/less/style.less ${PROJECT}/static/css/style.css
    ```
 
 4. Collect all the static files:
@@ -36,7 +36,7 @@
    ```
    Upload the collected files (in `collected`) in your S3 bucket in a `static` folder.
 
-5. Set up a MySQL database and edit your django settings file in `sample_project/local_settings.py`:
+5. Set up a MySQL database and edit your django settings file in `${PROJECT}_project/local_settings.py`:
    ```python
    DATABASES = {'
        'default': {
