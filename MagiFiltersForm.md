@@ -16,7 +16,7 @@ If your collection provides alt views, a selector to pick the view will also be 
 
     ```python
     from magi.magicollections import MagiCollection
-    from sample import forms
+    from . import forms
 
     class CardCollection(MagiCollection):
         ...
@@ -29,7 +29,7 @@ If your collection provides alt views, a selector to pick the view will also be 
 
     ```python
     from magi.forms import MagiFiltersForm
-    from sample import models
+    from . import models
 
     class CardFilterForm(MagiFiltersForm):
         class Meta:
@@ -42,7 +42,7 @@ Search and ordering fields are provided by default, but you need to specify `sea
 
 ```python
 from magi.forms import MagiFiltersForm
-from sample import models
+from . import models
 
 class CardFilterForm(MagiFiltersForm):
     search_fields = ['name', 'skill_name']
