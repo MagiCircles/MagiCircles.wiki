@@ -29,7 +29,7 @@ print ordinalNumber(1) # 1st
 | redirectWhenNotAuthenticated | Will check if the current user is authenticated, and if not, will redirect to the signup page with `next` set as the `current_url` | request, context, next_title=None | None (raises an exception) |
 | send_email | Send an email | subject, template_name, to=[], context={}, from_email=django_settings.AWS_SES_RETURN_PATH | None |
 | setSubField | Mostly used when overriding `to_fields`. See ⎡[[MagiFields]]⎦. | fields, field_name, value, key='icon' | None (updates fields in place) |
-| staticImageURL | Returns the full URL of a static asset (in `sample/static/img/...`) | path, folder=None, extension=None | string |
+| staticImageURL | Returns the full URL of a static asset (in `${PROJECT}/static/img/...`) | path, folder=None, extension=None | string |
 | templateVariables | Extract the list of variable keys of a given formattable string. Example: `templateVariables('hello {name}, do you like {thing}?')` will return `['name', 'thing']` | string | list of strings |
 | torfc2822 | Date format frequently used in Javascript | date | string |
 | tourldash | Takes any string and returns a URL-friendly string. Example: "Hi! You're awesome." becomes "Hi-You-re-awesome" | string | string |
