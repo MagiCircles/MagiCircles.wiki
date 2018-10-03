@@ -30,7 +30,7 @@
 
     If your generate settings script generates latest_news, make sure it concatenates them to the `latest_news` given by `getStaffConfigurations`.
 
-4. Add to your `sample/settings.py`:
+4. Add to your `${PROJECT}/settings.py`:
 
 ```python
 from django.conf import settings as django_settings
