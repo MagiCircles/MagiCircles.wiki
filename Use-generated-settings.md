@@ -2,7 +2,7 @@
 
 *← Previous: [[Avoid calling functions in templates]]*
 
-Some values shouldn't be calculated from the database every time, so it's recommended to write a script in `sample/management/commands/generate_settings.py` that will update the settings and call that script in a cron or a scheduler.
+Some values shouldn't be calculated from the database every time, so it's recommended to write a script in `${PROJECT}/management/commands/generate_settings.py` that will update the settings and call that script in a cron or a scheduler.
 
 ```python
 import time
@@ -10,7 +10,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 from django.conf import settings as django_settings
 from magi.tools import totalDonators
-from sample import models
+from . import models
 
 def generate_settings():
 
@@ -53,7 +53,7 @@ class Command(BaseCommand):
         generate_settings()
 ```
 
-And in your `sample/settings.py`, use the generated values:
+And in your `${PROJECT}/settings.py`, use the generated values:
 
 ```python
 from django.conf import settings as django_settings
