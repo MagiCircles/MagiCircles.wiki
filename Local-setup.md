@@ -196,7 +196,7 @@ After the first install, you don't need to re-do all the steps every time. You j
 
 ## Log queries or errors
 
-Create or edit the file `sample_project/local_settings.py` to add:
+Create or edit the file `${PROJECT}_project/local_settings.py` to add:
 
 ```python
 # To log all the 500 errors in the terminal:
