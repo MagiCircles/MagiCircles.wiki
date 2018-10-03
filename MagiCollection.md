@@ -1,10 +1,10 @@
-Collections available should be configured in `sample/magicollections.py`.
+Collections available should be configured in `${PROJECT}/magicollections.py`.
 
 All collections must inherit from the class `MagiCollection`.
 
 ```python
 from magi.magicollections import MagiCollection
-from sample import models
+from . import models
 
 class IdolCollection(MagiCollection):
     queryset = models.Idol.objects.all()
