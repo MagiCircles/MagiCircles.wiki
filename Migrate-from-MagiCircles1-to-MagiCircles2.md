@@ -4,9 +4,9 @@
 
 1. **Update MagiCircles2**
 
-    Change your `requirements.txt` to use MagiCircles2 branch:
+    Change your `requirements.txt` to use MagiCircles2 branch (stop using release for MagiCircles1 if you were):
     ```txt
-    git+https://github.com/SchoolIdolTomodachi/MagiCircles.git@MagiCircles2
+    git+https://github.com/SchoolIdolTomodachi/MagiCircles.git
     ```
     Update requirements:
     ```shell
