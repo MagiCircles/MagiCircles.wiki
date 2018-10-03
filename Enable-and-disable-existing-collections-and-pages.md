@@ -2,13 +2,13 @@
 
 You may enable or disable them at your convenience, or override their default configurations.
 
-Disable a page in `sample/settings.py`:
+Disable a page in `${PROJECT}/settings.py`:
 ```python
 ENABLED_PAGES = DEFAULT_ENABLED_PAGES
 ENABLED_PAGES['help']['enabled'] = False
 ```
 
-Disable a collection in `sample/magicollections.py`:
+Disable a collection in `${PROJECT}/magicollections.py`:
 ```python
 from magi.magicollections import ReportCollection as _ReportCollection
 
