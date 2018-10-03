@@ -2,7 +2,7 @@
 
 ## Disable activities
 
-`sample/settings.py`:
+`${PROJECT}/settings.py`:
 
 ```python
 from magi.default_settings import DEFAULT_ENABLED_PAGES
@@ -11,7 +11,7 @@ ENABLED_PAGES = DEFAULT_ENABLED_PAGES
 ENABLED_PAGES['index']['enabled'] = True
 ```
 
-`sample/magicollections.py`:
+`${PROJECT}/magicollections.py`:
 
 ```python
 from magi.magicollections import ActivityCollection as _ActivityCollection
@@ -22,7 +22,7 @@ class ActivityCollection(_ActivityCollection):
 
 ## Disable activities but keep news for staff members
 
-`sample/settings.py`:
+`${PROJECT}/settings.py`:
 
 ```python
 from magi.default_settings import DEFAULT_ENABLED_PAGES
@@ -31,7 +31,7 @@ ENABLED_PAGES = DEFAULT_ENABLED_PAGES
 ENABLED_PAGES['index']['enabled'] = True
 ```
 
-`sample/magicollections.py`:
+`${PROJECT}/magicollections.py`:
 
 ```python
 from magi.models import Notification
