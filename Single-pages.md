@@ -6,9 +6,9 @@
 
 Unlike a collection, a page corresponds to a standalone page with its own function.
 
-It's recommended to store the templates for your pages in `sample/templates/pages/`.
+It's recommended to store the templates for your pages in `${PROJECT}/templates/pages/`.
 
-To add a new page, in `sample/settings.py`:
+To add a new page, in `${PROJECT}/settings.py`:
 
 ```python
 ENABLED_PAGES['statistics'] = {
@@ -19,7 +19,7 @@ ENABLED_PAGES['statistics'] = {
 
 The key corresponds to both the URL and the name of the function.
 
-The function must be in `sample/views.py`. The function must take a request and the url_variables (if any) and return a rendered HTML page.
+The function must be in `${PROJECT}/views.py`. The function must take a request and the url_variables (if any) and return a rendered HTML page.
 
 In `views.py`:
 
