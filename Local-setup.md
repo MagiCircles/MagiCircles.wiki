@@ -162,6 +162,7 @@ After the first install, you don't need to re-do all the steps every time. You j
     - Other: `source env/bin/activate`
 3. Restart the server:
     - `python manage.py runserver`
+4. If you copy commands from this documentation, make sure you set the environment variables again (see step 2).
 
 # More
 
