@@ -15,7 +15,7 @@
 
 - **I can't / don't want to use the port 8000**
 
-  Create a file `sample_project/local_settings.py` with:
+  Create a file `${PROJECT}_project/local_settings.py` with:
   ```python
   DEBUG_PORT = 1234
   ```
