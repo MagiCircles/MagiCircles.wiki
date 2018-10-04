@@ -2,71 +2,330 @@
 
 *← Previous: [[Migrating an existing Django model]]*
 
-1. Create your production settings file in `${PROJECT}_project/local_settings.py`:
-   ```python
-   SECRET_KEY = '#yt2*mvya*ulaxd+6jtr#%ouyco*2%3ngb=u-_$44j^86g0$$3'
-   DEBUG = False
+# Deploying a website to an EC2 instance for the first time
 
-   AWS_ACCESS_KEY_ID = 'uTFJXQn9zZc9C93qy7rL'
-   AWS_SECRET_ACCESS_KEY = 'XceSYgIhLgB1lDTB7T6IydFtK5SD5ZRfPr84syjD'
+ℹ️ This guide assumes you're using EC2, RDS, SES, Cloudflare and TinyPNG. You may need to do things differently if you want a different setup.
 
-   DEFAULT_FILE_STORAGE = 'storages.backends.s3boto.S3BotoStorage'
-   AWS_STORAGE_BUCKET_NAME = 'i.schoolido.lu'
+ℹ️ This guide can be used when a website is launched for the first time or when it's migrated to a different instance (different size for example). It can be used for a new EC2 instance or an existing EC2 instance used for other Circles websites.
 
-   EMAIL_BACKEND = 'django_ses.SESBackend'
-   AWS_SES_REGION_NAME = 'us-east-1'
-   AWS_SES_REGION_ENDPOINT = 'email.us-east-1.amazonaws.com'
-   from boto.s3.connection import OrdinaryCallingFormat
-   AWS_S3_CALLING_FORMAT = OrdinaryCallingFormat()
+ℹ️ This guide use emacs, but any editor works. If you use emacs, you may want to `M-x electric-indent-mode` before copy-pasting anything.
 
-   BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-   STATIC_ROOT = os.path.join(BASE_DIR, 'collected')
-   ```
+1. Go to [the EC2 console](https://console.aws.amazon.com/ec2/v2/home) and create your instance with ubuntu server.
 
-2. Edit your LESS file `${PROJECT}/static/less/style.less` to use the full paths for dependencies by commenting the indicated lines and uncommenting the indicated lines.
+1. Use ssh to connect to your instance.
 
-3. Compile the CSS:
-   ```shell
-   lessc ${PROJECT}/static/less/style.less ${PROJECT}/static/css/style.css
-   ```
+    ```shell
+    ssh -i your_key.pem ubuntu@ec2-123-45-67-890.compute-1.amazonaws.com
+    ```
 
-4. Collect all the static files:
-   ```shell
-   python manage.py collectstatic
-   ```
-   Upload the collected files (in `collected`) in your S3 bucket in a `static` folder.
+1. Set up your local environment variable corresponding to your project. See step 2 of [[Local setup]].
 
-5. Set up a MySQL database and edit your django settings file in `${PROJECT}_project/local_settings.py`:
-   ```python
-   DATABASES = {'
-       'default': {
-           'ENGINE': 'django.db.backends.mysql',
-           'NAME': 'sampledbname',
-           'OPTIONS': {'charset': 'utf8mb4'},
-           'USER': 'sampleuser',
-           'PASSWORD': 'samplepassword',
-           'HOST': 'sample.rds.amazonaws.com',
-           'PORT': '3306',
-       }
-   }
-       ```
+1. Work in a screen to be able to come back later + set some aliases:
 
-6. Set up cron jobs
+    ```shell
+    screen -S ${PROJECT}
+    alias pm='python manage.py'
+    ```
 
+1. Install / update local packages:
+
+    ```shell
+    sudo apt-get update
+    sudo apt-get install git emacs mysql-client gcc nginx python-dev virtualenv uwsgi uwsgi-plugin-python
+    ```
+
+1. Clone and configure the repository:
+
+    ```shell
+    git clone https://github.com/MagiCircles/${REPO}.git
+    cd ${REPO}
+    ```
+
+1. Create a virtual environment to isolate the package dependencies locally and install packages:
+
+    ```shell
+    virtualenv env
+    source env/bin/activate
+    virtualenv env
+    source env/bin/activate
+    pip install pip==9.0.1
+    pip install -r requirements.txt
+    ```
+
+1. Configure NGINX:
+
+    ```shell
+    sudo emacs /etc/nginx/sites-enabled/default
+    ```
+
+    Copy-paste the following:
+
+    ```nginx
+    server {
+        listen 80;
+        listen [::]:80 default_server ipv6only=on;
+        server_name your.domain;
+        client_max_body_size 500M;
+        charset     utf-8;
+
+        root /dev/null;
+        location /favicon.ico {
+            alias /home/ubuntu/RepoName/shortname/static/img/favicon.ico;
+        }
+
+        location / {
+            include uwsgi_params;
+            uwsgi_pass_header Server;
+            uwsgi_param Host $http_host;
+            uwsgi_intercept_errors off;
+            uwsgi_param X-Real-IP $remote_addr;
+            uwsgi_param X-Scheme $scheme;
+            uwsgi_connect_timeout 20;
+            uwsgi_read_timeout 300;
+            uwsgi_pass 127.0.0.1:12345;
+            add_header Cache-Control private;
+        }
+    }
+    ```
+
+    After copy-pasting, you'll need to replace the following terms:
+    - `your.domain` with your domain name, such as `bandori.party`
+    - `12345` with the port you want to use
+    - `RepoName` with the name of the repo (example: `BanGDream`)
+    - `shortname` with the short name of the project (example: `bang`)
+
+1. Configure uWSGI:
+
+    ```shell
+    sudo emacs /etc/uwsgi/apps-enabled/${PROJECT}.ini
+    ```
+
+    Copy-paste the following:
+
+    ```ini
+    [uwsgi]
+    chdir=/home/ubuntu/RepoName/
+    home=/home/ubuntu/RepoName/env/
+    module=shortname_project.wsgi:application
+    master=True
+    env=DJANGO_SETTINGS_MODULE=shortname_project.settings
+    max-requests=300
+    socket = 127.0.0.1:12345
+    protocol=uwsgi
+    harakiri=30
+    processes=4
+    lazy-apps=True
+    queue=200
+    listen=128
+    buffer-size=7000
+    plugins=python
+    ```
+
+    After copy-pasting, you'll need to replace the following terms:
+    - `12345` with the port you want to use
+    - `RepoName` with the name of the repo (example: `BanGDream`)
+    - `shortname` with the short name of the project (example: `bang`)
+
+1. Delete any polluting file accidentally created by emacs:
+
+    ```shell
+    sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/bang.ini~
+    ```
+
+1. Configure your website:
+
+    ```shell
+    emacs bang_project/local_settings.py
+    ```
+
+    Copy-paste the following:
+
+    ```python
+    STATIC_FILES_VERSION = '0'
+
+    import os
+    BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+
+    DEBUG = False
+
+    STATIC_UPLOADED_FILES_PREFIX = 'u/'
+
+    STATIC_URL = '//i.your.domain/static/'
+
+    SECRET_KEY = 'secretkey'
+
+    ALLOWED_HOSTS = ['your.domain']
+
+    DEFAULT_FILE_STORAGE = 'storages.backends.s3boto.S3BotoStorage'
+    AWS_ACCESS_KEY_ID = 'aws_key'
+    AWS_SECRET_ACCESS_KEY = 'aws_secret'
+    AWS_STORAGE_BUCKET_NAME = 'i.your.domain'
+
+    from boto.s3.connection import OrdinaryCallingFormat
+    AWS_S3_CALLING_FORMAT = OrdinaryCallingFormat()
+
+    EMAIL_BACKEND = 'django_ses.SESBackend'
+    AWS_SES_REGION_NAME = 'aws_region'
+    AWS_SES_REGION_ENDPOINT = 'email.aws_region.amazonaws.com'
+
+    TINYPNG_API_KEY = 'tinpng_key'
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': 'shortname',
+            'OPTIONS': {'charset': 'utf8mb4'},
+            'USER': 'db_username',
+            'PASSWORD': 'db_password',
+            'HOST': 'db_host',
+            'PORT': '3306',
+        }
+    }
+
+    LOGGING = {
+        'disable_existing_loggers': False,
+        'version': 1,
+        'handlers': {
+            'console': {
+                'class': 'logging.StreamHandler',
+                'level': 'DEBUG',
+            },
+        },
+        'loggers': {
+            '': {
+                'handlers': ['console'],
+                'level': 'DEBUG',
+                'propagate': False,
+            },
+            'django.request': {
+                'handlers': ['console'],
+                'level': 'DEBUG',
+                'propagate': True,
+            },
+            'django.db.backends.mysql': {
+                'handlers': ['console'],
+                'level': 'DEBUG',
+            },
+            'django.db': {
+            },
+        },
+    }
+    ```
+
+    After copy-pasting, you'll need to replace the following terms:
+    - `your.domain` with your domain name, such as `bandori.party`
+    - `secretkey` with a secret key which you can generate [here](https://www.miniwebtool.com/django-secret-key-generator/)
+    - `aws_key` and `aws_secret` with your AWS key and secret
+    - `aws_region` with the AWS region you use (example: `us-east-1`)
+    - `tinpng_key` with your TinyPNG developer key
+    - `shortname` with the short name of the project (example: `bang`)
+    - `db_username` with the database username you configured on RDS
+    - `db_password` with your database password
+    - `db_host` with your RDS host (example: something.abcdfefhr.us-east-1.rds.amazonaws.com)
+
+1. Install MySQL client:
+
+    ```shell
+    sudo apt-get install libmysqlclient-dev
+    pip install mysql-python
+    ```
+
+1. [Only if it's a new EC2 instance]
+
+    *Assuming you have a security group configured in AWS
+
+    1. Go to EC2 instance and change security group to the security group (right click / networking / change security group)
+    1. Go to the security group and add mysql inbound with server ip
+    1. Test if it worked:
+
+        ```shell
+        mysql -h something.abcdfefhr.us-east-1.rds.amazonaws.com -u root -p
+        ```
+
+1. [Only if it's the first time a website is launched]
+
+    1. Create the database:
+
+        ```shell
+        mysql -h something.abcdfefhr.us-east-1.rds.amazonaws.com -u root -p
+        ```
+
+        Replace `shortname` with the short name of the project (example: `bang`):
+
+        ```sql
+        CREATE DATABASE shortname CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+        ```
+
+    1. Initialize the database:
+
+        ```shell
+        pm migrate
+        ```
+
+    1. Configure Cloudflare domain to point to the server IP.
+    1. Create a new S3 bucket with the name `i.your.domain` where `your.domain` is your domain name, such as `bandori.party`
+    1. Generate the static files and upload them to the newly created S3 instance. This needs to be done on your local instance on your own computer. If you don't have one, follow [[Local setup]].
+
+        ```shell
+        emacs ${PROJECT}/static/less/style.less # Follow instructions in file
+        lessc ${PROJECT}/static/less/style.less ${PROJECT}/static/css/style.css
+        emacs ${PROJECT}/static/less/style.less # Undo previous changes
+        emacs ${PROJECT}_project/local_settings # add: STATIC_ROOT = 'collected'
+        python manage.py collectstatic
+        find . -name '.DS_Store' -type f -delete # Delete files created by OS X
+        ```
+
+        Upload the content of the `collected` folder to the new S3 bucket in a folder called `static`.
+
+        *All further commands will be once again on the production server, unless specified.
+
+    1. Configure the static domain on Cloudflare to point to the URL of the S3 bucket.
+
+1. Perform some website commands to create some required local files:
+
+    ```shell
+    pm generate_settings
+    pm latlong
+    ```
+
+1. Test if the website works on the production server:
+
+    ```shell
+    pm runserver
+    ```
+
+1. Load the configurations:
+
+    ```shell
+    sudo /etc/init.d/nginx restart
+    sudo service uwsgi restart
+    ```
+
+1. Try to access your new website to see if everything worked!
+
+1. Set up cron jobs to:
+
+    - Check for images that need to be compressed and markdown that need to be rendered to HTML every minute (cron that acts like a queue)
     - Send email for unread notifications, every 2 hours
     - Generate the map with locations of the users, every day at midnight
     - Generate settings, every day at midnight
     - Reload the website with the new generated settings, every day at midnight + 10 minutes
 
-   ```shell
-   crontab -e
-   ```
+    ```shell
+    crontab -e
+    ```
 
-   ```
-   0 */2 * * * /home/ubuntu/SampleWebsite/env/bin/python /home/ubuntu/SampleWebsite/manage.py cron_notifications >> /home/ubuntu/cronjob.log 2>&1
-   0 0 * * * /home/ubuntu/SampleWebsite/env/bin/python /home/ubuntu/SampleWebsite/manage.py latlong >> /home/ubuntu/latlong_cronjob.log 2>&1
-   0 0 * * * /home/ubuntu/SampleWebsite/env/bin/python /home/ubuntu/SampleWebsite/manage.py generate_settings >> /home/ubuntu/settings_cronjob.log 2>&1
+    ```
+    * * * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py async_db_updates >> /home/ubuntu/RepoName/async_cronjob.log 2>&1
+   0 */2 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py cron_notifications >> /home/ubuntu/RepoName/cronjob.log 2>&1
+   0 0 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py latlong >> /home/ubuntu/RepoName/latlong_cronjob.log 2>&1
+   0 0 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py generate_settings >> /home/ubuntu/RepoName/settings_cronjob.log 2>&1
    10 0 * * * root service uwsgi reload
    ```
+
+    After copy-pasting, you'll need to replace the following terms:
+    - `RepoName` with the name of the repo (example: `BanGDream`)
+
+    If you have multiple websites on the same EC2 instance, the last line only needs to be here once for all the website.
 
 # → Next: [[Flaticon]]
