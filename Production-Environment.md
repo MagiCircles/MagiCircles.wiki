@@ -281,6 +281,12 @@
 
     1. Configure the static domain on Cloudflare to point to the URL of the S3 bucket.
 
+    1. If [[Staff configurations]] are enabled, populate the staff configurations:
+
+        ```python
+        pm populate_staffconfigurations
+        ```
+
 1. Perform some website commands to create some required local files:
 
     ```shell
