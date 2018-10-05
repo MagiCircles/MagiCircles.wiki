@@ -12,6 +12,7 @@ Some collections are enabled by default.
 | **NotificationCollection**<br>*Notification* | <ul><li>Only ListView is enabled.</li><li>Available as a small popup from the nav bar or as a separate page.</li><li>Notifications are generated automatically when something happens that might interest the user.</li><li>Users can configure notifications they receive by email via the settings page.</li></ul> |
 | **ReportCollection**<br>*Report* | <ul><li>Allows users and active moderators to report inappropriate or incorrect content.</li><li>Uses [[Item Types]], with types corresponding to reportable collections.</li><li>People who report can see/edit their own reports, but only staff can list all the reports and take actions.</ul> |
 | **StaffDetailsCollection**<br>*StaffDetails* | <ul><li>Available to staff members only, allowing them to personalize their section on the about page.</li></ul> |
+| **PrivateMessageCollection**<br>*PrivateMessage* | <ul><li>List view acts as an inbox, showing one line per "thread".</li><li>When clicking on a thread, a user is specified in GET parameters and the view looks more like an actual chat.</li><li>The collection can be disabled if users shouldn't be allowed to send each others private messages.</li></ul>
 
 - Default collections are in `magi/magicollections.py`
 
@@ -21,7 +22,8 @@ Some collections are enabled by default.
 |-------|---------|
 | **DonateCollection**<br>*DonationMonth* | <ul><li>Page with a link to allow user to donate money to support the development and maintenance of the website.</li><li>Pages to add / edit months allow staff members to keep track of the budget and show a % of funds + all the donators for that month.</li><li>[User documentation](https://patreon.com/db0company)</li></ul> |
 | **BadgeCollection**<br>*Badge* | <ul><li>Badges can be used to show recognition when a member of the community does something.</li><li>It's mostly used for donators, but can also be used as prizes when participating in a contest or for annual community rewards.</li><li>[User documentation](https://github.com/MagiCircles/Circles/wiki/Badges)</li></ul> |
-| **StaffConfigurationCollection**<br>*StaffConfiguration* | <ul><li>Most of the website can be configured via [[Website settings]]. But some configurations might change more often than developers want to deploy new versions to production.</li><li>For this reason, MagiCircles provides "Staff configurations" which are stored in the database and can be configured via the website itself.</li><li>The staff configurations are then cached and updated every 24 hours via the [[generated settings|Use generated settings]].</li><li>The first time you enable staff configurations, on your local or in production, as well as whenever a new language gets added to the website, the database can be populated using:<br>`python manage.py populate_staffconfigurations`</li></ul> |
+| **PrizeCollection**<br>*Prize* | <ul><li>Visible only to staff members, allowing them to see and manage the inventory of prizes they have that they can give away to users when organizing community events.</li></ul>
+| **StaffConfigurationCollection**<br>*StaffConfiguration* | <ul><li>See [[Allow your staff team to change configurations]]</ul> |
 
 DonateCollection and BadgeCollection allow [the author of MagiCircles](http://db0.company) to monetize the platforms, pay for the server and pay for the development time needed to make these websites available.
 
