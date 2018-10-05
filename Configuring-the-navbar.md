@@ -33,4 +33,4 @@ Example of a dropdown list, ordered, with a divider, and a header:
 
 ![](https://i.imgur.com/WrCLlht.png)
 
-# → Next: [[Recommendations]]
+# → Next: [[Staff configurations]]
