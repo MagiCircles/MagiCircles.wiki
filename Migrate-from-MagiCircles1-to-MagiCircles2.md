@@ -48,7 +48,7 @@
     from magi.magicollections import MagiCollection
     ```
 
-    In settings.py:
+    In `${PROJECT}_project/settings.py`:
     ```
     INSTALLED_APPS = (
         ...
@@ -96,7 +96,7 @@
     find ${PROJECT}/templates/ -type f -name '*.html' -exec sed -i 's/web\./magi\./g;s/from web/from magi/g;s#web/#magi/#g;'"s/'web'/'magi'/g;"'s/web_tags/magi_tags/g;' \{\} \;
     ```
 
-1. **Add the new required settings in `${PROJECT}/settings.py`**
+1. **Add the new required settings in `${PROJECT}_project/settings.py`**
 
     ```python
     MIDDLEWARE_CLASSES = (
