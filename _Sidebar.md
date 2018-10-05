@@ -43,7 +43,8 @@ III. **[[Recommendations]]**
 IV. **[[References]]**
 
 - [[Files tree]]
-- [[Default collections and pages]]
+- [[Default collections]]
+- [[Default pages]]
 - [[Website settings]]
 - [[MagiCollection settings]]
     - [[All views|MagiCollection settings in All views]]
