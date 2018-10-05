@@ -2,7 +2,13 @@
 
 *← Previous: [[Translations]]*
 
+Most of the website can be configured via [[Website settings]]. But some configurations might change more often than developers want to deploy new versions to production.
+
+For this reason, MagiCircles provides "Staff configurations" which are stored in the database and can be configured via the website itself.
+
 ![](https://i.imgur.com/kFanWs3.png)
+
+The staff configurations are then cached and updated every 24 hours via the [[generated settings|Use generated settings]].
 
 1. Enable StaffConfiguration collection:
 
@@ -38,10 +44,34 @@ from django.conf import settings as django_settings
 STAFF_CONFIGURATIONS = django_settings.STAFF_CONFIGURATIONS
 ```
 
-5. In production, you can run this command to populate the database with the default staff configurations:
+5. The first time you enable staff configurations, on your local or in production, as well as whenever a new language gets added to the website, the database can be populated using:
 
 ```shell
 python manage.py populate_staffconfigurations
 ```
+
+## Add your own configuration variables
+
+1. Add the new configuration via the web interface, both on your local and in production.
+
+    ![](https://i.imgur.com/P6McaZH.png)
+
+    - The key is what's used within the code. It's recommended but not enforced to use lowercase snake case strings (`foo_bar`).
+
+    - The name is a verbose name for staff members. It can give details about where it's used.
+
+    - todo
+
+1. Use it in Python:
+
+    ```python
+    todo
+    ```
+
+1. Use it in a template:
+
+    ```html
+    todo
+    ```
 
 # → Next: [[Contribute to MagiCircles]]
