@@ -3,7 +3,8 @@
 # ↓ Content
 
 - [[Files tree]]
-- [[Default collections and pages]]
+- [[Default collections]]
+- [[Default pages]]
 - [[Website settings]]
 - [[MagiCollection settings]]
 - [[Abstract models]]
