@@ -142,7 +142,25 @@ You will need to follow these steps only the first time you install your local d
     quit()
     ```
 
-13. What next?
+13. If the website you're contributing to is already launched in production, you may want to consider populating your local database with the data from production to be able to work with realistic data.
+
+    To do so, you'll need to ask the system administrator (see about page to see who it is) to run the following command and send you the generated file `dump.py`:
+
+| Project | Commands |
+|---------|----------|  
+| [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | n/a |
+| [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | n/a |
+| [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```python manage.py dump_model_data_for_local_import Member Card Event Gacha Song Rerun Item Area Asset Costume Chibi DonationMonth Prize``` |
+| [Stardust Run](https://github.com/MagiCircles/StardustRun/) | n/a |
+| Maji Love | n/a |
+
+Once you get the file, run the following command on your local:
+
+```shell
+python manage.py shell < dump.py
+```
+
+14. What next?
 
     → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
 
