@@ -31,4 +31,4 @@ For this reason, it is not allowed to enable these 2 collections if you are usin
 
 # ℹ︎ See also: [[Enable and disable existing collections and pages]]
 
-# → Next: [[Website settings]]
+# → Next: [[Default pages]]
