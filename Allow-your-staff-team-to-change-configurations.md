@@ -10,7 +10,7 @@ For this reason, MagiCircles provides "Staff configurations" which are stored in
 
 The staff configurations are then cached and updated every 24 hours via the [[generated settings|Use generated settings]].
 
-1. Enable StaffConfiguration collection:
+1. Enable StaffConfiguration collection in `${PROJECT}/magicollections.py`:
 
     ```python
     from magi.magicollections import StaffConfigurationCollection as _StaffConfigurationCollection
@@ -21,7 +21,7 @@ The staff configurations are then cached and updated every 24 hours via the [[ge
 
 2. If you don't have already, create a script to [[use generated settings]] and add it to your crontab (See [[Production Environment]]).
 
-3. Add to your generated settings:
+3. Add to your generated settings `${PROJECT}/management/commands/generate_settings.py`:
 
     ```python
     from magi.tools import totalDonators, getStaffConfigurations
