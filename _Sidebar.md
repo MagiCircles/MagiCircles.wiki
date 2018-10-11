@@ -22,7 +22,6 @@ II. **[[Tutorials]]**
     5. [[MagiFields]]
 2. [[Single pages]]
 3. [[Configuring the navbar]]
-4. [[Staff configurations]]
 
 III. **[[Recommendations]]**
 
