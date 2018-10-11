@@ -5,46 +5,61 @@
 Some values shouldn't be calculated from the database every time, so it's recommended to write a script in `${PROJECT}/management/commands/generate_settings.py` that will update the settings and call that script in a cron or a scheduler.
 
 ```python
-import time
 from django.core.management.base import BaseCommand, CommandError
-from django.utils import timezone
 from django.conf import settings as django_settings
-from magi.tools import totalDonators
+from django.utils import timezone
+from magi.tools import totalDonators, latestDonationMonth, getStaffConfigurations
 from . import models
 
 def generate_settings():
 
-        print 'Get total donators'
-        total_donators = totalDonators()
+    print 'Get total donators'
+    total_donators = totalDonatorsThisMonth() or '\'\''
 
-        print 'Get the latest news'
-        current_events = models.Event.objects.get(end__lte=timezone.now())
-        latest_news = [{
-            'title': event.name,
-            'image': event.image_url,
-            'url': event.item_url,
-        } for event in current_events]
+    print 'Get latest donation month'
+    donation_month = latestDonationMonth(failsafe=True)
 
-        print 'Get the characters'
-        all_idols = model.Idol.objects.all().order_by('name')
-        favorite_characters = [(
-            idol.pk,
-            idol.name,
-	    idol.image_url,
-        ) for idol in all_idols]
+    print 'Get staff configurations and latest news'
+    staff_configurations, latest_news = getStaffConfigurations()
 
-        print 'Save generated settings'
-        s = u'\
-import datetime\n\
-TOTAL_DONATORS = ' + unicode(total_donators) + u'\n\
-LATEST_NEWS = ' + unicode(latest_news) + '\n\
-FAVORITE_CHARACTERS = ' + unicode(favorite_characters) + '\n\
-GENERATED_DATE = datetime.datetime.fromtimestamp(' + unicode(time.time()) + u')\n\
-'
-        print s
-        with open(django_settings.BASE_DIR + '/' + django_settings.SITE + '_project/generated_settings.py', 'w') as f:
-            print >> f, s
-        f.close()
+    print 'Add events to latest news'
+    current_events = models.Event.objects.get(end__lte=timezone.now())
+    latest_news += [{
+        'title': event.name,
+        'image': event.image_url,
+        'url': event.item_url,
+    } for event in current_events]
+
+    print 'Get the characters'
+    all_idols = model.Idol.objects.all().order_by('name')
+    favorite_characters = [(
+        idol.pk,
+        idol.name,
+        idol.image_url,
+    ) for idol in all_idols]
+
+    print 'Get the backgrounds'
+    backgrounds = [
+	{
+            'id': background.id,
+            'thumbnail': background.thumbnail_image_url,
+            'image': background.image_url,
+      	    'name': background.name,
+            'd_names': background.names,
+        }
+        for background in models.Background.objects.all()
+    ]
+
+    print 'Save generated settings'
+    
+    generateSettings({
+        'LATEST_NEWS': latest_news,
+        'TOTAL_DONATORS': total_donators,
+        'DONATION_MONTH': donation_month,
+        'STAFF_CONFIGURATIONS': staff_configurations,
+        'FAVORITE_CHARACTERS': favorite_characters,
+        'BACKGROUNDS': backgrounds,
+    })
 
 class Command(BaseCommand):
     can_import_settings = True
@@ -58,11 +73,12 @@ And in your `${PROJECT}/settings.py`, use the generated values:
 ```python
 from django.conf import settings as django_settings
 
-...
-
 TOTAL_DONATORS = django_settings.TOTAL_DONATORS
 LATEST_NEWS = django_settings.LATEST_NEWS
 FAVORITE_CHARACTERS = django_settings.FAVORITE_CHARACTERS
+BACKGROUNDS = django_settings.BACKGROUNDS
 ```
+
+You can add anything else in the generated settings and access them wherever you want using `django_settings.YOUR_THINGS`.
 
 # → Next: [[Models recommendations]]
