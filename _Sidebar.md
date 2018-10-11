@@ -66,6 +66,10 @@ V. **[[Utils]]**
     - [[BaseAccount model]]
     - [[Save choices values as integer rather than strings]]
     - [[Store comma separated values]]
+    - [[Store dictionaries]]
+    - [[Store Markdown texts]]
+    - [[Translate fields values in multiple languages]]
+    - [[Store JSON]]
     - [[Transform images before saving them]]
     - [[Check choices at form level instead of model level]]
 - [[Python utils]]
@@ -83,7 +87,6 @@ VI. **[[More]]** (Advanced tutorials)
 - [[Translations]]
 - [[Allow your staff team to change configurations]]
 - [[Custom users preferences and settings]]
-
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
 - [[Production Environment]]
