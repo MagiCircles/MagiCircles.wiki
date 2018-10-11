@@ -1,4 +1,4 @@
-*← Previous: [[Default collections and pages]]*
+*← Previous: [[Default pages]]*
 
 Your settings file is located in `${PROJECT}/settings.py`.
 
