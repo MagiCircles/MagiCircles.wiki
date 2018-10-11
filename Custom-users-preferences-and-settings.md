@@ -2,6 +2,8 @@
 
 *← Previous: [[Allow your staff team to change configurations]]*
 
+![Settings page](https://i.imgur.com/luOYyty.png)
+
 Users can configure their preferences and settings under the settings page, which is part of the [[Default pages]].
 
 You may want to provide more settings available to users.
