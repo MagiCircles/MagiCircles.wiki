@@ -60,18 +60,34 @@ python manage.py populate_staffconfigurations
 
     - The name is a verbose name for staff members. It can give details about where it's used.
 
-    - todo
+    - `Is long`, `Is markdown` and `Is boolean` are just a way to display the right form fields when staff will fill the value.
 
 1. Use it in Python:
 
-    ```python
-    todo
-    ```
+```python
+from django.conf import settings as django_settings
+
+# Not per language:
+print django_settings.STAFF_CONFIGURATIONS.get('max_level', 0)
+
+# Per language:
+print django_settings.STAFF_CONFIGURATIONS.get('team_introduction', {}).get(request.LANGUAGE_CODE, 'default')
+```
 
 1. Use it in a template:
 
-    ```html
-    todo
-    ```
+```html
+{# Not per language: #}
+
+{% if staff_configurations.max_level %}
+<span>{{ staff_configurations.max_level }}</span>
+{% endif %}
+
+{# Per language: #}
+
+{% if staff_configurations.team_introduction and staff_configurations.team_introduction|getattribute:LANGUAGE_CODE %}
+<p>{{ staff_configurations.team_introduction|getattribute:LANGUAGE_CODE }}</p>
+{% endif %}
+```
 
 # → Next: [[Custom users preferences and settings]]
