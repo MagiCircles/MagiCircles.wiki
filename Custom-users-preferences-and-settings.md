@@ -41,6 +41,7 @@ class UserPreferencesForm(_UserPreferencesForm):
                 required=False,
 		choices=BLANK_CHOICE_DASH + [('she', _('She/Her')), ('they', _('They/Them')), ...]),
                 label=self.fields['d_extra-pronouns'].label,
+                initial=self.fields['d_extra-pronouns'].initial,
             )
 ```
 
