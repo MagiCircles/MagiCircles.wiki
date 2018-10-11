@@ -82,6 +82,8 @@ VI. **[[More]]** (Advanced tutorials)
     - [[Disable activities]]
 - [[Translations]]
 - [[Allow your staff team to change configurations]]
+- [[Custom users preferences and settings]]
+
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
 - [[Production Environment]]
