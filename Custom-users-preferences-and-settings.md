@@ -16,7 +16,7 @@ EXTRA_PREFERENCES = DEFAULT_EXTRA_PREFERENCES + [
 ]
 ```
 
-EXTRA_PREFERENCES works like choices of [[dictionary fields|Store dictionaries]].
+`EXTRA_PREFERENCES` works like choices of [[dictionary fields|Store dictionaries]].
 
 If you need to customize the form fields, you can override the UserPreferencesForm like so:
 
