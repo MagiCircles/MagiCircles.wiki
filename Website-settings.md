@@ -22,6 +22,7 @@ Optional settings:
 | ABOUT_PHOTO | Path of the image in `${PROJECT}/static/img` folder | "engildeby.gif" |
 | ACCOUNT_TAB_ORDERING | List of tabs names in the order you would like them to appear for each profile account tabs. Missing tab names in this list will just appear at the end.  | None (order not guaranteed) |
 | ACTIVITY_TAGS | List of tuples (raw value, full localizable tag name) for the tags that can be added ao an activity | None |
+| BACKGROUNDS | List of dict (keys: id, image, name / optional keys: thumbnail, d_names) for each background that can be set as profiles' backgrounds. If the backgrounds are in the database it's recommended to [[use generated settings]] to save them once in a while. | None |
 | BUG_TRACKER_URL | Full URL where people can see issues (doesn't have to be github) | Full URL created from the GITHUB_REPOSITORY value |
 | CALL_TO_ACTION | A sentence shown on the default index page to encourage visitors to sign up | _('Join the community!') |
 | CONTACT_DISCORD | Contact Discord server invite URL | "https://discord.gg/mehDTsv" |
