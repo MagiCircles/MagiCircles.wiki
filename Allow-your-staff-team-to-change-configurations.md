@@ -74,4 +74,4 @@ python manage.py populate_staffconfigurations
     todo
     ```
 
-# → Next: [[Contribute to MagiCircles]]
+# → Next: [[Custom users preferences and settings]]
