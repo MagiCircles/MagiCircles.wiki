@@ -59,4 +59,5 @@ card.add_c('abilities', ['fly', 'dance'])
 card.save()
 ```
 
-# → Next: [[Transform images before saving them]]
+# → Next, if you come from [[Models recommendations]]: [[Transform images before saving them]]
+# → Next, if you come from [[MagiModel utils]]: [[Store dictionaries]]
