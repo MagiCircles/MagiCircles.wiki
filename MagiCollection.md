@@ -23,4 +23,26 @@ For each collection, you may also override the fields and methods. When overridi
 - [[Item Types]]
 - [[API]]
 
+# Checklist
+
+When you're creating a collection, make sure you make full use of all the features MagiCircles has to offer using this simple checklist:
+
+- [ ] Inherits from [[MagiCollection]]
+- [ ] Contains a queryset, translated `title` and `plural_title`
+- [ ] Have either an `icon` or an `image`, for aesthetics
+- [ ] If it's reportable, provide `report_edit_templates` and `report_delete_templates`
+- [ ] Item view: fields are being customized if needed, `filter_cuteform` is provided for choices
+- [ ] List view: a filter form has been made to allow to search and filter through fields
+- [ ] Add and edit views: If the model can contain images, `multipart = True`
+- [ ] Add and edit views: If the model contains `ManyToMany` fields, `savem2m = True`
+- [ ] Add and edit views: If the model contains caches, make sure the `save` function of the form is overrided to call `update_cache` on the instance before saving it. If it relies on `ManyToMany` fields, that logic should be in `after_save` method of view.
+
+If it's one of the main items such as characters, cards, etc:
+- [ ] `reportable = False`
+- [ ] `blockable = False`
+- [ ] Has a `share_image`
+- [ ] Add and edit views: `staff_required = True`
+- [ ] Add and edit views: `permissions_required = ['manage_main_items']`
+- [ ] Edit view: `allow_delete = True`
+
 # → Next: [[MagiForm]]
