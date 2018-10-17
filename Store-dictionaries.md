@@ -10,7 +10,7 @@ To add a dictionary field to your model, use a `TextField` and make the name sta
 
 `${PROJECT}/models.py`:
 ```python
-from magi.models import MagiModel
+from magi.item_model import MagiModel
 
 class Card(MagiModel):
     ...
