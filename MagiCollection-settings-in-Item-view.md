@@ -13,7 +13,7 @@
 | item_buttons_classes | Classes used for the buttons under items. Can be specified in collection. | Value from collection | |
 | template | Path of the HTML template in `${PROJECT}/templates/items/` to display the item (without `.html`). By default, will use the defaut view with the image on top and the list of fields below it. See ⎡[[MagiFields]]⎦ for more details about the `default` template. If you don't want to use the default one, it's highly recommended to use the standard name for custom templates. To do so, use `custom_item_template` in `magi.utils`. | "default" | "cardItem" |
 | item_padding | Padding (in px) around the item, only applied when using the default template. | 20 | |
-| top_illustration | If the `default` template is used, it will show either the `image` in the object or its name. You may display something else by specifying the path of a HTML template (full path in template folder), without `.html`. | None | `include/topCard` |
+| top_illustration | If the `default` template is used, it will show either the `image` in the object or its name. You may display something else by specifying the path of a HTML template (full path in template folder), without `.html`. In your model, you may also provide `top_image` or `top_image_item` which will be used in the default item view. | None | `include/topCard` |
 | show_edit_button | Should a button to edit the item be displayed under the item (if the user has permissions to edit)? Set this to `False` is your template already includes a button to edit the item. | True | |
 | comments_enabled | Should we display a comment section below the item? | True | |
 | share_enabled | Should we display share buttons below the item (only with default template)? | True | |
