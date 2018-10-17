@@ -48,4 +48,4 @@ WIP script to generate all translations
 
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[General recommendations]]
-# → Next: [[Allow your staff team to change configurations]]
+# → Next: [[Roles and permissions]]
