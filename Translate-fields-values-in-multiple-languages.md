@@ -34,6 +34,27 @@ class CharacterCollection(MagiCollection):
     translated_fields = ('liked_food',)
 ```
 
+A handy shortcut allows to retrieve the right translation based on the user's language:
+
+```python
+character = models.Character(id=1)
+
+print character.liked_food # "Mac and cheese"
+
+print character.t_liked_food # "Macarrones con queso"
+```
+
+The utilities of [[dictionary fields|Store dictionaries]] are also available:
+
+```python
+character.liked_foods # { 'es': 'Macarrones con queso', 'ru': 'Макароны с сыром' }
+character.add_d('liked_foods', 'ja', u'チーズマカロニ')
+```
+
+# Add a translation
+
+```
+
 If you follow these 3 steps, your form will look like this:
 
 ![Form with translated field](https://i.imgur.com/xaPyqvE.png)
