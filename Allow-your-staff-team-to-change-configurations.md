@@ -1,6 +1,6 @@
 *↑ Parent: [[More]]*
 
-*← Previous: [[Translations]]*
+*← Previous: [[Roles and permissions]]*
 
 Most of the website can be configured via [[Website settings]]. But some configurations might change more often than developers want to deploy new versions to production.
 
