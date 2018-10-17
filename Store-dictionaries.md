@@ -81,4 +81,4 @@ class Card(MagiModel):
 ![Form with choices keys as labels](https://i.imgur.com/Qvgs4oe.png)
 
 
-# → Next: [[Transform images before saving them]]
+# → Next: [[Store Markdown texts]]
