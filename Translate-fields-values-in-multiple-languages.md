@@ -4,9 +4,13 @@
 
 Most fields that contain English text and are visible to users will need to be translated. MagiCircles has simple support for translatable fields.
 
+For example, this is the details of a character in English, German and Chinese (click to see more):
+
+[![Details of a character in English, German and Chinese](https://i.imgur.com/ySpY8HY.png)](https://i.imgur.com/ySpY8HY.png)
+
 To provide translations of a field:
 
-1. Add a [[dictionary field|]] to the model with the same name but with an `s` at the end.
+1. Add a [[dictionary field|Store dictionaries]] to the model with the same name but with an `s` at the end.
 2. Provide the list of languages as choices.
 3. Specify the list of translated fields in the MagiCollection.
 
@@ -45,5 +49,66 @@ It leads to a form to translate. The languages shown by default correspond to th
 If no languages are specified or if the "See all languages" is clicked, fields for all the languages will be shown:
 
 ![Translation form with all languages](https://i.imgur.com/ifFDwsN.png)
+
+***
+
+If a value is available in a language but not English and the user has that language in the list of languages they can speak, the form will show that value as a help text for English:
+
+![Translation form with value in Spanish but not English](https://i.imgur.com/CXio8aE.png)
+
+***
+
+This is what the default item view will look like when all the translations are available:
+
+[![Details of a character in English, German and Chinese](https://i.imgur.com/ySpY8HY.png)](https://i.imgur.com/ySpY8HY.png)
+
+However, if translators have not provided a translated value yet, the value will be shown as a link to Google translate to see the value in that language:
+
+![Item view with link to Google translate](https://i.imgur.com/3WY5LsZ.png)
+
+![Google translate](https://i.imgur.com/jbeHWys.png)
+
+For languages in [[LANGUAGES_CANT_SPEAK_ENGLISH|Website settings]], the field will be hidden completely.
+
+***
+
+A translations page exists at `/translations/` to help translators know which terms still need to be translated. See the [user documentation](https://github.com/MagiCircles/Circles/wiki/Translators-guide) for more information.
+
+***
+
+You should make sure you only list the languages that need a translation. For example, character names will need a translated version for languages that use a different charset such as Russian or Chinese, but not for other languages.
+
+In that case, you can limit the languages like so:
+
+`${PROJECT}/models.py`:
+```python
+ALT_CHARSET_LANGUAGES = [ _l for _l in django_settings.LANGUAGES if _l[0] in ['ru', 'zh-hans', 'zh-hant', 'kr'] ]
+
+class Character(MagiModel):
+    ...
+    name = models.CharField(_('Name'), max_length=100, null=True)
+    NAMES_CHOICES = ALT_CHARSET_LANGUAGES
+    d_names = models.TextField(_('Name'), null=True)
+```
+
+Example of character name in multiple languages:
+- English + most latin languages: Kasumi Toyama
+- Japanese: 戸山 香澄
+- Chinese: 户山 香澄
+- Korean: 토야마 카스미
+- Russian: Касуми Тояма
+
+***
+
+If the field that needs to be translated can be formatted in Markdown, it's possible to combine both [[dictionary fields|Store dictionaries]] and [[Markdown fields|Store Markdown texts]] like so:
+
+`${PROJECT}/models.py`:
+```python
+class Character(MagiModel):
+    ...
+    m_description = models.TextField(_('Description'), null=True)
+    M_DESCRIPTIONS_CHOICES = TRANSLATION_LANGUAGES
+    d_m_descriptions = models.TextField(_('Description'), null=True)
+```
 
 # → Next: [[Store JSON]]
