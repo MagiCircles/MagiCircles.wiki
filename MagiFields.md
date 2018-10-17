@@ -64,7 +64,7 @@ class EventCollection(MagiCollection):
         - verbose_name
         - value
         - type
-        - optional: icon, image, link, link_text, ajax_link, images
+        - optional: icon, image, link, link_text, ajax_link, images, verbose_name_subtitle
     - Available types:
         - text
         - title_text (needs 'title', optional 'image')
