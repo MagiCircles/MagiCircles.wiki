@@ -111,4 +111,6 @@ class Character(MagiModel):
     d_m_descriptions = models.TextField(_('Description'), null=True)
 ```
 
+# ℹ︎ See also: [[Translations]]
+
 # → Next: [[Store JSON]]
