@@ -109,6 +109,8 @@ In our example above, book would be retrieved when the propety `owner` is access
 - Use the provided `CacheOwner` - Or save a cache of the book in your model (recommended)
     - See ⎡[[Use an internal cache for foreign keys in models]]⎦
 
+If `fk_as_owner` is provided, a property `real_owner` is available to force the access to the actual `User` object. It should be used scarcely because it will perform a SQL query every time it's accessed.
+
 # Checklist
 
 When you're creating a model, make sure you make full use of all the features MagiCircles has to offer using this simple checklist:
