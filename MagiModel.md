@@ -118,9 +118,12 @@ When you're creating a model, make sure you make full use of all the features Ma
 - [ ] Has an owner field *(or uses AccountAsOwnerModel abstract model or provides properties to retrieve the owner)*
 - [ ] `__unicode__` has been overrided (see [[Override unicode in models]])
 - [ ] All your images use `uploadItem` (see [[Models upload]])
+- [ ] Images that need a thumbnail, compressed image or 2x version have their fields for that (see [[Models upload]])
 - [ ] Provide utility functions when needed (see [[Create utility functions in models]])
 - [ ] All your choices fields start with `i_` and use `i_choices` (see [[Save choices values as integer rather than strings]])
 - [ ] All your list fields start with `c_`, and provide choices if needed (such as "tags") (see [[Store comma separated values]])
+- [ ] All your fields that can be formatted in Markdown start with `m_` (see [[Store Markdown texts]])
+- [ ] All your fields that may contain English text allow to save said value in other languages (see [[Translate fields values in multiple languages]])
 - [ ] All your optional fields have a `null=True` (do not use `blank=True`!)
 - [ ] All your fields that can be seen by a user (non-internal) have a first parameter `_('Name')` to provide a translated name (for foreign keys, use `verbose_name=_('Name')`)
 
