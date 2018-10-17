@@ -1,4 +1,4 @@
-*↑ Parent: [[Utils]]*
+*↑ Parent: [[MagiModel utils]]*
 
 *← Previous: [[Store dictionaries]]*
 
