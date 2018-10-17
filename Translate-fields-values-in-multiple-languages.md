@@ -51,10 +51,6 @@ character.liked_foods # { 'es': 'Macarrones con queso', 'ru': 'Макароны 
 character.add_d('liked_foods', 'ja', u'チーズマカロニ')
 ```
 
-# Add a translation
-
-```
-
 If you follow these 3 steps, your form will look like this:
 
 ![Form with translated field](https://i.imgur.com/xaPyqvE.png)
