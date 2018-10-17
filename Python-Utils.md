@@ -20,6 +20,7 @@ print ordinalNumber(1) # 1st
 | emailContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
 | globalContext | Default context required by MagiCircles | request | dict |
+| jsv | Transform any python value into a dumpable Javascript variable. The returned value should then be added to the `js_variables` dict in context. | value | string |
 | justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
 | modelHasField | Does this model class contain the field field_name in database? | model, field_name | bool |
 | ordinalNumber | Returns 1st, 2nd, 3rd, 4th, etc. Not localized. | n | string |
