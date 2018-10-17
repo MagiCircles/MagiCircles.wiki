@@ -46,5 +46,6 @@ WIP script to generate all translations
 
 8. Pull on your local and test.
 
+# ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[General recommendations]]
 # → Next: [[Allow your staff team to change configurations]]
