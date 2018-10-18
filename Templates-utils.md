@@ -8,7 +8,7 @@ MagiCircles provides a set of utility functions for templates. You can load them
 {% load tools %}
 ```
 
-Note that using template tags, either provided ones below or your own, adds a significant loading cost. See ⎡[[Avoid calling functions in templates]]⎦.
+Note that using template tags, either provided ones below or your own, adds a significant loading cost. See "Avoid calling functions in templates" in ⎡[[Coding style]]⎦.
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
