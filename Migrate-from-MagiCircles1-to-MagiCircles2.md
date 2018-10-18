@@ -325,4 +325,8 @@
     python manage.py migrate
     ```
 
-# → Next: [[Migrating an existing Django model]]
+# ↓ Content
+
+- [[Migrating an existing Django model]]
+
+# → Next: [[Production Environment]]
