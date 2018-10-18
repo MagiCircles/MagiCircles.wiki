@@ -1,4 +1,4 @@
-*↑ Parent: [[Advances tutorials]]*
+*↑ Parent: [[Advanced tutorials]]*
 
 *← Previous: [[Enable and disable existing collections and pages]]*
 
