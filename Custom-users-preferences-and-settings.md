@@ -92,4 +92,4 @@ class UserCollection(_UserCollection):
 ```
 
 
-# → Next: [[Contribute to MagiCircles]]
+# → Next: [[More]]
