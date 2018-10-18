@@ -81,4 +81,4 @@ BACKGROUNDS = django_settings.BACKGROUNDS
 
 You can add anything else in the generated settings and access them wherever you want using `django_settings.YOUR_THINGS`.
 
-# → Next: [[Models recommendations]]
+# → Next: [[Templates utils]]
