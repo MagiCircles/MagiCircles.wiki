@@ -1,4 +1,4 @@
-*← Previous: [[Recommendations]]*
+*← Previous: [[Tutorials]]*
 
 # ↓ Content
 
