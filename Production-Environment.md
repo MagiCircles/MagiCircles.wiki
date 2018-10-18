@@ -1,6 +1,6 @@
 *↑ Parent: [[More]]*
 
-*← Previous: [[Migrating an existing Django model]]*
+*← Previous: [[Migrate from MagiCircles1 to MagiCircles2]]*
 
 # Deploying a website to an EC2 instance for the first time
 
