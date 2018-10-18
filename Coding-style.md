@@ -3,7 +3,7 @@
 1. [All languages](#all-languages)
     1. [Naming](#naming)
     2. [Spacing](#spacing)
-    3. [Decorations](#decorations)
+    3. [Commenting](#commenting)
 2. [Python](#python)
     1. [Models](#models)
 
@@ -14,6 +14,29 @@
 - For any **user-facing text** such as model field names, help text, etc, as well as code comments, use [sentence case](https://user-images.githubusercontent.com/722281/40403206-50daf114-5e8b-11e8-83a1-dfa95b7b687d.png):
     - `Join The Community!` → `Join the community!`
     - `Favorite Cards` → `Favorite cards`
+
+- **Group** related logic together and separate with new lines:
+
+    Instead of:
+    ```python
+     total_strawberries = 0
+     total_bananas = 0
+    for strawberry in strawberries:
+        total_strawberries += 1
+    for banana in bananas:
+        total_bananas += 1
+    ```
+
+    Do:
+    ```python
+    total_strawberries = 0
+    for strawberry in strawberries:
+        total_strawberries += 1
+
+    total_bananas = 0
+    for banana in bananas:
+        total_bananas += 1
+    ```
 
 ## **Naming**
 
@@ -50,7 +73,7 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 - One-line dictionary / objects:
     `a = { 'b': c, 'd': 'e' }`
 
-## **Decorations**
+## **Commenting**
 
 - Python:
     ```python
@@ -61,7 +84,7 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 
     # Smaller section
 
-    some_code()
+    some_code() # a comment
     ```
 
 - Javascript:
@@ -72,7 +95,7 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 
     // Smaller section
 
-    some_code()
+    some_code() // a comment
     ```
 
 - LESS/CSS:
@@ -84,7 +107,7 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 
     /* Smaller section */
 
-    some_code()
+    some_code() /* a comment */
 
     ```
 
@@ -92,7 +115,13 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 
 ## Order of imports
 
+1. Standard libraries
+2. Installed libraries (installed by requirements.txt)
+3. Django imports
+4. MagiCircles imports
+5. Project imports
 
+Within each section, sort alphabetically.
 
 ## Don't concatenate translated strings
 
