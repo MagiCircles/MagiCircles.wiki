@@ -15,4 +15,4 @@ class Idol(MagiModel):
     i_language = models.CharField(max_length=10)
 ```
 
-# → Next: [[Python utils]]
+# → Next: [[Use an internal cache for foreign keys in models]]
