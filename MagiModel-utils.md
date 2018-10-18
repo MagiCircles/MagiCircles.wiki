@@ -43,7 +43,12 @@ These properties are only available for `MagiModel` and not `BaseMagiModel`.
 - [[BaseAccount model]]
 - [[Save choices values as integer rather than strings]]
 - [[Store comma separated values]]
+- [[Store dictionaries]]
+- [[Store Markdown texts]]
+- [[Translate fields values in multiple languages]]
+- [[Store JSON]]
 - [[Transform images before saving them]]
 - [[Check choices at form level instead of model level]]
+- [[Use an internal cache for foreign keys in models]]
 
 # → Next: [[Python utils]]
