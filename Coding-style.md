@@ -2,7 +2,8 @@
 
 1. [All languages](#all-languages)
     1. [Naming](#naming)
-    1. [Decorations](#decorations)
+    2. [Spacing](#spacing)
+    3. [Decorations](#decorations)
 2. [Python](#python)
     1. [Models](#models)
 
@@ -20,6 +21,34 @@
 - For global variables, use UPPERCASE_SNAKE_CASE.
 - For classes, use PascalCase.
 - For classes methods and variables, use snake_case.
+
+Variables/functions names should be clear. Anyone reading the code later should know what the variable/function is for. Avoid generic names such as `data`, `var1`, `tmp`, `flag`, etc.
+
+For clarity as well, avoid abbreviations, single-letter names, and acronyms, in both texts and variables/functions names:
+- `card_stats` -> `card_statistics`
+- `site_config` -> `site_configurations`
+- `param1` -> `parameter1`
+- `dsp` -> `database_server_password`
+- `k, v` -> `key, value`
+
+## **Spacing**
+
+- Variable assignment:
+    `a = 5`
+- Function parameters:
+    `a(b, c, d)`
+- Named parameters:
+    `a(b=c, d=e)`
+- Dictionary / objects:
+    ```python
+    a = {
+        'b': c,
+        'd': 'e',
+    }
+    ```
+    *Note the trailing comma on the last element.*
+- One-line dictionary / objects:
+    `a = { 'b': c, 'd': 'e' }`
 
 ## **Decorations**
 
@@ -60,6 +89,10 @@
     ```
 
 # Python
+
+## Order of imports
+
+
 
 ## Don't concatenate translated strings
 
