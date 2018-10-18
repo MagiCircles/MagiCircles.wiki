@@ -1,6 +1,65 @@
 *↑ Parent: [[More]]*
 
-# General python recommendations
+1. [All languages](#all-languages)
+    1. [Naming](#naming)
+    1. [Decorations](#decorations)
+2. [Python](#python)
+    1. [Models](#models)
+
+# All languages
+
+- **Indent with 4 spaces**, no tab.
+
+- For any **user-facing text** such as model field names, help text, etc, as well as code comments, use [sentence case](https://user-images.githubusercontent.com/722281/40403206-50daf114-5e8b-11e8-83a1-dfa95b7b687d.png):
+    - `Join The Community!` → `Join the community!`
+    - `Favorite Cards` → `Favorite cards`
+
+## **Naming**
+
+- For global functions, use camelCase.
+- For global variables, use UPPERCASE_SNAKE_CASE.
+- For classes, use PascalCase.
+- For classes methods and variables, use snake_case.
+
+## **Decorations**
+
+- Python:
+    ```python
+    ############################################################
+    # Name of the section
+
+    some_code()
+
+    # Smaller section
+
+    some_code()
+    ```
+
+- Javascript:
+    ```javascript
+    // *****************************************
+    // Name of the section
+    some_code()
+
+    // Smaller section
+
+    some_code()
+    ```
+
+- LESS/CSS:
+    ```less
+    /******************************************/
+    /* Single pages */
+
+    some_code()
+
+    /* Smaller section */
+
+    some_code()
+
+    ```
+
+# Python
 
 ## Don't concatenate translated strings
 
@@ -47,9 +106,9 @@ Example:
   <div>{{ percent }}</div>
   ```
 
-# Models recommendations
+## Models
 
-## Override unicode in models
+### Override unicode in models
 
 MagiModel already has a `__unicode__` method, but since it's used extensively, it's highly recommended to override it and not rely on its default value.
 
@@ -74,7 +133,7 @@ def __unicode__(self):
     return u'{rarity}'.format(rarity=self.rarity)
 ```
 
-## Optimize queries
+### Optimize queries
 
 A common problem in programming is the N+1 problem.
 
@@ -148,7 +207,7 @@ To fix N+1 issues, we have 2 solutions:
 
   See [[Use an internal cache for foreign keys in models]].
 
-## Create utility functions in models
+### Create utility functions in models
 
 It's very likely that you'll need to do something to the fields of your models, and you won't be using most of them as they are stored in the database. In that case, it's recommended to add properties to your model classes.
 
