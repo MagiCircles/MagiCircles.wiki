@@ -8,7 +8,7 @@ A MagiCollection is always associated with a MagiModel class, but all your model
 
 To learn more about all the options you have for fields, check [the Django models fields documentation](https://docs.djangoproject.com/en/1.7/ref/models/fields/).
 
-Make sure you also use the [[Models utils]].
+Make sure you also use the [[MagiModel utils]].
 
 Example:
 
