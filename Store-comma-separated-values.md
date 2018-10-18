@@ -1,4 +1,4 @@
-*↑ Parent: [[Models recommendations]] and [[MagiModel utils]]*
+*↑ Parent: [[MagiModel utils]]*
 
 *← Previous: [[Save choices values as integer rather than strings]]*
 
@@ -59,5 +59,4 @@ card.add_c('abilities', ['fly', 'dance'])
 card.save()
 ```
 
-# → Next, if you come from [[Models recommendations]]: [[Transform images before saving them]]
-# → Next, if you come from [[MagiModel utils]]: [[Store dictionaries]]
+# → Next: [[Store dictionaries]]
