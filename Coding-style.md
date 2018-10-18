@@ -53,7 +53,7 @@ Example:
 
 MagiModel already has a `__unicode__` method, but since it's used extensively, it's highly recommended to override it and not rely on its default value.
 
-For SEO purposes, try to localize it if you can.
+For SEO purposes, try to localize it if you can. See [[Translate fields values in multiple languages]].
 
 ```python
 class Card(MagiModel):
