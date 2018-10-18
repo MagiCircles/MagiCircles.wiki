@@ -53,23 +53,16 @@ Example:
 
 MagiModel already has a `__unicode__` method, but since it's used extensively, it's highly recommended to override it and not rely on its default value.
 
+For SEO purposes, try to localize it if you can.
+
 ```python
 class Card(MagiModel):
-    name = models.CharField(max_length=100)
+    name = models.CharField(_('Name'), max_length=100)
+    NAMES_CHOICES = TRANSLATION_LANGUAGES
+    d_names = models.TextField(_('Name'), null=True)
 
     def __unicode__(self):
-      return self.name
-```
-
-For SEO purposes, try to localize it if you can:
-
-```python
-from django.utils.translation import get_language
-
-def __unicode__(self):
-    if get_language() == 'ja':
-        return self.japanese_name
-    return self.name
+      return self.t_name
 ```
 
   If you want to use an internal cache (see ⎡[[Use an internal cache for foreign keys in models]]⎦) in your unicode function, only do it when the object has actually been created, like so:
