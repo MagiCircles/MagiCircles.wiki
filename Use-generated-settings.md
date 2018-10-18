@@ -1,6 +1,6 @@
-*↑ Parent: [[General recommendations]]*
+*↑ Parent: [[Python Utils]]*
 
-*← Previous: [[Avoid calling functions in templates]]*
+*← Previous: [[Avoid generating translation terms for terms already available in Django framework]]*
 
 Some values shouldn't be calculated from the database every time, so it's recommended to write a script in `${PROJECT}/management/commands/generate_settings.py` that will update the settings and call that script in a cron or a scheduler.
 
