@@ -6,4 +6,4 @@
 2. [[Single pages]]
 3. [[Configuring the navbar]]
 
-# → Next: [[Recommendations]]
+# → Next: [[References]]
