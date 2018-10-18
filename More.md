@@ -1,4 +1,4 @@
-*← Previous: [[Utils]]*
+*← Previous: [[Advanced tutorials]]*
 
 # ↓ Content
 
