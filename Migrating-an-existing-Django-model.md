@@ -1,6 +1,4 @@
-*↑ Parent: [[More]]*
-
-*← Previous: [[Migrate from MagiCircles1 to MagiCircles2]]*
+*↑ Parent: [[Migrate from MagiCircles1 to MagiCircles2]]*
 
 1. Make sure you read the entire documentation for [[MagiModel]], [[Models recommendations]] and [[MagiModel utils]] to make sure you're aware of all the features.
 
