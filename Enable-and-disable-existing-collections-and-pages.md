@@ -1,4 +1,4 @@
-*↑ Parent: [[More]]*
+*↑ Parent: [[Advanced tutorials]]*
 
 You may enable or disable them at your convenience, or override their default configurations.
 
