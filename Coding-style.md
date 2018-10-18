@@ -1,4 +1,4 @@
-*↑ Parent: [[General recommendations]]*
+*↑ Parent: [[More]]*
 
 # General python recommendations
 
@@ -74,4 +74,4 @@ def __unicode__(self):
     return u'{rarity}'.format(rarity=self.rarity)
 ```
 
-# → Next: [[Avoid generating translation terms for terms already available in Django framework]]
+# → Next: [[Contribute to MagiCircles]]
