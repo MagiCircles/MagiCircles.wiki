@@ -7,4 +7,4 @@
 - [[Templates utils]]
 - [[Javascript utils]]
 
-# → Next: [[More]]
+# → Next: [[Advances tutorials]]
