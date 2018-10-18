@@ -1,6 +1,6 @@
 *↑ Parent: [[Migrate from MagiCircles1 to MagiCircles2]]*
 
-1. Make sure you read the entire documentation for [[MagiModel]], [[Models recommendations]] and [[MagiModel utils]] to make sure you're aware of all the features.
+1. Make sure you read the entire documentation for [[MagiModel]] and [[MagiModel utils]] to make sure you're aware of all the features.
 
 2. Create the model in `${PROJECT}/models.py`.
 
