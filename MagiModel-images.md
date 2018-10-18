@@ -26,9 +26,17 @@ The following properties are available:
 ```python
 card = models.Card.objects.get(id=1)
 
-card.image_url # '//i.your.domain/u/card/501Kasumi-aSHaFE.png'
+print card.image_url
+# '//i.your.domain/u/card/501Kasumi-aSHaFE.png'
 
-card.http_image_url # 'https://i.your.domain/u/card/501Kasumi-aSHaFE.png'
+print card.http_image_url
+# 'https://i.your.domain/u/card/501Kasumi-aSHaFE.png'
+
+print card.art_url
+# '//i.your.domain/u/card/art/501Kasumi-T93cfm.png'
+
+print card.http_art_url
+# 'https://i.your.domain/u/card/art/501Kasumi-T93cfm.png'
 ```
 
 # → Next: [[BaseAccount model]]
