@@ -31,6 +31,7 @@ class AccountCollection(_AccountCollection):
 
 - [[Disable activities]]
 
-# ℹ︎ See also: [[Default collections and pages]]
+# ℹ︎ See also: [[Default collections]]
+# ℹ︎ See also: [[Default pages]]
 
 # → Next: [[Translations]]
