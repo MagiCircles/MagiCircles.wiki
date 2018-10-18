@@ -2,6 +2,7 @@
 
 *← Previous: [[Enable and disable existing collections and pages]]*
 
+
 # Generate the translations terms
 
 You will need to clone all the repositories of all the projects under the Circles family that use MagiCircles. See [list of all repositories](https://github.com/MagiCircles/Circles/wiki).
@@ -48,4 +49,4 @@ WIP script to generate all translations
 
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[General recommendations]]
-# → Next: [[Roles and permissions]]
+# → Next: [[Allow your staff team to change configurations]]
