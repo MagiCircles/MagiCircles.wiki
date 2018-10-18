@@ -1,6 +1,6 @@
-*↑ Parent: [[Models recommendations]]*
+*↑ Parent: [[MagiModel utils]]*
 
-*← Previous: [[Optimize queries]]*
+*← Previous: [[Check choices at form level instead of model level]]*
 
 Use an internal cache for fields in forein keys that are accessed often, to avoid extra `JOIN` in your queries (ie `select_related`) which slow down the queries.
 
@@ -50,4 +50,4 @@ In your views and templates, when you need to use the name or age of the idol in
 print card.cached_idol.name, card.cached_idol.age
 ```
 
-# → Next: [[Create utility functions in models]]
+# → Next: [[Python utils]]
