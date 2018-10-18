@@ -23,23 +23,7 @@ II. **[[Tutorials]]**
 2. [[Single pages]]
 3. [[Configuring the navbar]]
 
-III. **[[Recommendations]]**
-
-- [[General recommendations]]
-    - [[Don't concatenate translated strings]]
-    - [[Avoid generating translation terms for terms already available in Django framework]]
-    - [[Avoid calling functions in templates]]
-    - [[Use generated settings]]
-- [[Models recommendations]]
-    - [[Override unicode in models]]
-    - [[Optimize queries]]
-    - [[Use an internal cache for foreign keys in models]]
-    - [[Create utility functions in models]]
-    - [[Save choices values as integer rather than strings]]
-    - [[Store comma separated values]]
-    - [[Transform images before saving them]]
-
-IV. **[[References]]**
+III. **[[References]]**
 
 - [[Files tree]]
 - [[Default collections]]
@@ -57,7 +41,7 @@ IV. **[[References]]**
 - [[MagiFiltersForm settings]]
 - [[Single pages settings]]
 
-V. **[[Utils]]**
+IV. **[[Utils]]**
 
 - [[MagiModel utils]]
     - [[Models upload]]
@@ -71,15 +55,18 @@ V. **[[Utils]]**
     - [[Store JSON]]
     - [[Transform images before saving them]]
     - [[Check choices at form level instead of model level]]
+    - [[Use an internal cache for foreign keys in models]]
 - [[Python utils]]
     - [[Access MagiCollections]]
     - [[Optimize images with TinyPNG]]
     - [[Validators]]
+    - [[Avoid generating translation terms for terms already available in Django framework]]
+    - [[Use generated settings]]
 - [[Templates utils]]
 - [[Javascript utils]]
     - [[HTML elements with automatic Javascript behavior]]
 
-VI. **[[More]]** (Advanced tutorials)
+V. **[[Advanced tutorials]]**
 
 - [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
@@ -87,6 +74,10 @@ VI. **[[More]]** (Advanced tutorials)
 - [[Roles and permissions]]
 - [[Allow your staff team to change configurations]]
 - [[Custom users preferences and settings]]
+
+VI. **[[More]]**
+
+- [[Coding style]]
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
 - [[Production Environment]]
