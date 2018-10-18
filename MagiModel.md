@@ -129,5 +129,5 @@ When you're creating a model, make sure you make full use of all the features Ma
 - [ ] All your optional fields have a `null=True` (do not use `blank=True`!)
 - [ ] All your fields that can be seen by a user (non-internal) have a first parameter `_('Name')` to provide a translated name (for foreign keys, use `verbose_name=_('Name')`)
 
-# ℹ︎ See also: [[Models recommendations]]
+# ℹ︎ See also: [[MagiModel utils]]
 # → Next: [[MagiCollection]]
