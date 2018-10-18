@@ -49,7 +49,7 @@
 - LESS/CSS:
     ```less
     /******************************************/
-    /* Single pages */
+    /* Name of the section */
 
     some_code()
 
