@@ -40,5 +40,8 @@ print ordinalNumber(1) # 1st
 - [[Access MagiCollections]]
 - [[Optimize images with TinyPNG]]
 - [[Validators]]
+- [[Avoid generating translation terms for terms already available in Django framework]]
+- [[Use generated settings]]
+
 
 # → Next: [[Templates utils]]
