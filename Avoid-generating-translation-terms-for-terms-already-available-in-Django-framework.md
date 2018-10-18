@@ -1,6 +1,6 @@
-*↑ Parent: [[General recommendations]]*
+*↑ Parent: [[Python Utils]]*
 
-*← Previous: [[Don't concatenate translated strings]]*
+*← Previous: [[Validators]]*
 
 Every time you add a new term to translate, check if it's not already provided by the Django Framework, to avoid adding more work to our translators when the terms don't need to be transated again.
 
@@ -30,4 +30,4 @@ python manage.py makemessages ... --ignore=${PROJECT}/django_translated.py
 
 See ⎡[[Translations]]⎦.
 
-# → Next: [[Avoid calling functions in templates]]
+# → Next: [[Use generated settings]]
