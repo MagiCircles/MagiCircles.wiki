@@ -1,4 +1,4 @@
-*↑ Parent: [[More]]*
+*↑ Parent: [[Advanced tutorials]]*
 
 *← Previous: [[Allow your staff team to change configurations]]*
 
