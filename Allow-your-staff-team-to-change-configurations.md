@@ -1,4 +1,4 @@
-*↑ Parent: [[More]]*
+*↑ Parent: [[Advanced tutorials]]*
 
 *← Previous: [[Roles and permissions]]*
 
