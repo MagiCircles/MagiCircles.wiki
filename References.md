@@ -12,4 +12,4 @@
 - [[MagiFiltersForm settings]]
 - [[Single pages settings]]
 
-# → Next: [[Utils]]
+# → Next: [[References]]
