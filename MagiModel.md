@@ -118,10 +118,10 @@ When you're creating a model, make sure you make full use of all the features Ma
 - [ ] Inherits from `MagiModel` or one of the [[abstract models]]
 - [ ] Has a `collection_name`
 - [ ] Has an owner field *(or uses AccountAsOwnerModel abstract model or provides properties to retrieve the owner)*
-- [ ] `__unicode__` has been overrided (see [[Override unicode in models]])
+- [ ] `__unicode__` has been overrided (see "Override unicode in models" in [[Coding style]])
 - [ ] All your images use `uploadItem` (see [[Models upload]])
 - [ ] Images that need a thumbnail, compressed image or 2x version have their fields for that (see [[Models upload]])
-- [ ] Provide utility functions when needed (see [[Create utility functions in models]])
+- [ ] Provide utility functions when needed (see "Create utility functions in models" in [[Coding style]])
 - [ ] All your choices fields start with `i_` and use `i_choices` (see [[Save choices values as integer rather than strings]])
 - [ ] All your list fields start with `c_`, and provide choices if needed (such as "tags") (see [[Store comma separated values]])
 - [ ] All your fields that can be formatted in Markdown start with `m_` (see [[Store Markdown texts]])
