@@ -95,7 +95,7 @@ print django_settings.STAFF_CONFIGURATIONS.get('team_introduction', {}).get(requ
 You can also create a script to add the staff configurations like so:
 
 `${PROJECT}/management/commands/populate_staffconfigurations_${PROJECT}.py`:
-```
+```python
 from django.core.management.base import BaseCommand, CommandError
 from magi.utils import LANGUAGES_DICT
 from magi.management.commands.populate_staffconfigurations import create
@@ -129,6 +129,12 @@ class Command(BaseCommand):
             'verbose_key': 'Are emojis allowed in cards tags?',
             'is_boolean': True,
         })
+```
+
+On your local or in production, when this script gets added, whenever it gets updated to add new configurations, as well as whenever a new language gets added to the website, you'll need to populate the database like so:
+
+```shell
+python manage.py populate_staffconfigurations_${PROJECT}
 ```
 
 # → Next: [[Custom users preferences and settings]]
