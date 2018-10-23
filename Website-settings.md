@@ -30,28 +30,28 @@ Optional settings:
 | CONTACT_FACEBOOK | Contact Facebook username or page | "db0company" |
 | CONTACT_REDDIT | Contact reddit username | "db0company" |
 | CONTRIBUTE_URL | Full URL of the guide (or README) for developers who would like to contribute | [link](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki/Contribute) |
-| CUSTOM_PREFERENCES _FORM | See [[Custom users preferences and settings]] | |
+| CUSTOM _PREFERENCES _FORM | See [[Custom users preferences and settings]] | |
 | DONATE_IMAGE | Path of the image in DONATE_IMAGES_FOLDER | None |
 | DONATORS_STATUS _CHOICES | List of tuples (status, full string) for the statuses of donators, statuses must be THANKS, SUPPORTER, LOVER, AMBASSADOR, PRODUCER and DEVOTEE | "Thanks", "Player", "Super Player", "Extreme Player", "Master Player", "Ultimate Player" |
 | EMAIL_IMAGE | Path of the image in `${PROJECT}/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
 | EMPTY_IMAGE | Path of the image for empty values in cute form in `${PROJECT}/static/img` folder | "empty.png" |
 | ENABLED_NAVBAR _LISTS | See ⎡[[Configure the navbar]]⎦ | |
 | ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
-| EXTRA_PREFERENCES | See [[Custom users preferences and settings]] | |
-| FAVORITE_CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
-| FAVORITE_CHARACTER _NAME | String that will be localized to specify what's a "character". Must contain `{nth}` (example: "{nth} Favorite Idol") | "{nth} Favorite Character" |
-| FAVORITE_CHARACTER _TO_URL | A function that will return the URL to get more info about that character. This function takes a link object with value (full name), raw_value (id), image | lambda _: '#' |
+| EXTRA _PREFERENCES | See [[Custom users preferences and settings]] | |
+| FAVORITE _CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
+| FAVORITE _CHARACTER _NAME | String that will be localized to specify what's a "character". Must contain `{nth}` (example: "{nth} Favorite Idol") | "{nth} Favorite Character" |
+| FAVORITE _CHARACTER _TO_URL | A function that will return the URL to get more info about that character. This function takes a link object with value (full name), raw_value (id), image | lambda _: '#' |
 | FEEDBACK_FORM | URL of a form used to gather feedback from user. When not specified, it will just link to the bug tracker. | None |x
 | GAME_DESCRIPTION | A long description of the game. Used on the about game page. | None (just shows game image) |
 | GAME_URL | A link to the official homepage of the game. Used on the about game page. | None (just shows game image) |
-| GET_GLOBAL_CONTEXT | Function that takes a request and return a context, must call `globalContext` in `magi.utils` | None |
+| GET_GLOBAL _CONTEXT | Function that takes a request and return a context, must call `globalContext` in `magi.utils` | None |
 | GITHUB_REPOSITORY | Tuple (Username, repository) for the sources of this website, used in about page | ('MagiCircles', 'MagiCircles') |
 | GOOGLE_ANALYTICS | Tracking number for Google Analytics | 'UA-67529921-1' |
 | HASHTAGS | List of hashtags when sharing on Twitter + used as keywords for the page (without `#`) | [] |
 | HELP_WIKI | Tuple (Username, repository) for the GitHub wiki pages to display the help pages | ('MagiCircles', 'MagiCircles') |
 | HOMEPAGE _ARTS | See ⎡[[Background illustrations]]⎦  | |
 | HOMEPAGE _BACKGROUND | See ⎡[[Background illustrations]]⎦  | |
-| JAVASCRIPT_TRANSLATED _TERMS | Terms used in `gettext` function in Javascript, must contain `DEFAULT_JAVASCRIPT_TRANSLATED_TERMS` in `magi.default_settings` | None |
+| JAVASCRIPT _TRANSLATED _TERMS | Terms used in `gettext` function in Javascript, must contain `DEFAULT_JAVASCRIPT_TRANSLATED_TERMS` in `magi.default_settings` | None |
 | LANGUAGES_CANT _SPEAK_ENGLISH | While English is prominent in many countries and it's not rare to see English text, it can be surprising and feel out of place to see English content in other countries. To avoid showing English content to users that use a language that makes them likely uneasy with English text, a list of languages can be provided in `LANGUAGES_CANT_SPEAK_ENGLISH`. For these, content will be hidden when no translations are available, such as for translated fields, wiki and help pages and links to help pages. It's encouraged to check if the current language is in this list whenever displaying content in English in your own views. | `['ja', 'zh-hans', 'zh-hant', 'kr']` |
 | LATEST_NEWS | A list of dictionaries that should contain image, title, url and may contain hide_title, used if you keep the default index page to show a carousel. Recommended to get this from generated settings ([[Use generated settings]]). | None |
 | LAUNCH_DATE | If you want to tease your community before officially opening the website, or just let your staff team test it, you can set a launch date. It will make all the pages and collections only available to staff and make the homepage a countdown before the website opens. Example: `import datetime, pytz datetime.datetime(2017, 04, 9, 12, 0, 0, tzinfo=pytz.UTC)` | None |
@@ -66,8 +66,8 @@ Optional settings:
 | PROFILE _EXTRA_TABS | A dictionary of tab name -> dictionary (name, icon, callback (= js)) to show more tabs on profile (in addition to activities and accounts) | None |
 | PROFILE_TABS | Tabs visible in a user's profile page, under the box that contins the avatar, the description and the links. A dictionary with: <ul><li>`name`: localized tab name</li><li>`icon`: String name of a [[flaticon]] that illustrates the tab</li><li>`callback`: optional, name of javasript function to call to get the content of the tab - takes: <ul><li>user_id</li><li>A callback that you must call and give it the HTML tree to display for this tab and an optional other callback to call after it's been displayed</li></ul></li></ul> | accounts, activities and badges. Will be disabled if you disable their respective collection. |
 | RANDOM_ART _FOR_CHARACTER | See ⎡[[Background illustrations]]⎦  | |
-| SHOW_TOTA L_ACCOUNTS | On profiles, show or hide the total number of accounts before showing the accounts | True |
-| SITE_DESCRIPTION | Slogan, catch phrase of the website. May be a callable that doesn't take any argument (`lambda: _('Best database for best game')`) | "The {game name} Database & Community" |
+| SHOW_TOTAL _ACCOUNTS | On profiles, show or hide the total number of accounts before showing the accounts | True |
+| SITE _DESCRIPTION | Slogan, catch phrase of the website. May be a callable that doesn't take any argument (`lambda: _('Best database for best game')`) | "The {game name} Database & Community" |
 | SITE_LOGO | Path of the image displayed on the homepage. | value of SITE_IMAGE |
 | SITE_LOGO_PER _LANGUAGE | The logo displayed on the homepage may need to be different depending on the language. This is a dictionary of language code => path of the image | None |
 | SITE_LONG _DESCRIPTION | A long description of what the website does. Used on the about page. May be a callable that doesn't take any argument | A long text |
