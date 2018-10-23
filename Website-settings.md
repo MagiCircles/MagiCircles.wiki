@@ -35,7 +35,7 @@ Optional settings:
 | DONATORS_STATUS _CHOICES | List of tuples (status, full string) for the statuses of donators, statuses must be THANKS, SUPPORTER, LOVER, AMBASSADOR, PRODUCER and DEVOTEE | "Thanks", "Player", "Super Player", "Extreme Player", "Master Player", "Ultimate Player" |
 | EMAIL_IMAGE | Path of the image in `${PROJECT}/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
 | EMPTY_IMAGE | Path of the image for empty values in cute form in `${PROJECT}/static/img` folder | "empty.png" |
-| ENABLED_NAVBAR _LISTS | See ⎡[[Configure the navbar]]⎦ | |
+| ENABLED_NAVBAR _LISTS | See ⎡[[Configuring the navbar]]⎦ | |
 | ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
 | EXTRA _PREFERENCES | See [[Custom users preferences and settings]] | |
 | FAVORITE _CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
