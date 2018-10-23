@@ -38,6 +38,8 @@ HOME_ACTIVITY_TABS['top_all_time'] = {
 
 `form_fields` can take any field present in the activities [[filter form|MagiFiltersForm]], including hidden fields, and your own fields if you configured your own form.
 
+![Final result after customizing tabs](https://i.imgur.com/SnOxLP3.png)
+
 # Change the color of the tabs
 
 Tabs look like this without art:
