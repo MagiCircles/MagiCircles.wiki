@@ -74,6 +74,7 @@ V. **[[Advanced tutorials]]**
 - [[Roles and permissions]]
 - [[Allow your staff team to change configurations]]
 - [[Custom users preferences and settings]]
+- [[Background illustrations]]
 
 VI. **[[More]]**
 
