@@ -20,11 +20,11 @@ Optional settings:
 | Setting | About | Default value |
 |---------|-------|---------------|
 | ABOUT_PHOTO | Path of the image in `${PROJECT}/static/img` folder | "engildeby.gif" |
-| ACCOUNT_TAB_ORDERING | List of tabs names in the order you would like them to appear for each profile account tabs. Missing tab names in this list will just appear at the end.  | None (order not guaranteed) |
+| ACCOUNT_TAB _ORDERING | List of tabs names in the order you would like them to appear for each profile account tabs. Missing tab names in this list will just appear at the end.  | None (order not guaranteed) |
 | ACTIVITY_TAGS | List of tuples (raw value, full localizable tag name) for the tags that can be added ao an activity | None |
 | BACKGROUNDS | List of dict (keys: id, image, name / optional keys: thumbnail, d_names) for each background that can be set as profiles' backgrounds. If the backgrounds are in the database it's recommended to [[use generated settings]] to save them once in a while. | None |
-| BUG_TRACKER_URL | Full URL where people can see issues (doesn't have to be github) | Full URL created from the GITHUB_REPOSITORY value |
-| CALL_TO_ACTION | A sentence shown on the default index page to encourage visitors to sign up | _('Join the community!') |
+| BUG_TRACKER _URL | Full URL where people can see issues (doesn't have to be github) | Full URL created from the GITHUB_REPOSITORY value |
+| CALL_TO _ACTION | A sentence shown on the default index page to encourage visitors to sign up | _('Join the community!') |
 | CONTACT_DISCORD | Contact Discord server invite URL | "https://discord.gg/mehDTsv" |
 | CONTACT_EMAIL | Main contact email address | Value in django settings `AWS_SES_RETURN_PATH` |
 | CONTACT_FACEBOOK | Contact Facebook username or page | "db0company" |
@@ -32,10 +32,10 @@ Optional settings:
 | CONTRIBUTE_URL | Full URL of the guide (or README) for developers who would like to contribute | [link](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki/Contribute) |
 | CUSTOM_PREFERENCES _FORM | See [[Custom users preferences and settings]] | |
 | DONATE_IMAGE | Path of the image in DONATE_IMAGES_FOLDER | None |
-| DONATORS_STATUS_CHOICES | List of tuples (status, full string) for the statuses of donators, statuses must be THANKS, SUPPORTER, LOVER, AMBASSADOR, PRODUCER and DEVOTEE | "Thanks", "Player", "Super Player", "Extreme Player", "Master Player", "Ultimate Player" |
+| DONATORS_STATUS _CHOICES | List of tuples (status, full string) for the statuses of donators, statuses must be THANKS, SUPPORTER, LOVER, AMBASSADOR, PRODUCER and DEVOTEE | "Thanks", "Player", "Super Player", "Extreme Player", "Master Player", "Ultimate Player" |
 | EMAIL_IMAGE | Path of the image in `${PROJECT}/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
 | EMPTY_IMAGE | Path of the image for empty values in cute form in `${PROJECT}/static/img` folder | "empty.png" |
-| ENABLED_NAVBAR_LISTS | See ⎡[[Configure the navbar]]⎦ | |
+| ENABLED_NAVBAR _LISTS | See ⎡[[Configure the navbar]]⎦ | |
 | ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
 | EXTRA_PREFERENCES | See [[Custom users preferences and settings]] | |
 | FAVORITE_CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
@@ -58,23 +58,23 @@ Optional settings:
 | MAX_LEVEL_BEFORE _SCREENSHOT_REQUIRED | See [[BaseAccount model]] | 200 | |
 | MAX_LEVEL_UP_STEP _BEFORE_SCREENSHOT _REQUIRED | See [[BaseAccount model]] | 10 | |
 | NAVBAR_ORDERING | List of collection or page names in the order you would like them to appear in the nav bar. Missing collection or page name in this list will just appear at the end.  | None (order not guaranteed) |
-| ONLY_SHOW_SAME_LANGUAGE _ACTIVITY_BY_DEFAULT _FOR_LANGUAGES  | You may use this instead of `ONLY_SHOW_SAME_LANGUAGE _ACTIVITY_BY_DEFAULT` to specify per language | ['ja', 'zh-hans', 'kr'] |
-| ONLY_SHOW_SAME_LANGUAGE _ACTIVITY_BY_DEFAULT | If set to `True`, uers will only see the activities in their language (regardless of authentication), otherwise, they'll see all activities in all languages. Note that users can override this behavior in their settings. | False |
-| ON_PREFERENCES_EDITED | Callback after a user's preferences have been changed, takes user instance (contains updated user.preferences). If you call this yourself, make sure you also call `models.onPreferencesEdited`. | None |
+| ONLY_SHOW_SAME _LANGUAGE_ACTIVITY _BY_DEFAULT _FOR_LANGUAGES  | You may use this instead of `ONLY_SHOW_SAME_LANGUAGE _ACTIVITY_BY_DEFAULT` to specify per language | ['ja', 'zh-hans', 'kr'] |
+| ONLY_SHOW_SAME _LANGUAGE_ACTIVITY _BY_DEFAULT | If set to `True`, uers will only see the activities in their language (regardless of authentication), otherwise, they'll see all activities in all languages. Note that users can override this behavior in their settings. | False |
+| ON_PREFERENCES _EDITED | Callback after a user's preferences have been changed, takes user instance (contains updated user.preferences). If you call this yourself, make sure you also call `models.onPreferencesEdited`. | None |
 | ON_USER_EDITED | Callback after a user's username or email has been changed, takes user instance. If you call this yourself, make sure you also call `models.onUserEdited`. | None |
-| PRELAUNCH_ENABLED_PAGES  | When launch date is set, all the pages in `ENABLED_PAGES` get changed to only be available to staff members, except the pages listed here. | 'login', 'signup', 'prelaunch', 'about', 'about_game', 'changelanguage', 'help' |
-| PROFILE_EXTRA_TABS | A dictionary of tab name -> dictionary (name, icon, callback (= js)) to show more tabs on profile (in addition to activities and accounts) | None |
+| PRELAUNCH _ENABLED_PAGES  | When launch date is set, all the pages in `ENABLED_PAGES` get changed to only be available to staff members, except the pages listed here. | 'login', 'signup', 'prelaunch', 'about', 'about_game', 'changelanguage', 'help' |
+| PROFILE _EXTRA_TABS | A dictionary of tab name -> dictionary (name, icon, callback (= js)) to show more tabs on profile (in addition to activities and accounts) | None |
 | PROFILE_TABS | Tabs visible in a user's profile page, under the box that contins the avatar, the description and the links. A dictionary with: <ul><li>`name`: localized tab name</li><li>`icon`: String name of a [[flaticon]] that illustrates the tab</li><li>`callback`: optional, name of javasript function to call to get the content of the tab - takes: <ul><li>user_id</li><li>A callback that you must call and give it the HTML tree to display for this tab and an optional other callback to call after it's been displayed</li></ul></li></ul> | accounts, activities and badges. Will be disabled if you disable their respective collection. |
-| RANDOM_ART_FOR_CHARACTER | See ⎡[[Background illustrations]]⎦  | |
-| SHOW_TOTAL_ACCOUNTS | On profiles, show or hide the total number of accounts before showing the accounts | True |
+| RANDOM_ART _FOR_CHARACTER | See ⎡[[Background illustrations]]⎦  | |
+| SHOW_TOTA L_ACCOUNTS | On profiles, show or hide the total number of accounts before showing the accounts | True |
 | SITE_DESCRIPTION | Slogan, catch phrase of the website. May be a callable that doesn't take any argument (`lambda: _('Best database for best game')`) | "The {game name} Database & Community" |
 | SITE_LOGO | Path of the image displayed on the homepage. | value of SITE_IMAGE |
-| SITE_LOGO_PER_LANGUAGE | The logo displayed on the homepage may need to be different depending on the language. This is a dictionary of language code => path of the image | None |
-| SITE_LONG_DESCRIPTION | A long description of what the website does. Used on the about page. May be a callable that doesn't take any argument | A long text |
+| SITE_LOGO_PER _LANGUAGE | The logo displayed on the homepage may need to be different depending on the language. This is a dictionary of language code => path of the image | None |
+| SITE_LONG _DESCRIPTION | A long description of what the website does. Used on the about page. May be a callable that doesn't take any argument | A long text |
 | SITE_NAV_LOGO | Path of the image displayed instead of the website name in the nav bar | None |
-| STATIC_FILES_VERSION | A number or string that you can change when you update the css or js file of your project to force update the cache of your users in production | '1' |
+| STATIC_FILES _VERSION | A number or string that you can change when you update the css or js file of your project to force update the cache of your users in production | '1' |
 | TOTAL_DONATORS | Total number of donators. You may use magi.tools.totalDonators to save this value in the generated settings ([[Use generated settings]]) | 2 |
-| TRANSLATION_HELP_URL | URL with guide or tools to allow people to contribute to the website's translation | [link](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Translate-the-website) |
+| TRANSLATION _HELP_URL | URL with guide or tools to allow people to contribute to the website's translation | [link](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Translate-the-website) |
 | TWITTER_HANDLE | Official Twitter account of this website | "schoolidolu" |
 | USER_COLORS | List of tuples (raw value, full localizable color name, CSS elements name (`btn-xx`, `panel-xx`, ...), hex code of the color) | None |
 | WIKI | Tuple (Username, repository) for the GitHub wiki pages to display the help pages | Value of GITHUB_REPOSITORY |
