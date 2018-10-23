@@ -49,6 +49,7 @@ Optional settings:
 | GOOGLE_ANALYTICS | Tracking number for Google Analytics | 'UA-67529921-1' |
 | HASHTAGS | List of hashtags when sharing on Twitter + used as keywords for the page (without `#`) | [] |
 | HELP_WIKI | Tuple (Username, repository) for the GitHub wiki pages to display the help pages | ('MagiCircles', 'MagiCircles') |
+| HOMEPAGE_ART_POSITION | See ⎡[[Background illustrations]]⎦  | |
 | HOMEPAGE _ARTS | See ⎡[[Background illustrations]]⎦  | |
 | HOMEPAGE _BACKGROUND | See ⎡[[Background illustrations]]⎦  | |
 | JAVASCRIPT _TRANSLATED _TERMS | Terms used in `gettext` function in Javascript, must contain `DEFAULT_JAVASCRIPT _TRANSLATED_TERMS` in `magi.default_settings` | None |
