@@ -92,4 +92,4 @@ class UserCollection(_UserCollection):
 ```
 
 
-# → Next: [[More]]
+# → Next: [[Background illustrations]]
