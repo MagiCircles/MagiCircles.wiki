@@ -30,7 +30,7 @@ Optional settings:
 | CONTACT_FACEBOOK | Contact Facebook username or page | "db0company" |
 | CONTACT_REDDIT | Contact reddit username | "db0company" |
 | CONTRIBUTE_URL | Full URL of the guide (or README) for developers who would like to contribute | [link](https://github.com/SchoolIdolTomodachi/SchoolIdolAPI/wiki/Contribute) |
-| CUSTOM_PREFERENCES_FORM | See [[Custom users preferences and settings]] | |
+| CUSTOM_PREFERENCES _FORM | See [[Custom users preferences and settings]] | |
 | DONATE_IMAGE | Path of the image in DONATE_IMAGES_FOLDER | None |
 | DONATORS_STATUS_CHOICES | List of tuples (status, full string) for the statuses of donators, statuses must be THANKS, SUPPORTER, LOVER, AMBASSADOR, PRODUCER and DEVOTEE | "Thanks", "Player", "Super Player", "Extreme Player", "Master Player", "Ultimate Player" |
 | EMAIL_IMAGE | Path of the image in `${PROJECT}/static/img` folder ("sample.png") that will appear at the beginning of all the emails. | value of SITE_IMAGE |
@@ -39,8 +39,8 @@ Optional settings:
 | ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
 | EXTRA_PREFERENCES | See [[Custom users preferences and settings]] | |
 | FAVORITE_CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
-| FAVORITE_CHARACTER_NAME | String that will be localized to specify what's a "character". Must contain `{nth}` (example: "{nth} Favorite Idol") | "{nth} Favorite Character" |
-| FAVORITE_CHARACTER_TO_URL | A function that will return the URL to get more info about that character. This function takes a link object with value (full name), raw_value (id), image | lambda _: '#' |
+| FAVORITE_CHARACTER _NAME | String that will be localized to specify what's a "character". Must contain `{nth}` (example: "{nth} Favorite Idol") | "{nth} Favorite Character" |
+| FAVORITE_CHARACTER _TO_URL | A function that will return the URL to get more info about that character. This function takes a link object with value (full name), raw_value (id), image | lambda _: '#' |
 | FEEDBACK_FORM | URL of a form used to gather feedback from user. When not specified, it will just link to the bug tracker. | None |x
 | GAME_DESCRIPTION | A long description of the game. Used on the about game page. | None (just shows game image) |
 | GAME_URL | A link to the official homepage of the game. Used on the about game page. | None (just shows game image) |
