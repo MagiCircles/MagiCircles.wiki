@@ -40,6 +40,18 @@ HOME_ACTIVITY_TABS['top_all_time'] = {
 
 ![Final result after customizing tabs](https://i.imgur.com/SnOxLP3.png)
 
+⚠️ If you add, delete or edit an existing tab, make sure you reset the settings of users who were using that tab.
+
+```shell
+python manage.py shell
+```
+```python
+from magi import models
+deleted_tab = 5 # 'top_all_time'
+new_tab = 0 # 'popular'
+models.UserPreferences.objects.filter(i_default_activities_tab=deleted_tab).update(i_default_activities_tab=new_tab)
+```
+
 # Change the color of the tabs
 
 Tabs look like this without art:
