@@ -75,6 +75,7 @@ V. **[[Advanced tutorials]]**
 - [[Allow your staff team to change configurations]]
 - [[Custom users preferences and settings]]
 - [[Background illustrations]]
+- [[Activities tabs]]
 
 VI. **[[More]]**
 
