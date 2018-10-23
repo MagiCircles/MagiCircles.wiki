@@ -49,8 +49,8 @@ Optional settings:
 | GOOGLE_ANALYTICS | Tracking number for Google Analytics | 'UA-67529921-1' |
 | HASHTAGS | List of hashtags when sharing on Twitter + used as keywords for the page (without `#`) | [] |
 | HELP_WIKI | Tuple (Username, repository) for the GitHub wiki pages to display the help pages | ('MagiCircles', 'MagiCircles') |
-| HOMEPAGE_ARTS | See ⎡[[Background illustrations]]⎦  | |
-| HOMEPAGE_BACKGROUND | See ⎡[[Background illustrations]]⎦  | |
+| HOMEPAGE _ARTS | See ⎡[[Background illustrations]]⎦  | |
+| HOMEPAGE _BACKGROUND | See ⎡[[Background illustrations]]⎦  | |
 | JAVASCRIPT_TRANSLATED _TERMS | Terms used in `gettext` function in Javascript, must contain `DEFAULT_JAVASCRIPT_TRANSLATED_TERMS` in `magi.default_settings` | None |
 | LANGUAGES_CANT _SPEAK_ENGLISH | While English is prominent in many countries and it's not rare to see English text, it can be surprising and feel out of place to see English content in other countries. To avoid showing English content to users that use a language that makes them likely uneasy with English text, a list of languages can be provided in `LANGUAGES_CANT_SPEAK_ENGLISH`. For these, content will be hidden when no translations are available, such as for translated fields, wiki and help pages and links to help pages. It's encouraged to check if the current language is in this list whenever displaying content in English in your own views. | `['ja', 'zh-hans', 'zh-hant', 'kr']` |
 | LATEST_NEWS | A list of dictionaries that should contain image, title, url and may contain hide_title, used if you keep the default index page to show a carousel. Recommended to get this from generated settings ([[Use generated settings]]). | None |
