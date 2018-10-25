@@ -5,13 +5,22 @@
 Some values shouldn't be calculated from the database every time, so it's recommended to write a script in `${PROJECT}/management/commands/generate_settings.py` that will update the settings and call that script in a cron or a scheduler.
 
 ```python
+import datetime
 from django.core.management.base import BaseCommand, CommandError
 from django.conf import settings as django_settings
 from django.utils import timezone
-from magi.tools import totalDonators, latestDonationMonth, getStaffConfigurations
-from . import models
+from magi.tools import (
+    totalDonatorsThisMonth,
+    latestDonationMonth,
+    getStaffConfigurations,
+    generateSettings,
+)
+from sample import models
 
 def generate_settings():
+
+    now = timezone.now()
+    two_days_ago = now - datetime.timedelta(days=2)
 
     print 'Get total donators'
     total_donators = totalDonatorsThisMonth() or '\'\''
@@ -23,15 +32,15 @@ def generate_settings():
     staff_configurations, latest_news = getStaffConfigurations()
 
     print 'Add events to latest news'
-    current_events = models.Event.objects.get(end__lte=timezone.now())
+    recent_events = models.Event.objects.get(end_date__gte=two_days_ago)
     latest_news += [{
         'title': event.name,
         'image': event.image_url,
         'url': event.item_url,
-    } for event in current_events]
+    } for event in recent_events]
 
     print 'Get the characters'
-    all_idols = model.Idol.objects.all().order_by('name')
+    all_idols = models.Idol.objects.all().order_by('name')
     favorite_characters = [(
         idol.pk,
         idol.name,
@@ -51,7 +60,6 @@ def generate_settings():
     ]
 
     print 'Save generated settings'
-    
     generateSettings({
         'LATEST_NEWS': latest_news,
         'TOTAL_DONATORS': total_donators,
@@ -67,6 +75,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         generate_settings()
 ```
+
+*Replace `sample` with your project's shortname.
+
+ℹ️ If you want to show the total number of donators overall and not just this month, you can use `totalDonators` instead of `totalDonatorsThisMonth`.
 
 And in your `${PROJECT}/settings.py`, use the generated values:
 
