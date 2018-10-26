@@ -25,9 +25,9 @@ HOMEPAGE_BACKGROUND = 'bg_pattern.png'
 
 ## Art
 
-![Examples of homepage with art background](https://i.imgur.com/iBy6mZg.png)
-
-![Examples of homepage with art background](https://i.imgur.com/fcSFfj5.png)
+![Examples of homepage with art background, centered](https://i.imgur.com/0abjftU.png)
+![Examples of homepage with art background with characters](https://i.imgur.com/iBy6mZg.png)
+![Examples of homepage with art background on the side](https://i.imgur.com/fcSFfj5.png)
 
 `HOMEPAGE_ARTS` in your [[Website settings]] takes a list of dictionaries with:
 - `url` (required): URL of the image (full URL or a path in `static/img/`).
