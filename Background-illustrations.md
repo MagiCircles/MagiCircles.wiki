@@ -84,7 +84,8 @@ If your character is centered on your image, you'll need to do some adjustments 
 
 ***
 
-![Example with transparent](https://i.imgur.com/mc20W4H.png)
+![Background + Foreground used in example below](https://i.imgur.com/Xva3DZC.png)
+![Example with foreground images](https://i.imgur.com/mc20W4H.png)
 
 If your art `url`s don't have characters and you have transparent images of characters, you can specify `foreground_url` in your art dictionaries in `HOMEPAGE_ARTS`.
 
