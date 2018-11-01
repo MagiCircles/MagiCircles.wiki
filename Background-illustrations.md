@@ -139,9 +139,20 @@ If your background is not positioned correctly, you can configure `HOMEPAGE_ART_
 ```python
 HOMEPAGE_ART_POSITION = {
     'position': 'center right',
-    'size': 150,
-    'y': 40,
-    'x': 100,
+    'size': '150%',
+    'y': '40%',
+    'x': '100%',
+}
+```
+
+Default values for each fields:
+
+```python
+DEFAULT_HOMEPAGE_ART_POSITION = {
+    'position': 'center center',
+    'size': 'cover',
+    'y': 'center',
+    'x': 'center',
 }
 ```
 
