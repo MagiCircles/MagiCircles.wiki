@@ -131,7 +131,7 @@ Staff members are allowed to test foregrounds using the `GET` parameter `foregro
 
 ***
 
-![Before/After repositioning homepage art](https://i.imgur.com/TprRfVr.png)
+![Before/After repositioning homepage art](https://i.imgur.com/y2dp2f4.png)
 
 If your background is not positioned correctly, you can configure `HOMEPAGE_ART_POSITION`:
 
