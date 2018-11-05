@@ -26,47 +26,75 @@ Dictionary of:
 
 Example:
 
+`${PROJECT}/magicollections.py`:
 ```python
 from magi.magicollections import MagiCollection
-class CardCollection(MagiCollection):
-    queryset = models.Card.objects.all()
-    ...
 
-    _skill_icons = { _i: _c['icon'] for _i, _c in models.Card.SKILL_TYPES.items() }
-    filter_cuteform = {
-        'member_id': {
-            'to_cuteform': lambda k, v: FAVORITE_CHARACTERS_IMAGES[k],
-            'title': _('Member'),
-            'extra_settings': {
-                'modal': 'true',
-                'modal-text': 'true',
-            },
+CARDS_SKILLS_ICONS = { _i: _c['icon'] for _i, _c in models.Card.SKILL_TYPES.items() }
+CARD_CUTEFORM = {
+    'member_id': {
+        'to_cuteform': lambda k, v: FAVORITE_CHARACTERS_IMAGES[k],
+        'title': _('Member'),
+        'extra_settings': {
+            'modal': 'true',
+            'modal-text': 'true',
         },
-        'i_rarity': {
-            'type': CuteFormType.HTML,
-            'to_cuteform': lambda k, v: rarity_to_stars_images(k),
+    },
+    'i_rarity': {
+        'type': CuteFormType.HTML,
+        'to_cuteform': lambda k, v: rarity_to_stars_images(k),
+    },
+    'is_promo': {
+        'type': CuteFormType.OnlyNone,
+    },
+    'i_attribute': {},
+    'trainable': {
+        'type': CuteFormType.OnlyNone,
+    },
+    'i_skill_type': {
+        'to_cuteform': lambda k, v: CARDS_SKILLS_ICONS[k],
+        'transform': CuteFormTransform.Flaticon,
+    },
+    'member_band': {
+        'image_folder': 'band',
+        'to_cuteform': 'value',
+        'title': _('Band'),
+        'extra_settings': {
+            'modal': 'true',
+            'modal-text': 'true',
         },
-        'is_promo': {
-            'type': CuteFormType.OnlyNone,
-        },
-        'i_attribute': {},
-        'trainable': {
-            'type': CuteFormType.OnlyNone,
-        },
-        'i_skill_type': {
-            'to_cuteform': lambda k, v: CardCollection._skill_icons[k],
-            'transform': CuteFormTransform.Flaticon,
-        },
-        'member_band': {
-            'image_folder': 'band',
-            'to_cuteform': 'value',
-            'title': _('Band'),
-            'extra_settings': {
-                'modal': 'true',
-                'modal-text': 'true',
-            },
-        },
-    }
+    },
+}
+
+class CardCollection(MagiCollection):
+    ...
+    filter_cuteform = CARD_CUTEFORM
+```
+
+### Merged fields in [[MagiFiltersForm]]
+
+To configure the CuteForm settings of a merged filter, you can use `mergedFieldCuteForm`:
+
+`${PROJECT}/magicollections.py`:
+```python
+from collections import OrderedDict
+from magi.utils import mergedFieldCuteForm, staticImageURL
+from magi.settings import FAVORITE_CHARACTERS
+
+CHARACTERS_IMAGES = { unicode(_id): _image for (_id, _name, _image) in FAVORITE_CHARACTERS }
+
+CARD_CUTEFORM = { ... }
+mergedFieldCuteForm(CARD_CUTEFORM, {
+    'title': string_concat(_('Character'), '/', _('Group'), ' / ', _('Team')),
+    'extra_settings': {
+        'modal': 'true',
+        'modal-text': 'true',
+    },
+}, OrderedDict ([
+    ('character', lambda k, v: CHARACTERS_IMAGES[k]),
+    ('i_group', lambda k, v: staticImageURL(k, folder='i_group', extension='png')),
+    ('i_team', lambda k, v: staticImageURL(k, folder='i_team', extension='png')),
+]))
 ```
 
 # → Next: [[Alt views]]
