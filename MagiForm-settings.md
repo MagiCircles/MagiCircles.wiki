@@ -30,6 +30,12 @@ When providing your own form, in addition to what [Django forms](https://docs.dj
 | `ajax` | Is the form loaded in an ajax page? |
 | `is_creating` | Is the form being used to edit or create? When `is_creating` is `False` and the form is not a `MagiFiltersForm`, you may access `self.instance` |
 
+The following methods are available:
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| `reorder_fields` | Can be called in `__init__` after dynamically adding fields to re-order the fields. | list of field names | None |
+
 # ℹ︎ See also: [[MagiForm]]
 
 # → Next: [[MagiFiltersForm settings]]
