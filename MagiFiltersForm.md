@@ -113,6 +113,55 @@ class CharacterFilterForm(MagiFiltersForm):
 
 ![Merged fields](https://i.imgur.com/Su0w1Ui.png)
 
+You can customize the name of the resulting fields by providing a dictionary instead of a list:
+
+`${PROJECT}/forms.py`:
+```python
+class CharacterFilterForm(MagiFiltersForm):
+    merge_fields = {
+	'group_or_team': ['i_group', 'i_team'],
+    }
+    ...
+```
+
+You can customize some details per field by providing a dictionary instead of a string for each field:
+
+`${PROJECT}/forms.py`:
+```python
+class CardFilterForm(MagiFiltersForm):
+    merge_fields = [
+        OrderedDict([
+            ('character', {
+                'label': _('Character'),
+                'choices': [(_id, _name) for _id, _name, _image in FAVORITE_CHARACTERS],
+                'filter': MagiFilter(selector='main_character'),
+            }),
+            ('i_group', {}),
+            ('i_team', {}),
+        ]),
+    ]
+    ...
+```
+
+If you want the fields to be available by themselves as well (to allow for example `?i_group=1`), you can also configure the fields directly within the form as you'd normally do (see [Configure fields](#configure-fields)). The fields will be available but hidden.
+
+For example, this would be equivalent to the above:
+
+`${PROJECT}/forms.py`:
+```python
+class CardFilterForm(MagiFiltersForm):
+    merge_fields = [
+        ['character', 'i_group', 'i_team'],
+    ]
+
+    character = forms.ChoiceField(
+        label=_('Character'),
+        choices=[(_id, _name) for _id, _name, _image in FAVORITE_CHARACTERS],
+    )
+    character_filter = MagiFilter(selector='main_character')
+    ...
+```
+
 # ℹ︎ See also: [[MagiFiltersForm settings]]
 
 # → Next: [[MagiFields]]
