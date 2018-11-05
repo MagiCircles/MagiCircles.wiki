@@ -55,6 +55,8 @@ class CardFilterForm(MagiFiltersForm):
         model = models.Card
 ```
 
+![Search / ordering fields](https://i.imgur.com/RbqmNmG.png)
+
 ### Configure fields
 
 For most fields, the default behavior of `MagiFiltersForm` is enough. Fields like NullBooleanFields or MultipleChoiceFields are already handled.
@@ -77,6 +79,39 @@ class CardFilterForm(MagiFiltersForm):
         model = models.Card
         fields = ('member_id', 'member_band')
 ```
+
+### Merge fields
+
+It's possible to merge multiple choice filters into one, when it makes sense.
+
+For example, let's say a character can be in a group and a team. The teams can only be part of one group, so it wouldn't make sense to allow to filter by both group and team at the same time. In that case, merging the filters into one would make sense.
+
+`${PROJECT}/models.py`:
+```python
+class Character(MagiModel):
+    ...
+
+    GROUP_CHOICES = [
+        'Group A', 'Group B', 'Group C',
+    ]
+    i_group = models.PositiveIntegerField(_('Group'), choices=i_choices(GROUP_CHOICES))
+
+    TEAM_CHOICES = [
+        'Team 1', 'Team 2', 'Team 3',
+    ]
+    i_team = models.PositiveIntegerField(_('Team'), choices=i_choices(TEAM_CHOICES))
+```
+
+`${PROJECT}/forms.py`:
+```python
+class CharacterFilterForm(MagiFiltersForm):
+    merge_fields = [
+	['i_group', 'i_team'],
+    ]
+    ...
+```
+
+![Merged fields](https://i.imgur.com/Su0w1Ui.png)
 
 # ℹ︎ See also: [[MagiFiltersForm settings]]
 
