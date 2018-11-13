@@ -34,6 +34,19 @@ class CharacterCollection(MagiCollection):
     translated_fields = ('liked_food',)
 ```
 
+If you want to be able to order by the value of the translated fields or need to access them directly from MySQL queries, you can also save the translations in separate fields:
+
+```python
+class Character(MagiModel):
+    ...
+    liked_food = models.CharField(_('Liked food'), max_length=100, null=True)
+    japanese_liked_food = models.CharField(string_concat(_('Liked food'), ' (', t['Japanese'], ')'), max_length=100, null=True)
+    taiwanese_liked_food = models.CharField(string_concat(_('Liked food'), ' (', t['Taiwanese'], ')'), max_length=100, null=True)
+
+```
+
+It's also possible to have both a dictionary for some languages and some languages in their own fields for the same field. The behavior will be the same.
+
 A handy shortcut allows to retrieve the right translation based on the user's language:
 
 ```python
@@ -44,14 +57,14 @@ print character.liked_food # "Mac and cheese"
 print character.t_liked_food # "Macarrones con queso"
 ```
 
-The utilities of [[dictionary fields|Store dictionaries]] are also available:
+The utilities of [[dictionary fields|Store dictionaries]] are also available (when using translated values in dictionaries):
 
 ```python
 character.liked_foods # { 'es': 'Macarrones con queso', 'ru': 'Макароны с сыром' }
 character.add_d('liked_foods', 'ja', u'チーズマカロニ')
 ```
 
-If you follow these 3 steps, your form will look like this:
+If you follow these steps, your form will look like this:
 
 ![Form with translated field](https://i.imgur.com/xaPyqvE.png)
 
