@@ -141,6 +141,30 @@ class Character(MagiModel):
     d_m_descriptions = models.TextField(_('Description'), null=True)
 ```
 
+***
+
+### Customize the translation form
+
+`${PROJECT}/magicollections.py`:
+```python
+class CharacterCollection(MagiCollection):
+    ...
+    class EditView(MagiCollection.EditView):
+        def to_translate_form_class(self):
+            super(CharacterCollection.EditView, self).to_translate_form_class()
+            self._translate_form_class = forms.to_translate_character_form_class(self._translate_form_class)
+```
+
+`${PROJECT}/forms.py`:
+```python
+def to_translate_character_form_class(cls):
+    class _TranslateCharacterForm(cls):
+        extra_field = ...
+        class Meta(cls.Meta):
+            fields = ['extra_field'] + cls.Meta.fields
+    return _TranslateCharacterForm
+```
+
 # ℹ︎ See also: [[Translations]]
 
 # → Next: [[Store JSON]]
