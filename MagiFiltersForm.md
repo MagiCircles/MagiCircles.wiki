@@ -162,6 +162,8 @@ class CardFilterForm(MagiFiltersForm):
     ...
 ```
 
+All the merged fields will be added dynamically so they'll appear at the end. If you want them somewhere else, you can call [[reorder_fields|MagiForm settings]].
+
 # ℹ︎ See also: [[MagiFiltersForm settings]]
 
 # → Next: [[MagiFields]]
