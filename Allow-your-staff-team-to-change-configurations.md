@@ -31,7 +31,10 @@ The staff configurations are then cached and updated every 24 hours via the [[ge
             staff_configurations, latest_news = getStaffConfigurations()
 
     ...
-    STAFF_CONFIGURATIONS = ' + unicode(staff_configurations) + u'\n\
+            generateSettings({
+                'STAFF_CONFIGURATIONS': staff_configurations,
+                ...
+            })
     ```
 
     If your generate settings script generates latest_news, make sure it concatenates them to the `latest_news` given by `getStaffConfigurations`.
