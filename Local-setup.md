@@ -290,10 +290,14 @@ You may also want to contribute to MagiCircles while contributing to one of our 
     ```
 
 3. Add a symbolic link to MagiCircles repository in your project:
-
++ Unix
     ```shell
     ln -s ../MagiCircles/magi magi
     ```
++ Windows
+   ```shell
+   mklink /d magi [full link from C: to Magicircles\magi]
+   ```
 
 # What next?
 
