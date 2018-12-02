@@ -28,3 +28,8 @@
 - **CSS not found or missing dependencies**
 
   Make sure you install the static files and install the dependencies with bower. See [[Start a new website]] and [[Local setup]] to check if you didn't forget any step.
+
+#### Windows 10 Specific Problems
+- **I don't have the right permissions?**
+
+  You might need to enable Developer Mode to gain these permissions! Head to Settings > Update & Security > For developers > Use developer features and select ``Developer mode``. Learn more about this in [Microsoft's official blog post](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development).
