@@ -189,7 +189,7 @@ After the first install, you don't need to re-do all the steps every time. You j
     python manage.py compilemessages
     ```
 
-- Fill the map with users locations
+- Enable & fill the map with User locations
 
     ```shell
     python manage.py latlong
