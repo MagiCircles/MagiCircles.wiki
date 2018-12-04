@@ -12,6 +12,7 @@ All the following functions are available in all pages. You can call them from a
 | confirmModal | Show a modal to confirm a critical action. It takes a callback that you can use to perform the action. | onConfirmed, onCanceled=undefined, title=gettext('Confirm'), body=gettext('You can\'t cancel this action afterwards.') | None |
 | genericAjaxError | You may use this function to handle errors in your ajax calls. It will simply display the error in an alert | xhr, ajaxOptions, thrownError | None |
 | directAddCollectible | To be used with buttons to add an item to your collection. Instead of loading the form to add in a modal, will attempt to load it in the background and submit it, then update the counter of total collected items. uniquePerOwner can also be set in data-unique-per-owner. | buttons, uniquePerOwner (optional, default=False) | None |
+| modalCuteFormSeparators | Separates CuteForm modals choices into sections. Can be useful for merged fields (See "Merge fields" in [[MagiFiltersForm]]) | object with required keys: `by` (choice of 'by_name_prefix_nth', 'by_name_prefix_value', 'by_name', 'by_value_prefixes'), and optional keys: `hr` (bool), `margin` (bool), `callback_before` | None |
 
 ### Commons
 
