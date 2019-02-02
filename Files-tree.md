@@ -57,4 +57,4 @@ Required files are marked with ✳️. Any other file is optional and you should
 - ✳️`manage.py`: default django script script to run commands
 - ✳️`requirements.txt`: your python dependencies
 
-# → Next: [[Default collections and pages]]
+# → Next: [[Default collections]]
