@@ -134,4 +134,13 @@ class Article(BaseMagiModel):
     language_image_url = property(lambda _a: staticImageURL(_a.language_image, folder=u'language', extension='png'))
 ```
 
+You can then access the fields like any other field:
+
+```python
+article = Article.objects.get(id=1)
+print article.language # 'en'
+print article.language_image # 'us'
+print article.language_image_url # 'https://example.com/static/img/language/us.png?v=5'
+```
+
 # → Next: [[Store comma separated values]]
