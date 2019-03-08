@@ -6,6 +6,7 @@
     3. [Commenting](#commenting)
 2. [Python](#python)
     1. [Models](#models)
+3. [Commit messages](#commit-messages)
 
 # All languages
 
@@ -296,5 +297,21 @@ Example:
   <div>{{ idol.age }}</div>
   {% endfor %}
   ```
+
+# **Commit messages**
+
+Use the following emojis at the beginning of your commit messages:
+
+- :file_cabinet: After pulling and before restarting, need to run “python manage.py migrate“
+
+- :art: Assets have been updated (images, javascript, etc) so:
+    - in dev env: pull the static files repository
+    - in prod: S3 assets bucket needs to be updated
+
+- :wrench: Extra manual work needs to be done after pulling (manual migration of some data, …). Details of which should be in commit message.
+
+- :gear: After pulling and before restarting, need to run “python manage.py generate_settings”
+
+- :globe_with_meridians: Translations need to be updated (new terms, modified terms, deleted terms)
 
 # → Next: [[Contribute to MagiCircles]]
