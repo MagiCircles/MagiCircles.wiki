@@ -18,6 +18,7 @@ In Meta, you may provide the following settings:
 |------|-------------|
 | `optional_fields` | Makes the given fields optional, regardless of db field |
 | `save_owner_on_creation` | Saves the field `owner` using the authenticated user |
+| `hidden_fields` | Transforms any field to use a hidden widget. The field will still be part of the form, but not visible to the user. |
 | `hidden_foreign_keys` | Transforms any foreign key to use hidden widget and will only check for validity with the queryset when the form is submitted, which helps optimize page loading by limiting queries |
 
 When providing your own form, in addition to what [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/) already provide, you have access to:
