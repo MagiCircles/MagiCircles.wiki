@@ -57,6 +57,17 @@ class CardFilterForm(MagiFiltersForm):
 
 ![Search / ordering fields](https://i.imgur.com/RbqmNmG.png)
 
+If one or more of the labels of the fields specified for search can't be found, the help text of the search field will end with `, ...`. To specify the label, you can use `search_fields_labels`. If you don't want it to show up at all, you can use `''`.
+
+```python
+class CardFilterForm(MagiFiltersForm):
+    search_fields = ['name', 'skill_name', 'idol__name', 'secret_search_field']
+    search_fields_labels = {
+        'idol__name': _('Idol'),
+        'secret_search_field': '',
+    }
+```
+
 ### Configure fields
 
 For most fields, the default behavior of `MagiFiltersForm` is enough. Fields like NullBooleanFields or MultipleChoiceFields are already handled.
