@@ -14,6 +14,8 @@ from magi.tools import (
     latestDonationMonth,
     getStaffConfigurations,
     generateSettings,
+    getUsersBirthdaysToday,
+    
 )
 from sample import models
 
@@ -30,6 +32,26 @@ def generate_settings():
 
     print 'Get staff configurations and latest news'
     staff_configurations, latest_news = getStaffConfigurations()
+
+    print 'Show a banner for current and upcoming birthdays of characters'
+    def get_name_image_url_from_character(character):
+        card = models.Card.objects.filter(idol=character).filter(
+            show_art_on_homepage=True).order_by('-i_rarity', '-release_date')[0]
+        return character.first_name, card.art_original_url, character.item_url
+    latest_news = getCharactersBirthdays(
+        models.Idol.objects.all(),
+        get_name_image_url_from_character,
+        latest_news=latest_news,
+        days_after=12, days_before=1,
+        field_name='birthday',
+    )
+
+    print 'Show a happy birthday banner for the users whose birthday is today'
+    latest_news = getUsersBirthdaysToday(
+        staticImageURL('happy_birthday.png'),
+        latest_news=latest_news,
+        max_usernames=4,
+    )
 
     print 'Add events to latest news'
     recent_events = models.Event.objects.get(end_date__gte=two_days_ago)
