@@ -10,5 +10,6 @@
 - [[Custom users preferences and settings]]
 - [[Background illustrations]]
 - [[Activities tabs]]
+- [[Corner popups]]
 
 # → Next: [[More]]
