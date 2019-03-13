@@ -28,7 +28,7 @@ print ordinalNumber(1) # 1st
 | randomString | Generates a random string | length, choice=(string.ascii_letters + string.digits) | string |
 | redirectToProfile | Raises an exception that will make the current request redirect to the profile of the authenticated user. If specified, will redirect to a specific account anchor within the profile. | request, account=None | None (raises an exception) |
 | redirectWhenNotAuthenticated | Will check if the current user is authenticated, and if not, will redirect to the signup page with `next` set as the `current_url` | request, context, next_title=None | None (raises an exception) |
-| send_email | Send an email | subject, template_name, to=[], context={}, from_email=django_settings.AWS_SES_RETURN_PATH | None |
+| send_email | Send an email. If you pass a context, make sure you call `emailContext` (from `magi.utils`), make a copy and add your context to it. The template file must be in `template/emails` and must exist in `.txt` and `.html` version. It's recommended to use `emails/base.html` for the HTML version. Learn more in [[Templates utils]]. | subject, template_name, to=[], context={}, from_email=django_settings.AWS_SES_RETURN_PATH | None |
 | setSubField | Mostly used when overriding `to_fields`. See ⎡[[MagiFields]]⎦. | fields, field_name, value, key='icon' | None (updates fields in place) |
 | staticImageURL | Returns the full URL of a static asset (in `${PROJECT}/static/img/...`) | path, folder=None, extension=None | string |
 | templateVariables | Extract the list of variable keys of a given formattable string. Example: `templateVariables('hello {name}, do you like {thing}?')` will return `['name', 'thing']` | string | list of strings |
