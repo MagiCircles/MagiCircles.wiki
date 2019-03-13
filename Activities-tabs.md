@@ -75,4 +75,4 @@ You can force the use of colored tabs without art or customize the colors to som
 
 ![Other examples of tabs](https://i.imgur.com/RLWKGTO.png)
 
-# → Next: [[More]]
+# → Next: [[Corner popups]]
