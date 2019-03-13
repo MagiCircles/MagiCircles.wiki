@@ -40,6 +40,51 @@ It's recommended to store the templates for your pages in `${PROJECT}/templates/
 
 It can also use other templates as a base, such as `ajax.html`, `sidebar.html`, etc. Refer to [[Templates utils]] for more.
 
+# Pages with variables in the URL
+
+Your page can take variables within the URL like so:
+
+`${PROJECT}/settings.py`:
+```python
+...
+ENABLED_PAGES['userstatistics'] = {
+    'url_variables': [
+        ('user_id', '\d+'),
+    ],
+}
+```
+
+In this example, the URL you'll need to type to access your page would look like this: `https://example.com/userstatistics/123/` (where 123 corresponds to the user_id).
+
+See [[Single pages settings]] for more details.
+
+# Multiple pages with the same base URL
+
+You may want the same URL to be used with or without variables, or with or without Ajax. You can achieve that by providing a list of dictionaries instead of a single dictionary.
+
+# Ajax pages
+
+If your page will only be loaded via Ajax, you should set `ajax` to `True` in the details of the page you're adding to `ENABLED_PAGES` and use `ajax.html` as your base template (in `extends`). Learn more about `ajax.html` base template in [[Templates utils]].
+
+# Pages that can be loaded with or without Ajax
+
+You can provide `extends` as a variable in your context and use that variable in your template like so:
+
+`${PROJECT}/views.py:`
+```python
+def statistics(self, request):
+    ...
+    context['extends'] = 'base.html' if not context['ajax'] else 'ajax.html'
+    ...
+```
+
+`${PROJECT}/templates/pages/statistics.html`:
+```html
+{% extends extends %}
+...
+```
+
+
 # ℹ︎ See also: [[Single pages settings]]
 
 # → Next: [[Configuring the navbar]]
