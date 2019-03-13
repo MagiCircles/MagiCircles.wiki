@@ -50,6 +50,7 @@ If the default template is used, it will show either the `image` in the instance
 | show_item_buttons_as_icons | Should only icons be displayed in buttons under each items? False = also shows text. Can be specified in collection. | Value from collection | |
 | show_item_buttons_in_one_line | Show butons under each item in one line? False = displays buttons each under the other. Can be specified in collection. | Value from collection | |
 | show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be specified in collection. If you're searching for a way to disable reports, use `reportable` in [[MagiCollection settings]]. | Value from collection | |
+| top_buttons_classes | Classes used for the top buttons. | `['btn', 'btn-lg', 'btn-block', 'btn-main']` | |
 
 See also: [[MagiCollection settings in All views]].
 
