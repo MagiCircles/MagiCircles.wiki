@@ -76,6 +76,7 @@ V. **[[Advanced tutorials]]**
 - [[Custom users preferences and settings]]
 - [[Background illustrations]]
 - [[Activities tabs]]
+- [[Corner popups]]
 
 VI. **[[More]]**
 
