@@ -17,7 +17,7 @@ For each page, you may specify the following settings:
 | title | Localized title of the page (used in navbar and HTML page title) | *required* (except when ajax=True, then None) | _('Statistics') |
 | url_variables | List of tuples (name of the variable, regexp to match the variable in the URL, function that takes a context and returns the value that should be displayed in the navbar - optional when navbar_link = False) | [] | [('pk', '\d+', lambda context: context['request'].user.id)] |
 
-Your HTML page needs to inherit from one of the base templates. The full details of the blocks and variables for each templates are in the [[Template Utils]] documentation.
+Your HTML page needs to inherit from one of the base templates. The full details of the blocks and variables for each templates are in the [[Templates Utils]] documentation.
 
 The global context contains values you may be interested in using. Its content is currently undocumented, but you can print its content to see what you can use in it.
 
