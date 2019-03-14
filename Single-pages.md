@@ -30,6 +30,8 @@ def statistics(request):
 
 You should always call `getGlobalContext` to initialize the context before populating it with your own values.
 
+The global context contains values you may be interested in using. Its content is currently undocumented, but you can print its content to see what you can use in it.
+
 It's recommended to store the templates for your pages in `${PROJECT}/templates/pages/` and use `base.html` as your base like so:
 
 `${PROJECT}/template/pages/statistics.html`:
