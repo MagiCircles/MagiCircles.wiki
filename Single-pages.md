@@ -28,6 +28,8 @@ def statistics(request):
     return render(request, 'pages/statistics.html', context)
 ```
 
+You should always call `getGlobalContext` to initialize the context before populating it with your own values.
+
 It's recommended to store the templates for your pages in `${PROJECT}/templates/pages/` and use `base.html` as your base like so:
 
 `${PROJECT}/template/pages/statistics.html`:
@@ -64,15 +66,28 @@ You may want the same URL to be used with or without variables, or with or witho
 
 # Ajax pages
 
-If your page will only be loaded via Ajax, you should set `ajax` to `True` in the details of the page you're adding to `ENABLED_PAGES` and use `ajax.html` as your base template (in `extends`). Learn more about `ajax.html` base template in [[Templates utils]].
+If your page will only be loaded via Ajax you should:
+
+- Set `ajax` to `True` in the details of the page you're adding to `ENABLED_PAGES`
+- Call `ajaxContext` in `magi.utils` to initialize the context
+- Use `ajax.html` as your base template (in `extends`) Learn more about `ajax.html` base template in [[Templates utils]].
 
 # Pages that can be loaded with or without Ajax
+
+To initialize the context properly:
+
+`${PROJECT}/views.py:`
+```python
+def statistics(request):
+    context = ajaxContext(request) if request.path_info.startswith('/ajax/') else getGlobalContext(request)
+    ...
+```
 
 You can provide `extends` as a variable in your context and use that variable in your template like so:
 
 `${PROJECT}/views.py:`
 ```python
-def statistics(self, request):
+def statistics(request):
     ...
     context['extends'] = 'base.html' if not context['ajax'] else 'ajax.html'
     ...
@@ -83,7 +98,6 @@ def statistics(self, request):
 {% extends extends %}
 ...
 ```
-
 
 # ℹ︎ See also: [[Single pages settings]]
 
