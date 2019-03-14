@@ -9,6 +9,8 @@ All the following functions are available in all pages. You can call them from a
 | disableButton | Make any button not clickable. Can be useful to avoid allowing someone to click a button again after it's been clicked. See also ⎡[Make a form only submittable once](https://github.com/MagiCircles/MagiCircles/wiki/HTML-elements-with-automatic-Javascript-behavior#make-a-form-only-submittable-once)⎦. | button | None |
 | gettext | Get the translation of a term. In python, you need to provide this translation in `JAVASCRIPT_TRANSLATED_TERMS` MagiCircles settings. | term | translated string |
 | freeModal | Show a bootstrap modal. <ul><li>Use true for modal_size to not change the size</li><li>Use 0 for buttons to remove all buttons</li><li>modal_size can be `md`, `lg` or `sm`</li></ul> | title, body, buttons=(Go button that closes the modal), modal_size='lg' | None |
+| formShowMore | If your form is long, you decide to hide some fields and show a button to show more, which will show all the fields on click. | form, cutOff (field name, without `id_`), includingCutOff (bool, optional, default = false), until (optional, field name of last, default = all the remaining fields), includingUntil (bool, optional, default = false) | None |
+| formSeparator | Adds a vertical line to make a visual separation in a single form. | form, cutOff (field name, without `id_`), includingCutOff (optional, default = false), title (optional string title to show on the separator) | None |
 | confirmModal | Show a modal to confirm a critical action. It takes a callback that you can use to perform the action. | onConfirmed, onCanceled=undefined, title=gettext('Confirm'), body=gettext('You can\'t cancel this action afterwards.') | None |
 | genericAjaxError | You may use this function to handle errors in your ajax calls. It will simply display the error in an alert | xhr, ajaxOptions, thrownError | None |
 | directAddCollectible | To be used with buttons to add an item to your collection. Instead of loading the form to add in a modal, will attempt to load it in the background and submit it, then update the counter of total collected items. uniquePerOwner can also be set in data-unique-per-owner. | buttons, uniquePerOwner (optional, default=False) | None |
@@ -39,9 +41,24 @@ Functions called (in this order):
 | reloadDisqus | Will force reload Disqus script that displays the total number of comments in the link to the comment section of a page. |
 | directAddCollectible($('[data-quick-add-to-collection="true"]')) | Will load Javascript utility to quickly add collectibles to your collection. |
 
+You can add your own code to the code that runs when `loadCommons` is called. See `JAVASCRIPT_COMMONS` in [[Website settings]].
+
 ## Pass Python variables to Javascript
 
-See `jsv` function in ⎡[[Python Utils]]⎦.
+- For [[Views]], you can override `extra_context` and add variables to `js_variables`.
+- For [[Single pages]], see `js_variables` in [[base templates|Templates Utils]].
+
+In both cases, you'll need to first check that `js_variables` exists, add it to the context if it doesn't , then insert your variables after calling the `jsv` function in ⎡[[Python Utils]]⎦ to ensure it's correctly formatted.
+
+```python
+from magi.utils import jsv
+
+...
+if 'js_variables' not in context:
+    context['js_variables'] = {}
+context['js_variables']['new_variable'] = jsv(new_variable)
+```
+
 
 # ↓ Content
 
