@@ -23,7 +23,7 @@ If the default template is used, it will show either the `image` in the instance
 | display_style_table_fields | When `display_style` is `table`, provide the list of fields displayed in the table | ['image', 'name'] | |
 | item_buttons_classes | Classes used for the buttons under items. Can be specified in collection. | Value from collection | |
 | item_template | Path of the HTML template in `${PROJECT}/templates/items/` to display the item (without `.html`). If you don't want to use the default one, it's highly recommended to use the standard name for custom templates. To do so, use `custom_item_template` in `magi.utils`. | "default_item_in_list" | "cardDetails" |
-| item_padding | Padding (in px) around the item, only applied when using the default template. | 20 | |
+| item_padding | Padding (in px) around the item, only applied when using the default template. You can specify 1 number (same padding all around), a tuple of 2 numbers (vertical and horizontal padding) or 4 numbers (top, right, bottom, left). | 20 | |
 | before_template | Name of a template to include between the title (if shown) and the add buttons (if any) and results (without `.html`) | None | "include/beforeCards" |
 | after_template | Name of a template to include at the end of the list, when the last page loads (without `.html`), if you provide something in `extra_context` for this template, first check `if context['is_last_page']: ...` | None | "include/afterCards" |
 | no_result_template | Name of a template to show if there's no results to show, otherwise it will just show "No result" in a bootstrap `alert-info` | None | "include/cardsNoResult" |
