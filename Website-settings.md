@@ -47,6 +47,7 @@ Optional settings:
 | GAME_URL | A link to the official homepage of the game. Used on the about game page. | None (just shows game image) |
 | GET_GLOBAL _CONTEXT | Function that takes a request and return a context, must call `globalContext` in `magi.utils` | None |
 | GITHUB_REPOSITORY | Tuple (Username, repository) for the sources of this website, used in about page | ('MagiCircles', 'MagiCircles') |
+| GOOD_REPUTATION_THRESHOLD | How many points are needed to have what's considered a good reputation? Used for example to allow or not to send private messages. | 10 |
 | GOOGLE_ANALYTICS | Tracking number for Google Analytics | 'UA-67529921-1' |
 | HASHTAGS | List of hashtags when sharing on Twitter + used as keywords for the page (without `#`) | [] |
 | HELP_WIKI | Tuple (Username, repository) for the GitHub wiki pages to display the help pages | ('MagiCircles', 'MagiCircles') |
@@ -79,6 +80,7 @@ Optional settings:
 | TRANSLATION _HELP_URL | URL with guide or tools to allow people to contribute to the website's translation | [link](https://github.com/SchoolIdolTomodachi/MagiCircles/wiki/Translate-the-website) |
 | TWITTER_HANDLE | Official Twitter account of this website | "schoolidolu" |
 | USER_COLORS | List of tuples (raw value, full localizable color name, CSS elements name (`btn-xx`, `panel-xx`, ...), hex code of the color) | None |
+| USERS_REPUTATION_CALCULATOR | Users have a reputation score based on their actions on the website. This is a lambda that takes a dictionary (keys are the type of action, values are tuples with how many times the user did the action and how many points gotten per action = multiplier), and returns a modified version of that same dictionary, allowing you to change the multipliers or add your own points. It's called whenever reputation gets recalculated (once a day). | None |
 | WIKI | Tuple (Username, repository) for the GitHub wiki pages to display the help pages | Value of GITHUB_REPOSITORY |
 
 - Full details of the configuration of the settings in: `magi/settings.py` and `magi/default_settings.py`
