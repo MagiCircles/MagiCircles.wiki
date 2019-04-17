@@ -32,8 +32,7 @@ If the default template is used, it will show either the `image` in the instance
 | page_size | Number of items per page | 12 | |
 | show_edit_button | Should a button to edit the item be displayed under the item (if the user has permissions to edit)? Set this to `False` is your template already includes a button to edit the item. | True | |
 | show_item_buttons_as_icons | When buttons are enabled (edit, report, collectible, ...), should the buttons be displayed as icons or as full width buttons? | False | |
-| show_items_names | If the default template is used, it will display the value of `t_name` under its image in an `h3` tag | False | |
-| show_items_titles | If the default template is used, it will display the unicode representation of the item under its image in an `h3` tag | False | |
+| show_items_names | If the default template is used, it will display a title under its image in an `h3` tag. The title can either be in `item.display_name` which you can set as a property in your model, or it will simply get the unicode representation of your model. | False | |
 | authentication_required | Should the page be available only for authenticated users? | False | |
 | distinct | When retrieving the items from the database, should the query include a `distinct`? ⚠️ Makes the page much slower, only use if you cannot guarantee that items will only appear once. You should always use distinct when filtering through a nested lookup with many to many fields. | False | |
 | add_button_subtitle | A button to add an item will be displayed on top of the page, with a subtitle. | _('Become a contributor to help us fill the database') | _('Share your adventures!') |
