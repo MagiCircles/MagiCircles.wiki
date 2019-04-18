@@ -64,6 +64,7 @@ class EventCollection(MagiCollection):
         - verbose_name
         - value
         - type
+        - optional: attributes (dict of HTML attributes to be added to the `tr` for the field)
         - optional: icon, image, link, link_text, ajax_link, images, verbose_name_subtitle
     - Available types:
         - text
