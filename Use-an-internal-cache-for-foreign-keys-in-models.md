@@ -8,6 +8,8 @@ N+1 queries should be avoided at all cost using `select_related` and `prefetch_r
 
 However, in some rare cases, using `select_related` and `prefetch_related` is not enough because the page is very popular and loaded often. In that case, it's possible to use an internal cache.
 
+While adding `select_related` and `prefetch_related` should always be done prior to pushing your code to production, internal caches should only replace them after the code has been pushed to production and confirmed to be too slow and need extra performance.
+
 # What are internal caches?
 
 Internal caches are a way to store details from foreign keys, many to many items, or reverse relations, directly inside the item.
@@ -77,11 +79,50 @@ Internal caches are a way to store details from foreign keys, many to many items
 
 # How to force update the cache?
 
+In some cases, it an be a problem to wait for the cache to expire to update it, and you may want your cache to be force updated after something has been edited or added.
 
-    - Methods `update_cache` and `force_update_cache` which both take the XXX as an argument (example: `card.update_cache('gachas')`)
-TODO
+In that case, you can call:
+- `item.update_cache('XXX')`: Will update the cache but not save the item. You will need to call `item.save()` later.
+- `item.force_update_cache('XXX')`: Will update the cache and save the item.
 
+For example, let's say you cache the name of the idol in your cards. You will want to make sure that:
 
+- When the idol in the card is changed (it was a "Maki card", now it's a "Eli card"), the cache gets updated.
+- When the idol name is changed, all the cards caches get updated.
+
+Here's how you would go about it:
+
+`${PROJECT}/forms.py:`
+```python
+class CardForm(AutoForm):
+    def __init__(self, *args, **kwargs):
+        super(CardForm, self).__init__(*args, **kwargs)
+        self.previous_idol_id = None if self.is_creating else self.instance.idol_id
+
+    def save(self, commit=False):
+        instance = super(CardForm, self).save(commit=False)
+        if self.previous_idol_id != instance.idol_id:
+            instance.update_cache('idol')
+        instance.save()
+
+class IdolForm(AutoForm):
+    def __init__(self, *args, **kwargs):
+        super(IdolForm, self).__init__(*args, **kwargs)
+	if not self.is_creating:
+            self.instance.previous_name = self.instance.name
+```
+`${PROJECT}/magicollections.py:`
+```python
+class IdolCollection(MagiCollection):
+    ...
+    def after_save(self, request, instance, type=None):
+        super(IdolCollection, self).after_save(request, instance, type=type)
+        # Update cards caches when the idol's name has been changed
+        previous_name = getattr(instance, 'previous_name', None)
+        if previous_name and previous_name != instance.name:
+            for card in instance.cards.all():
+                card.force_update_cache()
+```
 
 # Types of cache
 
@@ -205,6 +246,15 @@ Example:
 
 Your cache is stored as an integer. You can then retrieve the integer values, as well as the other utilities of `i_` fields. (See [[Save choices values as integer rather than strings]]).
 
+- 👍 Pros:
+
+    - The type of your field is kept so you can sort and filter by the value.
+    - The utilities of `i_` fields are available.
+
+- 👎 Cons:
+
+    - If you need to store multiple values, you'll need one cache per value which can make your item bigger and slow down performance if overused.
+
 - Name of the field: `_cache_i_XXX = models.PositiveIntegerField(null=True)`
 
 - Choices must be specified using `XXX_CHOICES`, like regular `i_` fields.
@@ -242,103 +292,38 @@ print card.cached_t_unit
 
 You can store whatever you want in this cache, but it's generally used for single values.
 
-TODO
+- 👍 Pros:
 
-- Name of the field: `_cache_i_XXX = models.PositiveIntegerField(null=True)`
+    - The type of your field is kept so you can sort and filter by the value.
 
-- Choices must be specified using `XXX_CHOICES`, like regular `i_` fields.
+- 👎 Cons:
 
-- Value returned by `to_cache_XXX`: Integer.
+    - If you need to store multiple values, you'll need one cache per value which can make your item bigger and slow down performance if overused.
 
-- When accessing `cached_i_XXX`, you will get the integer value.
+- Name of the field: `_cache_XXX = models.FieldTypeOfYourChoice(null=True)`
 
-- When accessing `cached_XXX`, you will get the string value of the choice.
-
-- When accessing `cached_t_XXX`, you will get the verbose value of the choice.
+- Value returned by `to_cache_XXX`: The exact value, just as you returned it from `to_cache_XXX`.
 
 Example:
 
 `${PROJECT}/models.py`:
 ```python
-    _cache_unit_days = 10
-    _cache_unit_last_update = models.DateTimeField(null=True)
-    _cache_i_unit = models.PositiveIntegerField(null=True)
+    _cache_total_cards_days = 10
+    _cache_total_cards_last_update = models.DateTimeField(null=True)
+    _cache_total_cards = models.PositiveIntegerField(null=True)
 
-    def to_cache_unit(self):
-        return self.idol.i_unit
+    def to_cache_total_cards(self):
+        return self.cards.all().count()
 ```
 
 Example of usage of the cache:
 
 ```python
-card = models.Card.objects.get(id=1)
+idol = models.Idol.objects.get(id=1)
 
-print card.cached_t_unit
-# Will print "μ's"
+print 'Idol {name} has {total} cards.'.format(idol, idol.cached_total_cards)
+# Will print "Idol Eli Ayase has 10 cards."
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Use an internal cache for fields in forein keys that are accessed often, to avoid extra `JOIN` in your queries (ie `select_related`) which slow down the queries.
-
-
-
-Let's say every time we display a card, we also display the name and age of the idol featured in the card:
-
-```python
-from magi.utils import AttrDict
-
-class Card(MagiModel):
-    ...
-    idol = models.ForeignKey(Idol, related_name='cards')
-    ...
-
-    # Cache
-    _cache_idol_days = 20
-    _cache_idol_last_update = models.DateTimeField(null=True)
-    _cache_idol_name = models.CharField(max_length=32, null=True)
-    _cache_idol_age = models.PositiveIntegerField(null=True)
-
-    def update_cache_idol(self):
-        """
-        Recommended to use select_related('idol') when calling this method
-        """
-        self._cache_last_update = timezone.now()
-        self._cache_idol_name = self.idol.name
-        self._cache_idol_age = self.idol.age
-
-    def force_cache_idol(self):
-        self.update_cache_idol()
-        self.save()
-
-    @property
-    def cached_idol(self):
-        if not self._cache_idol_last_update or self._cache_idol_last_update < timezone.now() - datetime.timedelta(days=self._cache_idol_days):
-            self.force_cache_idol()
-        return AttrDict({
-            'pk': self.idol_id,
-            'id': self.idol_id,
-            'name': self._cache_idol_name,
-            'age': self._cache_idol_age,
-        })
-```
-
-In your views and templates, when you need to use the name or age of the idol in the card, do the following:
-
-```python
-print card.cached_idol.name, card.cached_idol.age
-```
 
 # → Next: [[Python utils]]
