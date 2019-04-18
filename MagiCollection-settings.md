@@ -66,6 +66,8 @@
 
 | Name | Description | Parameters | Return value | Default |
 |------|-------------|------------|--------------|---------|
+| after_save | Called after saving a form, only for AddView and EditView. <ul><li>Not called after an item is deleted, for that, call `before_delete` in EditView.</li><li>Not recommended, override `save` in your form instead.</li><li>Can be overriden per view.</li></ul> | request, instance, type=None | instance | Just returns the instance as is |
+| before_save | Called before saving a form, only for AddView and EditView. <ul><li>Not called before an item is deleted, for that, call `before_delete` in EditView.</li><li>Not recommended, override `save` in your form instead.</li><li>Can be overriden per view.</li></ul> | request, instance, type=None | instance | Just returns the instance as is |
 | buttons_per_item | Used to display buttons below item, only for ItemView and ListView. Any new dictionary within the returned dictionary of buttons must contain the following keys: show, has_permissions, title, url, classes and may contain icon, image, url, open_in_new_window, ajax_url, ajax_title, extra_attributes. Can be overriden in ItemView and ListView. | view, request, context, item | Dictionary of dictionary | Will automatically determine and fill up buttons for collectibles, edit, report, translate. |
 | form_class | Form class to add / edit an item. Doesn't have to be a method (see above). Can be overriden per view. | request, context | A form class | AutoForm |
 | get_queryset | Queryset used to retrieve the item(s). Can be overriden per view. | queryset, parameters, request | Django queryset | The queryset given as parameters |
