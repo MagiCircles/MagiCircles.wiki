@@ -22,9 +22,9 @@ See also: [[MagiCollection settings in All views]].
 
 | Name | Description | Parameters | Return value | Default |
 |------|-------------|------------|--------------|---------|
-| after_save | Function called after the form is saved. Not recommended, overload `save`in your form instead | request, instance, type=None | instance | Just returns the instance |
+| after_save | Function called after the form is saved. <ul><li>Not called after an item is deleted, for that, call `before_delete`</li><li>Not recommended, override `save` in your form instead</li></ul> | request, instance, type=None | instance | Just returns the instance |
 | before_delete | Function called before the item gets deleted. | request, instance, ajax | None | Nothing |
-| before_save | Function called before the form is saved. Not recommended, overload `save`in your form instead | request, instance, type=None | instance | Just returns the instance |
+| before_save | Function called before the form is saved.<ul><li>Not called before an item is deleted, for that, call `before_delete`</li><li>Not recommended, override `save` in your form instead</li></ul> | request, instance, type=None | instance | Just returns the instance |
 | form_class | Form class to edit an item. Doesn't have to be a method (see above). Can be specified in collection. | request, context | A form class | AutoForm |
 | get_item | How is the item retrieved using the `pk` (=id) provided in the URL? For example, in the URL `/card/edit/12/`, `pk` will be `12` | request, pk (in URL) | a dictionary that will be used with the queryset to get a single item | `{ 'pk': pk }` |
 | redirect_after_delete | Where should the user be redirected after the item has been deleted successfully? | request, item, ajax | URL to redirect to | Redirect to the list view |
