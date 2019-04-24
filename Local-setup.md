@@ -163,10 +163,10 @@ python manage.py shell < dump.py
 The images will not be downloaded and will still link to the images in production. If you want to show the images from production but still use your local assets for Javascript, CSS, etc, you can edit `${PROJECT}_project/local_settings.py` to add:
 
 ```python
-UPLOADED_FILES_URL = 'i.DOMAIN/'
+UPLOADED_FILES_URL = '//i.DOMAIN/'
 ```
 
-Replace `DOMAIN` with the production domain, for example `bandori.party` becomes `i.bandori.party/`.
+Replace `DOMAIN` with the production domain, for example `bandori.party` becomes `//i.bandori.party/`.
 
 ⚠️ When using this hack, you should never attempt to upload files or images from your local environment, as they won't show up. If what you're working on requires uploads, make sure you comment this line in your local settings.
 
