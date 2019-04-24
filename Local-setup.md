@@ -163,7 +163,7 @@ python manage.py shell < dump.py
 The images will not be downloaded and will still link to the images in production. If you want to show the images from production but still use your local assets for Javascript, CSS, etc, you can edit `${PROJECT}_project/local_settings.py` to add:
 
 ```python
-UPLOADED_FILES_URL = 'i.DOMAIN'
+UPLOADED_FILES_URL = 'i.DOMAIN/'
 ```
 
 Replace `DOMAIN` with the production domain, for example `bandori.party`).
