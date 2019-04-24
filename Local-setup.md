@@ -166,7 +166,7 @@ The images will not be downloaded and will still link to the images in productio
 UPLOADED_FILES_URL = 'i.DOMAIN/'
 ```
 
-Replace `DOMAIN` with the production domain, for example `bandori.party`).
+Replace `DOMAIN` with the production domain, for example `bandori.party` becomes `i.bandori.party/`.
 
 ⚠️ When using this hack, you should never attempt to upload files or images from your local environment, as they won't show up. If what you're working on requires uploads, make sure you comment this line in your local settings.
 
