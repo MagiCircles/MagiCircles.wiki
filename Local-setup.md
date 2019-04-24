@@ -160,7 +160,15 @@ Once you get the file, run the following command on your local:
 python manage.py shell < dump.py
 ```
 
-The images will not be downloaded and will still link to the images in production. If you want to show the images from production but still use your local assets for Javascript, CSS, etc, you can modify the last line of the function `get_file_url_from_path` in `magi/item_model.py` to return `u'{}{}'.format('//i.DOMAIN/', fileURL)` (where `DOMAIN` is the production domain, for example `bandori.party`). ⚠️ When using this hack, you should never attempt to upload files or images from your local environment, as they won't show up.
+The images will not be downloaded and will still link to the images in production. If you want to show the images from production but still use your local assets for Javascript, CSS, etc, you can edit `${PROJECT}_project/local_settings.py` to add:
+
+```python
+UPLOADED_FILES_URL = 'i.DOMAIN'
+```
+
+Replace `DOMAIN` with the production domain, for example `bandori.party`).
+
+⚠️ When using this hack, you should never attempt to upload files or images from your local environment, as they won't show up. If what you're working on requires uploads, make sure you comment this line in your local settings.
 
 14. What next?
 
