@@ -18,6 +18,7 @@ print ordinalNumber(1) # 1st
 | custom_item_template | To be used in MagiCollections when using a custom template instead of the default one. | view | string |
 | dumpModel | Take an instance of a model and transform it into a dictonary with all its info (easily flattenable). Allows to delete an instance without losing data (used by Report collection) | instance | dictionary |
 | emailContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
+| getCurrentEvents | For models that have a start and end date, will return current events | queryset, prefix='', ends_within=0, starts_within=0, start_field_name='start_date', end_field_name='end_date' | queryset |
 | getEventStatus | Can be useful for anything that has a start date and end date (If ends_within and starts_within are not specified, `starts_soon` and `ended_recently` will never be returned) | start_date, end_date, ends_within=0, starts_within=0) | String: invalid / future / starts_soon / current / ended_recently / ended |
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
 | globalContext | Default context required by MagiCircles | request | dict |
