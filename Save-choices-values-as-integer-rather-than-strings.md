@@ -65,6 +65,12 @@ And you can access the translated value with:
 card.t_power # translated "Happy"
 ```
 
+You can check is there is a value:
+
+```python
+card.has_power # True
+```
+
 If filtering by these choices is done very often, you may also set a db index:
 ```python
     i_power = models.PositiveIntegerField(choices=i_choices(POWER_CHOICES), default=0, db_index=True)
