@@ -79,7 +79,7 @@ Internal caches are a way to store details from foreign keys, many to many items
 
 # How to force update the cache?
 
-In some cases, it an be a problem to wait for the cache to expire to update it, and you may want your cache to be force updated after something has been edited or added.
+In some cases, it can be a problem to wait for the cache to expire to update it, and you may want your cache to be force updated after something has been edited or added.
 
 In that case, you can call:
 - `item.update_cache('XXX')`: Will update the cache but not save the item. You will need to call `item.save()` later.
