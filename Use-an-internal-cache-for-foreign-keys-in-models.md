@@ -148,7 +148,7 @@ Your cache is stored as a JSON object or a list of JSON objects, which you can r
     - If the dictionary(ies) returned by `to_cache_XXX` contain an `id`: `pk`, `item_url`, `ajax_item_url`, `full_item_url`, `http_item_url`
      - If the dictionary(ies) contain `image`: `image_url`, `http_image_url`
      - If the dictionary(ies) contain `i_` fields, utilities will be available (`i_something`, `something`, `t_something`).
-     - If the fictionary(ies) contain a string field (ex: `name`) and the same field name with an s at the end containing a dictionary (ex: `names`), a `t_` field (ex: `t_name`) will be available and will contain what will be guessed to be the value for the current language. It doesn't know whether the field is a translatable field or not, so if it isn't, you can just ignore the `t_` field added for you.
+     - If the dictionary(ies) contain a string field (ex: `name`) and the same field name with an s at the end containing a dictionary (ex: `names`), a `t_` field (ex: `t_name`) will be available and will contain what will be guessed to be the value for the current language. It doesn't know whether the field is a translatable field or not, so if it isn't, you can just ignore the `t_` field added for you.
 
 - Optional settings:
 
@@ -157,6 +157,8 @@ Your cache is stored as a JSON object or a list of JSON objects, which you can r
     - `cached_XXX_pre` and `cached_XXX_extra` are both optional ***class*** methods which can be called when `cache_XXX` property is being retrieved. It's generally recommended to use `_extra` except to provide `unicode`, `id` or `image` dynamically.
 
     - If you're saving `i_` fields in the dictionary(ies) returned by `to_cache_XXX`, you should provide `_cache_XXX_fk_class` which will be used when calling `cache_XXX` to return the usual helpers for `i_` fields. (example: `_cache_gachas_fk_class = Gacha` or _`cache_gachas_fk_class = classmethod(lambda _s: Gacha)`)
+
+    - If you have other images that are not called "image" in your cache, you can specify them in `_cache_XXX_images` and they will get their associated `image_url` and `http_image_url` values.
 
 Example:
 
