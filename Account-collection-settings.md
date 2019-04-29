@@ -6,7 +6,7 @@ You can override the following variables in account collection:
 
 | View | Name | Type | Description |
 |------|------|------|-------------|
-| Add view | simpler_form | Form class | If you provide it, it will use it instead of the form_class by default and display an "Advanced" button to switch back to the full form. |
+| Add view | simpler_form | Form class | If you provide it, it will use it instead of the form_class by default and display an "Advanced" button to switch back to the full form. <br><br>You can call `get_account_simple_form` in `magi.forms` to create a simpler form for you. Optional parameters: `account_form_class=None, simple_fields=['nickname', 'level', 'friend_id']` |
 
 You can override the following methods in account collection:
 
