@@ -149,4 +149,6 @@ print article.language_image # 'us'
 print article.language_image_url # 'https://example.com/static/img/language/us.png?v=5'
 ```
 
+By default. when there is no value to return, it will return `None`. You can specify the default returned value as a parameter `default` when calling `getInfoFromChoices`. `default` parameter can be a simple value or a callable.
+
 # → Next: [[Store comma separated values]]
