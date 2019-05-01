@@ -39,7 +39,7 @@ Optional settings:
 | ENABLED_PAGES | See ⎡[[Single pages]]⎦ | |
 | EXTRA _PREFERENCES | See [[Custom users preferences and settings]] | |
 | FAVORITE _CHARACTERS | List of tuples (id, full name, image path - must be squared image and full url) for each character that can be set as a favorite on users' profiles, if it's in a database it's recommended to [[use generated settings]] to save them once in a while | None |
-| FAVORITE _CHARACTER _NAME | String that will be localized to specify what's a "character". Must contain `{nth}` (example: "{nth} Favorite Idol") | "{nth} Favorite Character" |
+| FAVORITE _CHARACTER _NAME | String that will be localized to specify what's a "character". | "Character" |
 | FAVORITE _CHARACTER _TO_URL | A function that will return the URL to get more info about that character. This function takes a link object with value (full name), raw_value (id), image | lambda _: '#' |
 | FEEDBACK_FORM | URL of a form used to gather feedback from user. When not specified, it will just link to the bug tracker. | None |
 | JAVASCRIPT_COMMONS | Boolean. Will load a file called `commons.js` in your static folder that is expected to contain a function called `customLoadCommons`. That function will be called at the end of the loadCommons function in Javascript. See [[Javascript utils]] ("Commons" section) | None |
