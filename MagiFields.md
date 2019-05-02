@@ -101,7 +101,57 @@ In ListView, when `display_style` is `table`:
 
 ![](https://i.imgur.com/UFuEOyd.png)
 
-More complex example:
+
+# Reverse relations and totals
+
+In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations, and store a cached total (See [[Use an internal cache for foreign keys in models]]). `to_fields` will then automatically show a link to the list view of the relation.
+
+`reverse_related` is a list of tuples. Each tuple must contain either:
+- `field_name`, `url`, `verbose_name`
+- or `field_name`, `url`, `verbose_name`, `filter_field_name`
+
+Example: An idol has cards. In the `card` model, there is a foreign key to `idol`. So in the details of the idol, we want to show the number of card the idol has and a link.
+
+This is the end result we want:
+
+![](https://i.imgur.com/BW2Kp7W.png)
+
+And how to achieve it:
+
+`${PROJECT}/models.py`:
+```python
+class Idol(MagiModel):
+    ...
+
+    ############################################################
+    # Reverse relations with totals
+
+    reverse_related = (
+        ('cards', 'cards', _('Cards')),
+        ('fans', 'users', _('Fans'), 'favorite_character'),
+    )
+
+    ############################################################
+    # Cache totals
+
+    _cache_total_fans_days = 2
+    _cache_total_fans_last_update = models.DateTimeField(null=True)
+    _cache_total_fans = models.PositiveIntegerField(null=True)
+    to_cache_total_fans = lambda(_s): User.objects.filter(
+        Q(preferences__favorite_character1=_s.id)
+        | Q(preferences__favorite_character2=_s.id)
+        | Q(preferences__favorite_character3=_s.id)
+    ).count()
+
+    _cache_total_cards_days = 2
+    _cache_total_cards_last_update = models.DateTimeField(null=True)
+    _cache_total_cards = models.PositiveIntegerField(null=True)
+    to_cache_total_cards = lambda(_s): Card.objects.filter(idol=_s).count()
+
+    ...
+```
+
+# More complex example
 
 ```python
         def to_fields(self, item, extra_fields=None, exclude_fields=None, order=None, *args, **kwargs):
