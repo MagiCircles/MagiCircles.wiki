@@ -21,6 +21,7 @@ print ordinalNumber(1) # 1st
 | getCurrentEvents | For models that have a start and end date, will return current events | queryset, prefix='', ends_within=0, starts_within=0, start_field_name='start_date', end_field_name='end_date' | queryset |
 | getEventStatus | Can be useful for anything that has a start date and end date (If ends_within and starts_within are not specified, `starts_soon` and `ended_recently` will never be returned) | start_date, end_date, ends_within=0, starts_within=0) | String: invalid / future / starts_soon / current / ended_recently / ended |
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
+| getTranslatedName | Retrieve a t_ from a dict when thing and d_things exist in the dict | d, field_name='name', language=None | unicode |
 | globalContext | Default context required by MagiCircles | request | dict |
 | jsv | Transform any python value into a dumpable Javascript variable. The returned value should then be added to the `js_variables` dict in context. | value | string |
 | justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
