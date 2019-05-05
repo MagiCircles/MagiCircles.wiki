@@ -89,6 +89,8 @@ You may override it in both the collection and the views. As long as you call th
 
 In ListView, if you want to separate functions called for ordering or table by using `ordering_fields` and `table_fields`. The default behavior for these 2 functions is to call `to_fields`.
 
+For each field, a property `display_{fieldname}` can be set in your model and will be used to retrieve the value for that field name, regardless of the type.
+
 In ListView, when ordering is specified:
 
 ![](http://i.imgur.com/z1ei25k.png)
