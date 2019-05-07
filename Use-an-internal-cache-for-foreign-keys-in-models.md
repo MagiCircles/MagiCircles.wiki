@@ -328,4 +328,4 @@ print 'Idol {name} has {total} cards.'.format(idol, idol.cached_total_cards)
 ```
 
 
-# → Next: [[Python utils]]
+# → Next: [[Customize views with MagiModel properties]]
