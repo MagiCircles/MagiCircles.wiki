@@ -124,6 +124,8 @@ class CharacterFilterForm(MagiFiltersForm):
 
 ![Merged fields](https://i.imgur.com/Su0w1Ui.png)
 
+##### Custom field name
+
 You can customize the name of the resulting fields by providing a dictionary instead of a list:
 
 `${PROJECT}/forms.py`:
@@ -134,6 +136,23 @@ class CharacterFilterForm(MagiFiltersForm):
     }
     ...
 ```
+
+##### Custom label
+
+If you want to specify the label of the resulting merged field, you can replace your fields with a dictionary containing `fields` and `label`:
+
+`${PROJECT}/forms.py`:
+```python
+class CardFilterForm(MagiFiltersForm):
+    merge_fields = {
+	'group_or_team': {
+            'fields': ['i_group', 'i_team'],
+            'label': _('Best team or group'),
+        },
+    }
+```
+
+##### Custom fields details
 
 You can customize some details per field by providing a dictionary instead of a string for each field:
 
@@ -154,6 +173,8 @@ class CardFilterForm(MagiFiltersForm):
     ...
 ```
 
+##### Custom field details with hidden fields available
+
 If you want the fields to be available by themselves as well (to allow for example `?i_group=1`), you can also configure the fields directly within the form as you'd normally do (see [Configure fields](#configure-fields)). The fields will be available but hidden.
 
 For example, this would be equivalent to the above:
@@ -173,7 +194,13 @@ class CardFilterForm(MagiFiltersForm):
     ...
 ```
 
-All the merged fields will be added dynamically so they'll appear at the end. If you want them somewhere else, you can call [[reorder_fields|MagiForm settings]].
+##### Re-order fields
+
+ℹ️ All the merged fields will be added dynamically so they'll appear at the end. If you want them somewhere else, you can call [[reorder_fields|MagiForm settings]].
+
+##### CuteForm
+
+💡 If you need to use a CuteForm for your merged field, you can call `mergedFieldCuteForm`. See [[CuteForm]].
 
 # ℹ︎ See also: [[MagiFiltersForm settings]]
 
