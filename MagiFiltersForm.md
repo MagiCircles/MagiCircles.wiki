@@ -196,7 +196,11 @@ class CardFilterForm(MagiFiltersForm):
 
 ##### Re-order fields
 
-ℹ️ All the merged fields will be added dynamically so they'll appear at the end. If you want them somewhere else, you can call [[reorder_fields|MagiForm settings]].
+The created merged field will take the spot of the first field it's merging (in our example above, `character`).
+
+If none of the merged fields are present in the form, the merged field will appear at the end.
+
+You can specify its position in the `Meta` `fields` value because it's added dynamically, so if you want the merged field to appear somewhere specifically in your form, you can call [[reorder_fields|MagiForm settings]].
 
 ##### CuteForm
 
