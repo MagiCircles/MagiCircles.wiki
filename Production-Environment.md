@@ -327,6 +327,14 @@
    0 0 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py latlong >> /home/ubuntu/RepoName/latlong_cronjob.log 2>&1
    0 0 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py generate_settings >> /home/ubuntu/RepoName/settings_cronjob.log 2>&1
    10 0 * * * root service uwsgi reload
+
+# clear logs once a month
+
+0 0 1 * * rm /home/ubuntu/RepoName/cronjob.log /home/ubuntu/RepoName/async_cronjob.log /home/ubuntu/RepoName/latlong_cronjob.log /home/ubuntu/RepoName/settings_cronjob.log
+
+# clear tmps once a week
+
+0 0 * * 0 sudo rm /tmp/tmp*
    ```
 
     After copy-pasting, you'll need to replace the following terms:
