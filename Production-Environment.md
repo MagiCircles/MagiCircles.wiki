@@ -129,13 +129,13 @@
 1. Delete any polluting file accidentally created by emacs:
 
     ```shell
-    sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/bang.ini~
+    sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/${PROJECT}.ini~
     ```
 
 1. Configure your website:
 
     ```shell
-    emacs bang_project/local_settings.py
+    emacs ${PROJECT}_project/local_settings.py
     ```
 
     Copy-paste the following:
