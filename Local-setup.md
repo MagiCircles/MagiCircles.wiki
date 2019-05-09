@@ -39,7 +39,8 @@ You will need to follow these steps only the first time you install your local d
 | [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
 | [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```REPO=BanGDream; PROJECT=bang``` |
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
-| Maji Love | ```REPO='MajiLove'; PROJECT='majilove'``` |
+| [Maji Love](https://github.com/MagiCircles/MajiLove/) | ```REPO='MajiLove'; PROJECT='majilove'``` |
+| [Revue Starlight](https://github.com/MagiCircles/RevueStarlight/) | ```REPO='RevueStarlight'; PROJECT='starlight'``` |
 
 3. Clone the repository
 
@@ -153,6 +154,7 @@ You will need to follow these steps only the first time you install your local d
 | [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```python manage.py dump_model_data_for_local_import Member Card Event Gacha Song Rerun Item Area Asset Costume Chibi DonationMonth Prize``` |
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | n/a |
 | Maji Love | n/a |
+| Revue Starlight | n/a |
 
 Once you get the file, run the following command on your local:
 
