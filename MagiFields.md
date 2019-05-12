@@ -64,6 +64,7 @@ class EventCollection(MagiCollection):
         - verbose_name
         - value
         - type
+        - optional: spread_across (default = False)
         - optional: attributes (dict of HTML attributes to be added to the `tr` for the field)
         - optional: icon, image, link, link_text, ajax_link, images, verbose_name_subtitle
     - Available types:
@@ -74,9 +75,10 @@ class EventCollection(MagiCollection):
         - images
         - bool
         - list ('value' becomes a lit of values)
+        - list_links (needs 'links' with ['link', 'value' and optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
         - link (needs 'link_text')
         - image_link (needs 'link', 'link_text')
-        - images_links (needs images with 'value', 'ajax_link', 'link', 'link_text')
+        - images_links (needs images with ['value', 'link', 'link_text', optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
         - button (needs 'link_text')
         - text_with_link (needs 'link' and 'link_text', will show a 'View all' button)
         - timezone_datetime (needs 'ago' and 'timezones' list. can be 'local')
@@ -106,11 +108,15 @@ In ListView, when `display_style` is `table`:
 
 # Reverse relations and totals
 
-In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations, and store a cached total (See [[Use an internal cache for foreign keys in models]]). `to_fields` will then automatically show a link to the list view of the relation.
+In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will then automatically show a link to the list view of the relation.
 
 `reverse_related` is a list of tuples. Each tuple must contain either:
 - `field_name`, `url`, `verbose_name`
 - or `field_name`, `url`, `verbose_name`, `filter_field_name`
+
+### Show total
+
+You need to store a cached total (See [[Use an internal cache for foreign keys in models]]). `
 
 Example: An idol has cards. In the `card` model, there is a foreign key to `idol`. So in the details of the idol, we want to show the number of card the idol has and a link.
 
@@ -152,6 +158,52 @@ class Idol(MagiModel):
 
     ...
 ```
+
+### Show a mini gallery or a list of links
+
+You need to prefetch the items in your queryset.
+
+Example: An idol has cards. In the `card` model, there is a foreign key to `idol`. So in the details of the idol, we want to show a mini gallery of the last few cards that got added, with a link to see all.
+
+This is the end result we want:
+
+![](https://i.imgur.com/A2pdiRp.png)
+
+And how to achieve it:
+
+`${PROJECT}/models.py`:
+```python
+class Idol(MagiModel):
+    ...
+
+    ############################################################
+    # Reverse relations with totals
+
+    reverse_related = (
+        ('cards', 'cards', _('Cards')),
+    )
+```
+
+`${PROJECT}/models.py`:
+```python
+class IdolCollection(MagiCollection):
+    class ItemView(MagiCollection.ItemView):
+        def get_queryset(self, queryset, parameters, request):
+            queryset = super(IdolCollection.ItemView, self).get_queryset(queryset, parameters, request)
+            queryset = queryset.prefetch_related('cards')
+            return queryset
+
+        def to_fields(self, item, prefetched_together=None, *args, **kwargs):
+            if prefetched_together is None: prefetched_together = []
+            prefetched_together += ['cards']
+            fields = super(IdolCollection.ItemView, self).to_fields(
+                item, prefetched_together=prefetched_together, *args, **kwargs)
+            return fields
+```
+
+If you prefer one line per related item, use `prefetched` instead of `prefetched_together`:
+
+![Prefetched one line per item](https://i.imgur.com/EsHm27d.png)
 
 # More complex example
 
