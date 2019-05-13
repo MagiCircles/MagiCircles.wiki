@@ -110,9 +110,16 @@ In ListView, when `display_style` is `table`:
 
 In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will then automatically show a link to the list view of the relation.
 
-`reverse_related` is a list of tuples. Each tuple must contain either:
-- `field_name`, `url`, `verbose_name`
-- or `field_name`, `url`, `verbose_name`, `filter_field_name`
+`reverse_related` is a list of dictionaries. Each dictionary can contain:
+
+| Field name | Default value |
+|------------|---------------|
+| `field_name` | Required |
+| `url` | `field_name` value |
+| `verbose_name` | `field_name` value |
+| `plural_verbose_name` | `verbose_name` value |
+| `filter_field_name` | item collection name |
+| `max_per_line` | 5 |
 
 ### Show total
 
@@ -135,8 +142,8 @@ class Idol(MagiModel):
     # Reverse relations with totals
 
     reverse_related = (
-        ('cards', 'cards', _('Cards')),
-        ('fans', 'users', _('Fans'), 'favorite_character'),
+        { 'field_name': 'cards', 'verbose_name': _('Cards') }),
+        { 'field_name': 'fans', 'url': 'users', 'verbose_name': _('Fans'), 'filter_field_name': favorite_character' },
     )
 
     ############################################################
@@ -177,10 +184,10 @@ class Idol(MagiModel):
     ...
 
     ############################################################
-    # Reverse relations with totals
+    # Reverse relations
 
     reverse_related = (
-        ('cards', 'cards', _('Cards')),
+        { 'field_name': 'cards', 'verbose_name': _('Cards') }),
     )
 ```
 
