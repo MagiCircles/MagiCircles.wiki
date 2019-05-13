@@ -120,6 +120,8 @@ In your [[MagiModel]], you can specify `reverse_related` which corresponds to re
 | `plural_verbose_name` | `verbose_name` value |
 | `filter_field_name` | item collection name |
 | `max_per_line` | 5 |
+| `allow_ajax_per_item` | True |
+| `allow_ajax_for_more` | True |
 
 ### Show total
 
