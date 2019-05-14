@@ -21,6 +21,7 @@ print ordinalNumber(1) # 1st
 | getCurrentEvents | For models that have a start and end date, will return current events | queryset, prefix='', ends_within=0, starts_within=0, start_field_name='start_date', end_field_name='end_date' | queryset |
 | getEventStatus | Can be useful for anything that has a start date and end date (If ends_within and starts_within are not specified, `starts_soon` and `ended_recently` will never be returned) | start_date, end_date, ends_within=0, starts_within=0) | String: invalid / future / starts_soon / current / ended_recently / ended |
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
+| getAge | Return the age of someone/something from a birth date. When using formatted, will return a translated string "5 years old" | birthdate, formatted=False | int or string |
 | getTranslatedName | Retrieve a t_ from a dict when thing and d_things exist in the dict | d, field_name='name', language=None | unicode |
 | globalContext | Default context required by MagiCircles | request | dict |
 | jsv | Transform any python value into a dumpable Javascript variable. The returned value should then be added to the `js_variables` dict in context. | value | string |
@@ -34,6 +35,7 @@ print ordinalNumber(1) # 1st
 | redirectWhenNotAuthenticated | Will check if the current user is authenticated, and if not, will redirect to the signup page with `next` set as the `current_url` | request, context, next_title=None | None (raises an exception) |
 | send_email | Send an email. If you pass a context, make sure you call `emailContext` (from `magi.utils`), make a copy and add your context to it. The template file must be in `template/emails` and must exist in `.txt` and `.html` version. It's recommended to use `emails/base.html` for the HTML version. Learn more in [[Templates utils]]. | subject, template_name, to=[], context={}, from_email=django_settings.AWS_SES_RETURN_PATH | None |
 | setSubField | Mostly used when overriding `to_fields`. See ⎡[[MagiFields]]⎦. | fields, field_name, value, key='icon' | None (updates fields in place) |
+| simplifyMarkdown | Makes Markdown more human readable while keeping it pure text. | markdown_string, max_length=None |  string |
 | staticImageURL | Returns the full URL of a static asset (in `${PROJECT}/static/img/...`) | path, folder=None, extension=None | string |
 | templateVariables | Extract the list of variable keys of a given formattable string. Example: `templateVariables('hello {name}, do you like {thing}?')` will return `['name', 'thing']` | string | list of strings |
 | torfc2822 | Date format frequently used in Javascript | date | string |
