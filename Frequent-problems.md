@@ -29,6 +29,12 @@
 
   Make sure you install the static files and install the dependencies with bower. See [[Start a new website]] and [[Local setup]] to check if you didn't forget any step.
 
+- **Issues with PIL or Pillow**
+
+  1. Uninstall `Pillow`: `pip uninstall Pillow`
+  2. Upgrade pip: `pip install --upgrade pip`
+  3. Reinstall requirements: `pip install -r requirements.txt`
+
 #### Windows 10 Specific Problems
 - **I don't have the right permissions?**
 
