@@ -340,4 +340,48 @@
 
     If you have multiple websites on the same EC2 instance, the last line only needs to be here once for all the website.
 
+
+# Current setup
+
+## EC2 instances
+
+| Domain | Server code name | Size | Region | MagiCircles version |
+|---------|------------------|------|--------|---------------------|
+| schoolido.lu | honoka | t2.large | us-east-1b | N/A |
+| frgl.db0.company | honoka | t2.large | us-east-1b | 0 |
+| bandori.party | kasumi | t2.large | us-east-1d | 2 |
+| bandori.org | kasumi | t2.large | us-east-1d | 2 |
+| starlight.academy | ichie | t2.medium | us-east-1ab | 2 |
+| cinderella.pro | layla | t2.small | us-east-1b | 1 |
+| stardust.run | layla | t2.small | us-east-1b | 1 |
+| maji.love | layla | t2.small | us-east-1b | 2 |
+| shiny.schoolido.lu | layla | t2.small | us-east-1b | 2 |
+
+## S3 buckets
+
+All buckets are in US East (N. Virginia).
+
+| Domain | Storage used |
+|--------|--------------|
+| i-frgl.db0.company | 700M |
+| i.bandori.party | 32G |
+| i.cinderella.pro | 3.4G |
+| i.maji.love | 25M |
+| i.schoolido.lu | 32G |
+| i.stardust.run | 51M |
+| i.starlight.academy | 132M |
+
+## DBS databases
+
+| DB name            | DB Size |
+|--------------------|---------|
+| bang               |      1G |
+| cpro               |    150M |
+| frgl               |     10M |
+| majilove           |      1M |
+| schoolidolapi      |    4.3G |
+| stardustrun        |     36M |
+| starlight          |      3M |
+| sukutomo           |      1M |
+
 # → Next: [[Flaticon]]
