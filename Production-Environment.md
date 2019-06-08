@@ -31,7 +31,7 @@
 
     ```shell
     sudo apt-get update
-    sudo apt-get install git emacs mysql-client gcc nginx python-dev virtualenv uwsgi uwsgi-plugin-python
+    sudo apt-get install git emacs mysql-client gcc nginx python-dev virtualenv uwsgi uwsgi-plugin-python libjpeg-dev libjpeg8-dev
     ```
 
 1. Clone and configure the repository:
