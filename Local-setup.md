@@ -154,7 +154,7 @@ You will need to follow these steps only the first time you install your local d
 | [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```python manage.py dump_model_data_for_local_import Member Card Event Gacha Song Rerun Item Area Asset Costume Chibi DonationMonth Prize``` |
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | n/a |
 | Maji Love | n/a |
-| Revue Starlight | n/a |
+| Revue Starlight | ```python manage.py dump_model_data_for_local_import Staff VoiceActress VoiceActressLink School StageGirl Act Card Memoir StaffConfiguration DonationMonth Prize``` |
 
 Once you get the file, run the following command on your local:
 
