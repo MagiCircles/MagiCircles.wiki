@@ -143,36 +143,7 @@ You will need to follow these steps only the first time you install your local d
     quit()
     ```
 
-13. If the website you're contributing to is already launched in production, you may want to consider populating your local database with the data from production to be able to work with realistic data.
-
-    To do so, you'll need to ask the system administrator (see about page to see who it is) to run the following command and send you the generated file `dump.py`:
-
-| Project | Commands |
-|---------|----------|  
-| [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | n/a |
-| [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | n/a |
-| [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```python manage.py dump_model_data_for_local_import Member Card Event Gacha Song Rerun Item Area Asset Costume Chibi DonationMonth Prize``` |
-| [Stardust Run](https://github.com/MagiCircles/StardustRun/) | n/a |
-| Maji Love | n/a |
-| Revue Starlight | ```python manage.py dump_model_data_for_local_import Staff VoiceActress VoiceActressLink School StageGirl Act Card Memoir StaffConfiguration DonationMonth Prize``` |
-
-Once you get the file, run the following command on your local:
-
-```shell
-python manage.py shell < dump.py
-```
-
-The images will not be downloaded and will still link to the images in production. If you want to show the images from production but still use your local assets for Javascript, CSS, etc, you can edit `${PROJECT}_project/local_settings.py` to add:
-
-```python
-UPLOADED_FILES_URL = '//i.DOMAIN/'
-```
-
-Replace `DOMAIN` with the production domain, for example `bandori.party` becomes `//i.bandori.party/`.
-
-⚠️ When using this hack, you should never attempt to upload files or images from your local environment, as they won't show up. If what you're working on requires uploads, make sure you comment this line in your local settings.
-
-14. What next?
+13. What next?
 
     → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
 
@@ -221,6 +192,40 @@ After the first install, you don't need to re-do all the steps every time. You j
     ```
 
     Note: this will generate a migration file. Do not commit the migration file and let the person who will merge to master generate it to avoid conflicts with sequential migrations.
+
+# Populate the database with production data
+
+**[ONLY IF THE ISSUE YOU'RE WORKING ON ABSOLUTELY REQUIRES REALISTIC DATA]**
+
+If the website you're contributing to is already launched in production, you may want to consider populating your local database with the data from production to be able to work with realistic data.
+
+To do so, you'll need to ask the system administrator (see about page to see who it is) to run the following command and send you the generated file `dump.py`:
+
+| Project | Commands |
+|---------|----------|  
+| [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | n/a |
+| [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | n/a |
+| [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```python manage.py dump_model_data_for_local_import Member Card Event Gacha Song Rerun Item Area Asset Costume Chibi DonationMonth Prize``` |
+| [Stardust Run](https://github.com/MagiCircles/StardustRun/) | n/a |
+| Maji Love | n/a |
+| Revue Starlight | ```python manage.py dump_model_data_for_local_import Staff VoiceActress VoiceActressLink School StageGirl Act Card Memoir StaffConfiguration DonationMonth Prize``` |
+
+Once you get the file, run the following command on your local:
+
+```shell
+python manage.py shell < dump.py
+```
+
+The images will not be downloaded and will still link to the images in production. If you want to show the images from production but still use your local assets for Javascript, CSS, etc, you can edit `${PROJECT}_project/local_settings.py` to add:
+
+```python
+UPLOADED_FILES_URL = '//i.DOMAIN/'
+```
+
+Replace `DOMAIN` with the production domain, for example `bandori.party` becomes `//i.bandori.party/`.
+
+⚠️ When using this hack, you should never attempt to upload files or images from your local environment, as they won't show up. If what you're working on requires uploads, make sure you comment this line in your local settings.
+
 
 # Advanced developer
 
