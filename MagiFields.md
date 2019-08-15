@@ -4,94 +4,7 @@
 
 ![](https://i.imgur.com/1cxcweW.png)
 
-`MagiFields` is a class planned to be developed in the future, allowing you to customize fields based view. The plan is to make it very similar to how you customize forms in Django.
-
-At the moment, the feature is not developed yet.
-
-For now, you can configure your fields using the `to_fields` method.
-
-# to_fields method
-
-`to_fields` is a method in collections. It can also be overrided per view for ItemView and ListView.
-
-Example:
-
-```python
-from magi.utils import setSubField, staticImageURL
-
-class EventCollection(MagiCollection):
-    queryset = models.Event.objects.all()
-    ...
-
-    def to_fields(self, view, item, *args, **kwargs):
-        # Call the super, provide icons and images
-        fields = super(EventCollection, self).to_fields(view, item, *args, icons={
-            'name': 'world',
-            'start_date': 'date', 'end_date': 'date',
-        }, images={
-            'taiwanese_image': staticImageURL('language/tw.png'),
-        }, **kwargs)
-        # Delete fields on certain conditions
-        if item.name == item.japanese_name and 'japanese_name' in fields:
-            del(fields['japanese_name'])
-        # Modify existing field
-        setSubField(fields, 'start_date', key='timezones', value=['Asia/Tokyo', 'Local time'])
-        setSubField(fields, 'end_date', key='timezones', value=['Asia/Tokyo', 'Local time'])
-
-        return fields
-```
-
-- Where is it called?
-    - **ListView:** Will be called when `ordering` is specified to show the field(s) details, with `only_fields` in parameters. For example, if you order the list by level, the level is going to be displayed under the item, because it's very likely that you'll want to compare that between the items.
-    - **ListView:** Will be called when `display_style` is `table`, with force_all_fields=True and only_fields = the value of `display_style_table_fields`.
-    - **ItemView:** If you use the default template, it will show a table with all the fields returned by this function.
-- Can it be overriden?
-    - You may override this function, but you should always call its `super`.
-- Parameters
-    - `view, item, to_dict=True, only_fields=[], icons={}, images={}, force_all_fields=False, order=[], extra_fields=[], exclude_fields=[]`
-    - The same method in ItemView and ListView will take the same parameters except the view.
-    - `item` is the item object, an instance of an `MagiModel`
-    - `icons` is a dictionary of the icons associated with the fields
-    - `images` is a dictionary of the images associated with the fields
-    - (DEPRECATED SOON) `to_dict` will return a dict by default, otherwise a list or pair. Useful if you plan to change the order or ionsert items at certain positions.
-    - `only_fields` if specified will ignore any other field
-    - `force_all_Fields` will return empty fields when not finding fields data, should be coupled with `only_fields`
-    - `order` lets you provide an ordering of the fields, all other fields will be added at the end
-    - `extra_fields` lets you provide fields that can't be determined automatically from the model
-    - `exclude_fields` will exclude the fields with the given name
-- Return value
-    - Returns a dictionary of key = field name, value = dictionary with:
-        - verbose_name
-        - value
-        - type
-        - optional: spread_across (default = False)
-        - optional: attributes (dict of HTML attributes to be added to the `tr` for the field)
-        - optional: icon, image, link, link_text, ajax_link, images, verbose_name_subtitle
-    - Available types:
-        - text
-        - title_text (needs 'title', optional 'image')
-        - text_annotation (needs 'annotation', which corresponds to a small, grey text under the main text)
-        - image (needs images with 'value', 'ajax_link')
-        - images
-        - bool
-        - list ('value' becomes a lit of values)
-        - list_links (needs 'links' with ['link', 'value' and optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
-        - link (needs 'link_text')
-        - image_link (needs 'link', 'link_text')
-        - images_links (needs images with ['value', 'link', 'link_text', optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
-        - button (needs 'link_text')
-        - text_with_link (needs 'link' and 'link_text', will show a 'View all' button)
-        - timezone_datetime (needs 'ago' and 'timezones' list. can be 'local')
-        - long_text
-        - html
-- Default
-    - Will automatically guess what should be displayed from the model fields and `reverse`  in the model if specified.
-
-You may override it in both the collection and the views. As long as you call the super, both logics will be called.
-
-In ListView, if you want to separate functions called for ordering or table by using `ordering_fields` and `table_fields`. The default behavior for these 2 functions is to call `to_fields`.
-
-For each field, a property `display_{fieldname}` can be set in your model and will be used to retrieve the value for that field name, regardless of the type.
+Fields can be displayed in various places:
 
 In ListView, when ordering is specified:
 
@@ -105,8 +18,38 @@ In ListView, when `display_style` is `table`:
 
 ![](https://i.imgur.com/UFuEOyd.png)
 
+By default, MagiCircles will automatically display the value of the fields by checking their types, and you don't need to do anything.
 
-# Reverse relations and totals
+Here's the list of supported types and how they'll look like automatically:
+
+![Preview of all kinds of to_field](https://i.imgur.com/SVPuiHC.png)
+
+## Customize the fields
+
+If you'd like, you can customize fields using some simple variables in your views:
+
+| Field name | Default | Can be specified | Details | Example |
+|------------|---------|------------------|---------|---------|
+| `fields_exclude` | [] | In view | Will not show those fields. | `['japanese_name']` |
+| `fields_icons` | {} | In collection or view | Icons to be displayed on the left side of your fields, next to the fields names. See [[Flaticon]]. Dict values can be callables that take the item. | `{ 'name': 'id', 'height': 'measurements' }` |
+| `fields_images` | {} | In collection or view | Image to be displayed on the left side of your fields, next to the fields names. Can be full URLs or relative names. Dict values can be callables that take the item. | `{ 'cards': 'cards.png' }` |
+| `fields_order` | [] | In view | The order of the fields, how they'll be displayed. | `['name', 'birthday']` |
+| `fields_preselected` | [] | In view | Will automatically preselect foreign keys in your model (ex: `idol` in `card`) and display a field with its image (if any) and link to see full details. | `['idol']` |
+| `fields_prefetched` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them, one field for each. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
+| `fields_prefetched_together` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them in a mini gallery. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
+
+You can also customize how the value is displayed by providing `display_{field_name}` in your model.
+
+`${PROJECT}/models.py`:
+```python
+from django.utils.formats import date_format
+
+class Idol(MagiModel):
+    birthday = models.DateField(_('Birthday'), null=True)
+    display_birthday = property(lambda _s: date_format(_s.birthday, format='MONTH_DAY_FORMAT', use_l10n=True))
+```
+
+## Reverse relations
 
 In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will use these details to show links to reverse relations, either as a total number of items or a mini preview gallery. See below for how to implement either.
 
@@ -250,6 +193,92 @@ class Idol(MagiModel):
     to_cache_total_cards = lambda(_s): Card.objects.filter(idol=_s).count()
 
     ...
+```
+
+## Advanced fields customization
+
+If you need to add more logic to your fields, you can use the `to_fields` method.
+
+`to_fields` is a method in collections. It can also be overrided per view for ItemView and ListView.
+
+- Where is it called?
+    - **ListView:** Will be called when `ordering` is specified to show the field(s) details, with `only_fields` in parameters. For example, if you order the list by level, the level is going to be displayed under the item, because it's very likely that you'll want to compare that between the items.
+    - **ListView:** Will be called when `display_style` is `table`, with force_all_fields=True and only_fields = the value of `display_style_table_fields`.
+    - **ItemView:** If you use the default template, it will show a table with all the fields returned by this function.
+- Can it be overriden?
+    - You may override this function, but you should always call its `super`.
+- Parameters
+    - `view, item, request=, to_dict=True, only_fields=[], icons={}, images={}, force_all_fields=False, order=[], extra_fields=[], exclude_fields=[], preselected=[], prefetched_together=[], prefetched=[]`
+    - The same method in ItemView and ListView will take the same parameters except the view.
+    - `item` is the item object, an instance of an `MagiModel`
+    - `request` is the current request
+    - `icons` is a dictionary of the icons associated with the fields
+    - `images` is a dictionary of the images associated with the fields
+    - (DEPRECATED SOON) `to_dict` will return a dict by default, otherwise a list or pair. Useful if you plan to change the order or insert items at certain positions.
+    - `only_fields` if specified will ignore any other field
+    - `force_all_Fields` will return empty fields when not finding fields data, should be coupled with `only_fields`
+    - `order` lets you provide an ordering of the fields, all other fields will be added at the end
+    - `extra_fields` lets you provide fields that can't be determined automatically from the model
+    - `exclude_fields` will exclude the fields with the given name
+    - `preselected` will assume a foreign key has been pre-selected and can safely be accessed and will display a preview and a link to open the item
+    - `prefetched` and `prefetched_together` will assume a reverse relation has been prefetched and can safely be accessed and will display a preview of the items as a mini gallery or a list of links
+- Return value
+    - Returns a dictionary of key = field name, value = dictionary with:
+        - verbose_name
+        - value
+        - type
+        - optional: spread_across (default = False)
+        - optional: attributes (dict of HTML attributes to be added to the `tr` for the field)
+        - optional: icon, image, link, link_text, ajax_link, images, verbose_name_subtitle
+    - Available types:
+        - text
+        - title_text (needs 'title', optional 'image')
+        - text_annotation (needs 'annotation', which corresponds to a small, grey text under the main text)
+        - image (needs images with 'value', 'ajax_link')
+        - images
+        - bool
+        - list ('value' becomes a lit of values)
+        - list_links (needs 'links' with ['link', 'value' and optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
+        - link (needs 'link_text')
+        - image_link (needs 'link', 'link_text')
+        - images_links (needs images with ['value', 'link', 'link_text', optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
+        - button (needs 'link_text')
+        - text_with_link (needs 'link' and 'link_text', will show a 'View all' button)
+        - timezone_datetime (needs 'ago' and 'timezones' list. can be 'local')
+        - long_text
+        - html
+- Default
+    - Will automatically guess what should be displayed from the model fields and `reverse`  in the model if specified (see above for full example).
+
+You may override it in both the collection and the views. As long as you call the super, both logics will be called.
+
+In ListView, if you want to separate functions called for ordering or table by using `ordering_fields` and `table_fields`. The default behavior for these 2 functions is to call `to_fields`.
+
+Example:
+
+```python
+from magi.utils import setSubField, staticImageURL
+
+class EventCollection(MagiCollection):
+    queryset = models.Event.objects.all()
+    ...
+
+    def to_fields(self, view, item, *args, **kwargs):
+        # Call the super, provide icons and images
+        fields = super(EventCollection, self).to_fields(view, item, *args, icons={
+            'name': 'world',
+            'start_date': 'date', 'end_date': 'date',
+        }, images={
+            'taiwanese_image': staticImageURL('language/tw.png'),
+        }, **kwargs)
+        # Delete fields on certain conditions
+        if item.name == item.japanese_name and 'japanese_name' in fields:
+            del(fields['japanese_name'])
+        # Modify existing field
+        setSubField(fields, 'start_date', key='timezones', value=['Asia/Tokyo', 'Local time'])
+        setSubField(fields, 'end_date', key='timezones', value=['Asia/Tokyo', 'Local time'])
+
+        return fields
 ```
 
 # → Next: [[Single pages]]
