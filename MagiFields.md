@@ -193,26 +193,62 @@ class Idol(MagiModel):
     )
 ```
 
-`${PROJECT}/models.py`:
+`${PROJECT}/magicollections.py`:
 ```python
 class IdolCollection(MagiCollection):
     class ItemView(MagiCollection.ItemView):
-        def get_queryset(self, queryset, parameters, request):
-            queryset = super(IdolCollection.ItemView, self).get_queryset(queryset, parameters, request)
-            queryset = queryset.prefetch_related('cards')
-            return queryset
-
-        def to_fields(self, item, prefetched_together=None, *args, **kwargs):
-            if prefetched_together is None: prefetched_together = []
-            prefetched_together += ['cards']
-            fields = super(IdolCollection.ItemView, self).to_fields(
-                item, prefetched_together=prefetched_together, *args, **kwargs)
-            return fields
+        fields_prefetched_together = ['cards']
 ```
 
 If you prefer one line per related item, use `prefetched` instead of `prefetched_together`:
 
 ![Prefetched one line per item](https://i.imgur.com/EsHm27d.png)
+
+This method only works when the items are in a ManyToMany (ex: `cards` ManyToMany in `idol` model) or have a direct foreign key to the main item (ex: `idol` foreign key in `card` model).
+
+If the relationship is not that clear, you can still show a mini gallery by providing a manual queryset within the model, like so:
+
+`${PROJECT}/models.py`:
+```python
+class Idol(MagiModel):
+    ...
+
+    ############################################################
+    # Reverse relations
+
+    reverse_related = (
+        {
+            'field_name': 'fans',
+            'url': 'users',
+            'verbose_name': _('Fans'),
+            'filter_field_name': 'favorite_character',
+            'max_per_line': 8,
+            'allow_ajax_per_item': False,
+        },
+    )
+
+    @property
+    def fans(self):
+        return User.objects.filter(
+            Q(preferences__favorite_character1=self.id)
+            | Q(preferences__favorite_character2=self.id)
+            | Q(preferences__favorite_character3=self.id)
+        ).select_related('preferences').order_by('-id')
+```
+
+`${PROJECT}/magicollections.py`:
+```python
+class IdolCollection(MagiCollection):
+    class ItemView(MagiCollection.ItemView):
+        def to_fields(self, item, prefetched_together=None, *args, **kwargs):
+            if prefetched_together is None: prefetched_together = []
+            prefetched_together += ['fans'] # <-----
+            fields = super(IdolCollection.ItemView, self).to_fields(
+                item, prefetched_together=prefetched_together, *args, **kwargs)
+            return fields
+```
+
+##### 
 
 # More complex example
 
