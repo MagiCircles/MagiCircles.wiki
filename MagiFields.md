@@ -108,20 +108,20 @@ In ListView, when `display_style` is `table`:
 
 # Reverse relations and totals
 
-In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will then automatically show a link to the list view of the relation.
+In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will use these details to show links to reverse relations, either as a total number of items or a mini preview gallery. See below for how to implement either.
 
-`reverse_related` is a list of dictionaries. Each dictionary can contain:
+In both cases, `reverse_related` is a list of dictionaries. Each dictionary can contain:
 
-| Field name | Default value |
-|------------|---------------|
-| `field_name` | Required |
-| `url` | `field_name` value |
-| `verbose_name` | `field_name` value |
-| `plural_verbose_name` | `verbose_name` value |
-| `filter_field_name` | item collection name |
-| `max_per_line` | 5 |
-| `allow_ajax_per_item` | True |
-| `allow_ajax_for_more` | True |
+| Field name | Default value | Details | Example |
+|------------|---------------|---------|---------|
+| `field_name` | Required | The name of the field in the `to_fields` dictionary of fields. It needs to be the same as the reverse relation (ManyToMany field name or value in `related_name`) | `cards` |
+| `url` | `field_name` value | The URL prefix of the link to see all the related items | `cards` |
+| `verbose_name` | `field_name` value | Shows up in the list of fields, as the title next to the icon | `_('Cards')` |
+| `plural_verbose_name` | `verbose_name` value | (Only with total shown) Used in the sentence to say the total. If it contains `{total}`, it will be used as the full sentence, otherwise, it will be concatenated to the total. | `_('A total of {total} cards')` or `_('Cards')` |
+| `filter_field_name` | item collection name | Will be used in the URL to see all the items. Example: `/users/?favorite_character=5` | `favorite_character` |
+| `max_per_line` | 5 | (Only with mini gallery or list of links) How many items are displayed in the preview. `None` will show all items, which is generally not recommended. | |
+| `allow_ajax_per_item` | True | (Only with mini gallery or list of links) Open an item's detail within a modal, or in a new tab? | |
+| `allow_ajax_for_more` | True | Open the link to see all within a modal, or in a new tab? | |
 
 ### Show total
 
