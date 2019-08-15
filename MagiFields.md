@@ -110,63 +110,21 @@ In ListView, when `display_style` is `table`:
 
 In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will use these details to show links to reverse relations, either as a total number of items or a mini preview gallery. See below for how to implement either.
 
+- [Show a mini gallery or a list of links](#show-a-mini-gallery-or-a-list-of-links)
+- [Show total](#show-total)
+
 In both cases, `reverse_related` is a list of dictionaries. Each dictionary can contain:
 
 | Field name | Default value | Details | Example |
 |------------|---------------|---------|---------|
 | `field_name` | Required | The name of the field in the `to_fields` dictionary of fields. It needs to be the same as the reverse relation (ManyToMany field name or value in `related_name`) | `cards` |
 | `url` | `field_name` value | The URL prefix of the link to see all the related items | `cards` |
-| `verbose_name` | `field_name` value | Shows up in the list of fields, as the title next to the icon | `_('Cards')` |
-| `plural_verbose_name` | `verbose_name` value | (Only with total shown) Used in the sentence to say the total. If it contains `{total}`, it will be used as the full sentence, otherwise, it will be concatenated to the total. | `_('A total of {total} cards')` or `_('Cards')` |
+| `verbose_name` | `field_name` value | Shows up in the list of fields, as the title next to the icon. Can be callable. | `_('Cards')` |
+| `plural_verbose_name` | `verbose_name` value | (Only with total shown) Used in the sentence to say the total. If it contains `{total}`, it will be used as the full sentence, otherwise, it will be concatenated to the total. Can be callable | `_('A total of {total} cards')` or `_('Cards')` |
 | `filter_field_name` | item collection name | Will be used in the URL to see all the items. Example: `/users/?favorite_character=5` | `favorite_character` |
 | `max_per_line` | 5 | (Only with mini gallery or list of links) How many items are displayed in the preview. `None` will show all items, which is generally not recommended. | |
 | `allow_ajax_per_item` | True | (Only with mini gallery or list of links) Open an item's detail within a modal, or in a new tab? | |
 | `allow_ajax_for_more` | True | Open the link to see all within a modal, or in a new tab? | |
-
-### Show total
-
-You need to store a cached total (See [[Use an internal cache for foreign keys in models]]). `
-
-Example: An idol has cards. In the `card` model, there is a foreign key to `idol`. So in the details of the idol, we want to show the number of card the idol has and a link.
-
-This is the end result we want:
-
-![](https://i.imgur.com/BW2Kp7W.png)
-
-And how to achieve it:
-
-`${PROJECT}/models.py`:
-```python
-class Idol(MagiModel):
-    ...
-
-    ############################################################
-    # Reverse relations with totals
-
-    reverse_related = (
-        { 'field_name': 'cards', 'verbose_name': _('Cards') }),
-        { 'field_name': 'fans', 'url': 'users', 'verbose_name': _('Fans'), 'filter_field_name': favorite_character' },
-    )
-
-    ############################################################
-    # Cache totals
-
-    _cache_total_fans_days = 2
-    _cache_total_fans_last_update = models.DateTimeField(null=True)
-    _cache_total_fans = models.PositiveIntegerField(null=True)
-    to_cache_total_fans = lambda(_s): User.objects.filter(
-        Q(preferences__favorite_character1=_s.id)
-        | Q(preferences__favorite_character2=_s.id)
-        | Q(preferences__favorite_character3=_s.id)
-    ).count()
-
-    _cache_total_cards_days = 2
-    _cache_total_cards_last_update = models.DateTimeField(null=True)
-    _cache_total_cards = models.PositiveIntegerField(null=True)
-    to_cache_total_cards = lambda(_s): Card.objects.filter(idol=_s).count()
-
-    ...
-```
 
 ### Show a mini gallery or a list of links
 
@@ -189,7 +147,7 @@ class Idol(MagiModel):
     # Reverse relations
 
     reverse_related = (
-        { 'field_name': 'cards', 'verbose_name': _('Cards') }),
+        { 'field_name': 'cards', 'verbose_name': _('Cards') },
     )
 ```
 
@@ -248,134 +206,50 @@ class IdolCollection(MagiCollection):
             return fields
 ```
 
-##### 
 
-# More complex example
+### Show total
 
+You need to store a cached total (See [[Use an internal cache for foreign keys in models]]). `
+
+Example: An idol has cards. In the `card` model, there is a foreign key to `idol`. So in the details of the idol, we want to show the number of card the idol has and a link.
+
+This is the end result we want:
+
+![](https://i.imgur.com/BW2Kp7W.png)
+
+And how to achieve it:
+
+`${PROJECT}/models.py`:
 ```python
-        def to_fields(self, item, extra_fields=None, exclude_fields=None, order=None, *args, **kwargs):
-            if extra_fields is None: extra_fields = []
-            if exclude_fields is None: exclude_fields = []
-            if order is None: order = []
-            # Add id field
-            extra_fields.append(('id', {
-                'verbose_name': _(u'ID'),
-                'type': 'text',
-                'value': item.id,
-                'icon': 'id',
-            }))
-            # Add title field
-            title = item.japanese_name if item.japanese_name else (item.name if item.name and get_language() != 'ja' else None)
-            value = item.name if item.name and get_language() != 'ja' and title != item.name else None
-            if title or value:
-                extra_fields.append(('card_name', {
-                    'verbose_name': _('Title'),
-                    'type': 'title_text' if title and value else 'text',
-                    'title': title,
-                    'value': value or title,
-                    'icon': 'id',
-                }))
+class Idol(MagiModel):
+    ...
 
-            # Add skill details
-            if item.i_skill_type:
-                extra_fields.append(('japanese_skill', {
-                    'verbose_name': string_concat(_('Skill'), ' (', t['Japanese'], ')') if get_language() != 'ja' else _('Skill'),
-                    'icon': item.skill_icon,
-                    'type': 'title_text',
-                    'title': mark_safe(u'{} <span class="text-muted">({})</span>'.format(item.japanese_skill_type, item.japanese_side_skill_type)
-                                       if item.i_side_skill_type else item.japanese_skill_type),
-                    'value': item.japanese_full_skill,
-                }))
-            # Add gacha and events
-            if item.cached_event:
-                extra_fields.append(('event', {
-                    'verbose_name': u'{}: {}'.format(
-                        _('Event'),
-                        item.cached_event.japanese_name if get_language() == 'ja' else item.cached_event.name),
-                    'icon': 'event',
-                    'value': item.cached_event.image_url,
-                    'type': 'image_link',
-                    'link': item.cached_event.item_url,
-                    'ajax_link': item.cached_event.ajax_item_url,
-                    'link_text': item.cached_event.japanese_name if get_language() == 'ja' else item.cached_event.name,
-                }))
-            if item.cached_gacha:
-                extra_fields.append(('gacha', {
-                    'icon': 'max-bond',
-                    'verbose_name': u'{}: {}'.format(
-                        _('Gacha'),
-                        item.cached_gacha.japanese_name if get_language() == 'ja' else item.cached_gacha.name),
-                    'value': item.cached_gacha.image_url,
-                    'type': 'image_link',
-                    'link': item.cached_gacha.item_url,
-                    'ajax_link': item.cached_gacha.ajax_item_url,
-                    'link_text': item.cached_gacha.japanese_name if get_language() == 'ja' else item.cached_gacha.name,
-                }))
-            # Add images fields
-            for image, verbose_name in [('image', _('Icon')), ('art', _('Art')), ('transparent', _('Transparent'))]:
-                if getattr(item, image):
-                    extra_fields.append((u'{}s'.format(image), {
-                        'verbose_name': verbose_name,
-                        'type': 'images',
-                        'images': [{
-                            'value': image_url,
-                            'verbose_name': verbose_name,
-                        } for image_url in [
-                            getattr(item, u'{}_url'.format(image)),
-                            getattr(item, u'{}_trained_url'.format(image)),
-                        ] if image_url],
-                        'icon': 'pictures',
-                    }))
-            # Add chibis
-            if item.cached_chibis:
-                extra_fields.append(('chibis', {
-                    'icon': 'pictures',
-                    'type': 'images',
-                    'verbose_name': _('Chibi'),
-                    'images': [{
-                        'value': chibi.image_url,
-                        'verbose_name': _('Chibi'),
-                    } for chibi in item.cached_chibis],
-                }))
+    ############################################################
+    # Reverse relations with totals
 
-            # Exclude fields
-            if exclude_fields == 1:
-                exclude_fields = []
-            else:
-                exclude_fields += [
-                    'name', 'japanese_name', 'skill_name', 'i_side_skill_type',
-                    'image_trained', 'art', 'art_trained', 'transparent', 'transparent_trained',
-                    'performance_min', 'performance_max', 'performance_trained_max',
-                    'technique_min', 'technique_max', 'technique_trained_max',
-                    'visual_min', 'visual_max', 'visual_trained_max',
-                    'i_skill_note_type', 'skill_stamina', 'skill_duration',
-                    'skill_percentage', 'skill_alt_percentage', 'i_skill_special',
-                ] + (['versions', 'skill_type'] if get_language() == 'ja' else [])
-            # Order
-            if not order:
-                order = [
-                    'id', 'card_name', 'member', 'rarity', 'attribute', 'versions', 'is_promo', 'release_date',
-                    'japanese_skill_name', 'skill_type', 'japanese_skill',
-                    'gacha', 'images', 'arts', 'transparents',
-                ]
+    reverse_related = (
+        { 'field_name': 'cards', 'verbose_name': _('Cards') }),
+        { 'field_name': 'fans', 'url': 'users', 'verbose_name': _('Fans'), 'filter_field_name': favorite_character' },
+    )
 
-            fields = super(CardCollection.ItemView, self).to_fields(item, *args, extra_fields=extra_fields, exclude_fields=exclude_fields, order=order, **kwargs)
-            # Modify existing fields
-            # skill name
-            setSubField(fields, 'japanese_skill_name', key='verbose_name', value=_('Skill name'))
-            setSubField(fields, 'japanese_skill_name', key='icon', value='skill')
-            if item.skill_name:
-                setSubField(fields, 'japanese_skill_name', key='type', value='title_text')
-                setSubField(fields, 'japanese_skill_name', key='title', value=item.japanese_skill_name)
-                setSubField(fields, 'japanese_skill_name', key='value', value=item.skill_name)
-            # skill details
-            setSubField(fields, 'skill_type', key='type', value='title_text')
-            setSubField(fields, 'skill_type', key='title',
-                        value=lambda k: mark_safe(u'{} <span class="text-muted">({})</span>'.format(item.t_skill_type, item.t_side_skill_type)
-                        if item.i_side_skill_type else item.t_skill_type))
-            setSubField(fields, 'skill_type', key='value', value=item.full_skill)
-            setSubField(fields, 'skill_type', key='icon', value=lambda k: item.skill_icon)
-            return fields
+    ############################################################
+    # Cache totals
+
+    _cache_total_fans_days = 2
+    _cache_total_fans_last_update = models.DateTimeField(null=True)
+    _cache_total_fans = models.PositiveIntegerField(null=True)
+    to_cache_total_fans = lambda(_s): User.objects.filter(
+        Q(preferences__favorite_character1=_s.id)
+        | Q(preferences__favorite_character2=_s.id)
+        | Q(preferences__favorite_character3=_s.id)
+    ).count()
+
+    _cache_total_cards_days = 2
+    _cache_total_cards_last_update = models.DateTimeField(null=True)
+    _cache_total_cards = models.PositiveIntegerField(null=True)
+    to_cache_total_cards = lambda(_s): Card.objects.filter(idol=_s).count()
+
+    ...
 ```
 
 # → Next: [[Single pages]]
