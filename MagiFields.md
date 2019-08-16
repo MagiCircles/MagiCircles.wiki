@@ -43,17 +43,20 @@ Example:
 `${PROJECT}/magicollections.py`:
 ```python
 class IdolCollection(MagiCollection):
+    fields_icons = {
+        'name': 'id',
+        'birthday': 'event',
+    }
+    fields_images = {
+        'astrological_sign': 'astrology.png',
+        'school': lambda _item: _item.school_image,
+    }
     class ItemView(MagiCollection.ItemView):
-        fields_icons = {
-            'name': 'id',
-            'birthday': 'event',
-        }
-        fields_images = {
-            'astrological_sign': 'astrology.png',
-            'school': lambda _item: _item.school_image,
-        }
         fields_exclude = [
             'homepage_banner',
+        ]
+        fields_preselected = [
+            'voice_actress',
         ]
 ```
 
