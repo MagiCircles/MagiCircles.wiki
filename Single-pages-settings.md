@@ -16,10 +16,28 @@ For each page, you may specify the following settings:
 | redirect | Single redirect to the provided URL, without using a view | None | "https://google.com/" |
 | title | Localized title of the page (used in navbar and HTML page title) | *required* (except when ajax=True, then None) | _('Statistics') |
 | url_variables | List of tuples (name of the variable, regexp to match the variable in the URL, function that takes a context and returns the value that should be displayed in the navbar - optional when navbar_link = False) | [] | [('pk', '\d+', lambda context: context['request'].user.id)] |
+| boilerplate | Set to False if you want to get the context and call `render` yourself, for full control over the view's logic. Permissions will still be checked. | True | |
 
-Your HTML page needs to inherit from one of the base templates. The full details of the blocks and variables for each templates are in the [[Templates Utils]] documentation.
+### When boilerplate is enabled (default)
 
-The global context contains values you may be interested in using. Its content is currently undocumented, but you can print its content to see what you can use in it.
+The following settings can be specified:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| comments_enabled | Should a comment section appear at the end of the page? Not available when `as_form` is True. | False | |
+| show_title | Should a large title be shown at the top of the page? (by default a small title is shown at the top of the page) | False | |
+| template | Name of the HTML template of the page, in `${PROJECT}/templates/pages/`. Not available when `as_form` is True. | name of the page | 'about' | as_form | Use form base template | False | |
+| as_sidebar | Use sidebar base template | False | |
+| share_image | Image used in share | None | 'screenshots/cards.png' |
+| page_description | Description of the content of the page | None | 'List of all the cards with their descriptions.' |
+| sidebar_template | Name of the HTML template for the sidebar, in `${PROJECT}/templates/include/`. Only when `as_sidebar` is True. | `{name}_sidebar` | `about_sidebar` |
+| `as_json` | If the page is expected to returns a JSON value | False | |
+
+### When boilerplate is disabled:
+
+- Your HTML page needs to inherit from one of the base templates. The full details of the blocks and variables for each templates are in the [[Templates Utils]] documentation.
+
+- The global context contains values you may be interested in using. Its content is currently undocumented, but you can print its content to see what you can use in it.
 
 # ℹ︎ See also: [[Single pages]]
 
