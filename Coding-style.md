@@ -314,4 +314,6 @@ Use the following emojis at the beginning of your commit messages:
 
 - :globe_with_meridians: Translations need to be updated (new terms, modified terms, deleted terms)
 
+- 💔 (For MagiCircles itself or libraries) Backwards incompatible API changes, ie any project that depend on this project will need to either make changes to match the new API or stick to the previous release.
+
 # → Next: [[Contribute to MagiCircles]]
