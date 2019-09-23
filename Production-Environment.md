@@ -301,7 +301,9 @@
 
     1. Configure the static domain on Cloudflare to point to the URL of the S3 bucket.
 
-    1. If [[Staff configurations]] are enabled, populate the staff configurations:
+        Add a new record with type "CNAME", name "i" and target the full URL of the S3 bucket (`i.your.domain.s3.amazonaws.com`). 
+
+    1. If [[Staff configurations|Allow your staff team to change configurations]] are enabled, populate the staff configurations:
 
         ```python
         pm populate_staffconfigurations
