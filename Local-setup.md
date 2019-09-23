@@ -311,6 +311,9 @@ You may also want to contribute to MagiCircles while contributing to one of our 
 + Unix
     ```shell
     ln -s ../MagiCircles/magi magi
+    cd env/lib/python2.7/site-packages/
+    ln -s ../../../../../MagiCircles/magi magi
+    cd -
     ```
 + Windows
    ```shell
