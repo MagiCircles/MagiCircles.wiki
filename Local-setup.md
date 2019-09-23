@@ -41,6 +41,7 @@ You will need to follow these steps only the first time you install your local d
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
 | [Maji Love](https://github.com/MagiCircles/MajiLove/) | ```REPO='MajiLove'; PROJECT='majilove'``` |
 | [Revue Starlight](https://github.com/MagiCircles/RevueStarlight/) | ```REPO='RevueStarlight'; PROJECT='starlight'``` |
+| [Idol Story](https://github.com/db0company/IdolStory/) | ```REPO='IdolStory'; PROJECT='idolstory'```|
 
 3. Clone the repository
 
