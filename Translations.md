@@ -11,9 +11,9 @@ WIP script to generate all translations
 
 # Add a new language
 
-1. Find the language code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
+1. Find the language(s) code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
 
-2. Update `${PROJECT}_project/settings.py` to add the language, example:
+2. Update `${PROJECT}_project/settings.py` to add the language(s), example:
 
     ```python
     LANGUAGES = (
@@ -22,22 +22,23 @@ WIP script to generate all translations
     )
     ```
 
-3. Download the flag image from [this list](https://github.com/MagiCircles/MagiCircles/tree/80d4b61c8acec97f3e25c568e1602605871420e1/magi/static/img/language)
+3. Download the flag(s) image(s) from [this list](https://github.com/MagiCircles/MagiCircles/tree/80d4b61c8acec97f3e25c568e1602605871420e1/magi/static/img/language)
 
-4. Upload the flag image to the static repository + S3
-     In the static repository, the flag should be in `static/img/language/tr.png` (create the folder if it doesn't exist).
+4. Upload the flag(s) image(s) to the static repository + S3
+     In the static repository, the flag(s) should be in `static/img/language/tr.png` (create the folder if it doesn't exist).
 
-5. Create and commit an empty file for this language:
+5. Create and commit an empty file for the language(s):
 
     ```shell
-    NEWLANG='tr'
-    mkdir -p $PROJECT/locale/$NEWLANG/LC_MESSAGES/ && touch $PROJECT/locale/$NEWLANG/LC_MESSAGES/django.po
-    git add $PROJECT/locale/$NEWLANG/LC_MESSAGES/django.po
-    git commit -m "Add new language $NEWLANG"
+    NEWLANGS='tr' # for multiple languages: 'ru fr zh-hans de tr it id kr pt-br pl zh-hant ja es'
+    for lang in NEWLANGS; do mkdir -p $PROJECT/locale/$lang/LC_MESSAGES/ && touch $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
+    for lang in NEWLANGS; do git add $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
+    git commit -m "Add new language(s) $NEWLANGS"
     git push
     ```
 
-6. Link the file [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
+
+6. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
 
    ![](https://i.imgur.com/Aygu6se.png)
 
