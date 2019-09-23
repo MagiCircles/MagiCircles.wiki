@@ -25,7 +25,25 @@
     - [ ] `safari-pinned-tab.svg`
 - [ ] The following images are set up:
     - [ ] Banner for users birthdays (`birthday.png`)
-    - [ ] Talking character in the corner (``)
+    - [ ] Talking character in the corner (`CORNER_POPUP_IMAGE` and `CORNER_POPUP_IMAGE_OVERFLOW`)
+- [ ] Populate default staff configurations in `${PROJECT}/management/commands/populate_staffconfigurations_${PROJECT}.py`
+    ```
+    from django.core.management.base import BaseCommand
+    from magi.management.commands.populate_staffconfigurations import create
+    from magi import models as magi_models
+    
+    class Command(BaseCommand):
+        can_import_settings = True
+    
+        def handle(self, *args, **options):
+            # Set up defaults for existing configurations
+            magi_models.StaffConfiguration.objects.filter(key='about_image').update(value='about.png')
+            magi_models.StaffConfiguration.objects.filter(key='about_the_website', i_language='en').update(value="""
+    """)
+            magi_models.StaffConfiguration.objects.filter(key='about_us', i_language='en').update(value="""
+    """)
+    ```
+- [ ] Add the site to `raw.py` in MagiCircles repository
 
 # Deploying a website to an EC2 instance for the first time
 
