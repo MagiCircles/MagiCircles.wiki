@@ -2,6 +2,22 @@
 
 *← Previous: [[Migrate from MagiCircles1 to MagiCircles2]]*
 
+# Fitst time launch pre-requirements
+
+- [ ] Ensure that the following [[Website settings]] are properly set:
+    - [ ] `GITHUB_REPOSITORY`
+    - [ ] `SITE_URL`
+    - [ ] `SITE_STATIC_URL`
+    - [ ] `DISQUS_SHORTNAME` (create it [here](https://disqus.com/admin/create/))
+    - [ ] `GOOGLE_ANALYTICS` (create it [here](https://analytics.google.com/analytics/web/#/a59453399w210758754p202537448/admin/property/create))
+- [ ] Check that you don't have any polluting file in your static files folder
+- [ ] Generate your flaticons [here](https://realfavicongenerator.net/) and upload the following:
+    - [ ] `apple-touch-icon.png`
+    - [ ] `favicon-16x16.png`
+    - [ ] `favicon-32x32.png`
+    - [ ] `favicon.ico`
+    - [ ] `safari-pinned-tab.svg`
+
 # Deploying a website to an EC2 instance for the first time
 
 ℹ️ This guide assumes you're using EC2, RDS, SES, Cloudflare and TinyPNG. You may need to do things differently if you want a different setup.
