@@ -380,6 +380,9 @@
 
     If you have multiple websites on the same EC2 instance, the last line only needs to be here once for all the website.
 
+1. Update this page to change the details of the "Current setup" section below.
+
+1. Done!
 
 # Current setup
 
@@ -392,6 +395,7 @@
 | bandori.party | kasumi | t2.large | us-east-1d | 2 |
 | bandori.org | kasumi | t2.large | us-east-1d | 2 |
 | starlight.academy | ichie | t2.medium | us-east-1ab | 2 |
+| i.idol.st | ichie | t2.medium | us-east-1ab | 2 |
 | cinderella.pro | layla | t2.small | us-east-1b | 1 |
 | stardust.run | layla | t2.small | us-east-1b | 1 |
 | maji.love | layla | t2.small | us-east-1b | 2 |
@@ -410,6 +414,7 @@ All buckets are in US East (N. Virginia).
 | i.schoolido.lu | 32G |
 | i.stardust.run | 51M |
 | i.starlight.academy | 132M |
+| i.idol.st | 21M |
 
 ## DBS databases
 
@@ -423,5 +428,6 @@ All buckets are in US East (N. Virginia).
 | stardustrun        |     36M |
 | starlight          |      3M |
 | sukutomo           |      1M |
+| idolstory          |      1M |
 
 # → Next: [[Flaticon]]
