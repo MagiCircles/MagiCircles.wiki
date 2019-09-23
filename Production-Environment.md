@@ -10,6 +10,12 @@
     - [ ] `SITE_STATIC_URL`
     - [ ] `DISQUS_SHORTNAME` (create it [here](https://disqus.com/admin/create/))
     - [ ] `GOOGLE_ANALYTICS` (create it [here](https://analytics.google.com/analytics/web/#/a59453399w210758754p202537448/admin/property/create))
+- [ ] The following [[Website settings]] are not required, but highly recommended:
+    - [ ] `CORNER_POPUP_IMAGE`
+    - [ ] `DONATE_IMAGE`
+    - [ ] `DONATORS_STATUS_CHOICES`
+    - [ ] `ABOUT_PHOTO`
+    - [ ] `HASHTAGS`
 - [ ] Check that you don't have any polluting file in your static files folder
 - [ ] Generate your flaticons [here](https://realfavicongenerator.net/) and upload the following:
     - [ ] `apple-touch-icon.png`
@@ -17,6 +23,9 @@
     - [ ] `favicon-32x32.png`
     - [ ] `favicon.ico`
     - [ ] `safari-pinned-tab.svg`
+- [ ] The following images are set up:
+    - [ ] Banner for users birthdays (`birthday.png`)
+    - [ ] Talking character in the corner (``)
 
 # Deploying a website to an EC2 instance for the first time
 
