@@ -304,6 +304,14 @@
         ```
 
     1. Configure Cloudflare domain to point to the server IP.
+
+        Add a new record of type "A" with name `your.domain` and value the IP of the server.
+
+        Configure important settings on CloudFlare:
+
+            - Caching / Browser Cache Expiration / 1 year
+            - SSL/TLS / Edge Certificates / Always Use HTTPS / On
+
     1. Create a new S3 bucket with the name `i.your.domain` where `your.domain` is your domain name, such as `bandori.party`
 
         1. Unselect all options that block public access.
