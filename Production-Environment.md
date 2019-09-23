@@ -262,6 +262,25 @@
 
     1. Configure Cloudflare domain to point to the server IP.
     1. Create a new S3 bucket with the name `i.your.domain` where `your.domain` is your domain name, such as `bandori.party`
+
+        1. Unselect all options that block public access.
+        1. After creating the bucket, go to "Permissions" then "CORS configuration" and change to the following:
+
+            ```
+            <?xml version="1.0" encoding="UTF-8"?>
+            <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+            <CORSRule>
+                <AllowedOrigin>*</AllowedOrigin>
+                <AllowedMethod>GET</AllowedMethod>
+                <AllowedMethod>HEAD</AllowedMethod>
+                <AllowedMethod>POST</AllowedMethod>
+                <MaxAgeSeconds>3000</MaxAgeSeconds>
+                <ExposeHeader>Content-Length</ExposeHeader>
+                <AllowedHeader>Authorization</AllowedHeader>
+            </CORSRule>
+            </CORSConfiguration>
+            ```
+
     1. Generate the static files and upload them to the newly created S3 instance. This needs to be done on your local instance on your own computer. If you don't have one, follow [[Local setup]].
 
         ```shell
