@@ -284,10 +284,13 @@
     1. Generate the static files and upload them to the newly created S3 instance. This needs to be done on your local instance on your own computer. If you don't have one, follow [[Local setup]].
 
         ```shell
-        emacs ${PROJECT}/static/less/style.less # Follow instructions in file
+        emacs ${PROJECT}/static/less/style.less
+        # ↑ Follow instructions in file
         lessc ${PROJECT}/static/less/style.less ${PROJECT}/static/css/style.css
-        emacs ${PROJECT}/static/less/style.less # Undo previous changes
-        emacs ${PROJECT}_project/local_settings # add: STATIC_ROOT = 'collected'
+        emacs ${PROJECT}/static/less/style.less
+        # ↑ Undo previous changes
+        emacs ${PROJECT}_project/local_settings.py
+        # ↑ add: STATIC_ROOT = 'collected'
         python manage.py collectstatic
         find . -name '.DS_Store' -type f -delete # Delete files created by OS X
         ```
