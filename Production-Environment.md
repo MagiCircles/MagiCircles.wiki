@@ -2,7 +2,7 @@
 
 *← Previous: [[Migrate from MagiCircles1 to MagiCircles2]]*
 
-# Fitst time launch pre-requirements
+# First time launch pre-requirements
 
 - [ ] Ensure that the following [[Website settings]] are properly set:
     - [ ] `GITHUB_REPOSITORY`
@@ -43,7 +43,6 @@
             magi_models.StaffConfiguration.objects.filter(key='about_us', i_language='en').update(value="""
     """)
     ```
-- [ ] Add the site to `raw.py` in MagiCircles repository
 
 # Deploying a website to an EC2 instance for the first time
 
@@ -418,6 +417,13 @@
 1. Update this page to change the details of the "Current setup" section below.
 
 1. Done!
+
+# First time launch post-requirements
+
+- [ ] Add the site to `raw.py` in MagiCircles repository
+- [ ] Edit [the Patreon page](https://www.patreon.com/edit/about) to add the new site
+    - [ ] Add to [rewards](https://github.com/MagiCircles/Circles/wiki/Donators-rewards/_edit)
+    - [ ] Add to [milestones](https://github.com/MagiCircles/Circles/wiki/Donators-milestones/_edit)
 
 # Current setup
 
