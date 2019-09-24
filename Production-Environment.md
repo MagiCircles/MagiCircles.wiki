@@ -24,6 +24,7 @@
     - [ ] `favicon.ico`
     - [ ] `safari-pinned-tab.svg`
 - [ ] The following images are set up:
+    - [ ] `avatar.png`, `game.png`, `404.png`, `500.png`, `403.png`
     - [ ] Banner for users birthdays (`birthday.png`)
     - [ ] Talking character in the corner (`CORNER_POPUP_IMAGE` and `CORNER_POPUP_IMAGE_OVERFLOW`)
 - [ ] Populate default staff configurations in `${PROJECT}/management/commands/populate_staffconfigurations_${PROJECT}.py`
