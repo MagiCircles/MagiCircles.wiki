@@ -380,6 +380,16 @@
     sudo service uwsgi restart
     ```
 
+1. [Only if a site is moved to a different instance]
+
+    1. Configure Cloudflare domain to point to the new server IP.
+
+    1. Check that the traffic goes to the new instance:
+
+        ```
+        sudo tail -n 100 -f /var/log/uwsgi/app/${PROJECT}.log
+        ```
+
 1. Try to access your new website to see if everything worked!
 
 1. Set up cron jobs to:
