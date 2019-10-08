@@ -33,7 +33,7 @@ The templates for your pages must be in `${PROJECT}/templates/pages/` and called
 <div>{{ statistics_data }}</div>
 ```
 
-- You can also make form pages with `as_form` set to True.
+- You can also make form pages with `as_form` set to True. In that case, you don't need to create a template file.
 - You can make pages with a sidebar using `as_sidebar`. In that case, you also need to create `${PROJECT}/templates/include/{name}_sidebar.html`.
 - It can be an ajax page, set `ajax` to True.
 - Other options are available, check [[Single pages settings]].
