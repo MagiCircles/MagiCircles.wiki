@@ -70,7 +70,7 @@ You may want the same URL to be used with or without variables, or with or witho
 
 This is generally not recommended.
 
-You can set `boilerplate` to True in your page's settings in `ENABLED_PAGES`. In that case, the function in `view.py` will not take `context` as a parameter, and it's expected that your function takes care of calling render.
+You can set `boilerplate` to False in your page's settings in `ENABLED_PAGES`. In that case, the function in `view.py` will not take `context` as a parameter, and it's expected that your function takes care of calling render.
 
 `${PROJECT}/settings.py`:
 ```python
