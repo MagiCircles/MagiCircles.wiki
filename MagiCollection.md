@@ -12,6 +12,12 @@ class IdolCollection(MagiCollection):
 
 For each collection, you may also override the fields and methods. When overriding methods, it's recommended to call their `super`. Not doing so may cause unexpected behavior.
 
+It's recommended to make your "main" collections inherit from `MainItemCollection` (Examples: Idol, Card, Event, ...). It comes with a bunch of default configurations that make more sense.
+
+If a collection is mostly used as a "sub" collection (Examples: School is only for Idols, Attack is only for Card, ...), then you can make it inherit from `SubItemCollection`.
+
+All the specifications of `MainItemCollection` and `SubItemCollection` can be found in [[MagiCollection settings]].
+
 # ℹ︎ See also: [[MagiCollection settings]]
 
 # ↓ Content
