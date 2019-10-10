@@ -50,7 +50,6 @@
 | add_sentence | Localized sentence you can use for a button to the AddView | 'Add card' | |
 | edit_sentence | Localized sentence you can use for a button to the EditView | 'Edit card' | |
 
-
 - All collections provide the following tools (not meant to be overridden):
 
 | Name | Description | Parameters | Return value |
