@@ -4,7 +4,7 @@
 
 ![](http://i.imgur.com/exJJP53.png)
 
-You can add a side bar to your list view to allow users to search and filter through the items in the collection. To do so, you need to create a class in `forms.py` that inherits from `MagiFiltersForm`.
+You can add a side bar to your [[list view|MagiCollection settings in List view]] to allow users to search and filter through the items in the collection. To do so, you need to create a class in `forms.py` that inherits from `MagiFiltersForm`.
 
 While `MagiFiltersForm` is very similar to `MagiForm` (it inherits from it), it doesn't have any logic to "save" an item.
 
@@ -102,6 +102,8 @@ By default, 3 buttons can appear under the search button:
 - Clear: will clear the form to its default options
 
 You can change the buttons by overriding the `extra_buttons` method in the form.
+
+The URL to clear can be specified using `get_clear_url` in [[List view|MagiCollection settings in List view]].
 
 See details of the `extra_buttons` method in [[MagiFiltersForm settings]].
 
