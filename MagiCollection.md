@@ -27,7 +27,7 @@ For each collection, you may also override the fields and methods. When overridi
 
 When you're creating a collection, make sure you make full use of all the features MagiCircles has to offer using this simple checklist:
 
-- [ ] Inherits from [[MagiCollection]]
+- [ ] Inherits from [[MagiCollection]], MainItemCollection or SubItemCollection
 - [ ] Contains a queryset, translated `title` and `plural_title`
 - [ ] Have either an `icon` or an `image`, for aesthetics
 - [ ] If it's reportable, provide `report_edit_templates` and `report_delete_templates`
