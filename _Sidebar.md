@@ -71,6 +71,7 @@ V. **[[Advanced tutorials]]**
 - [[Enable and disable existing collections and pages]]
     - [[Disable activities]]
 - [[Translations]]
+- [[Page titles and descriptions]]
 - [[Roles and permissions]]
 - [[Allow your staff team to change configurations]]
 - [[Custom users preferences and settings]]
