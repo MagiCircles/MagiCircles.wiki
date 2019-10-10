@@ -2,6 +2,8 @@
 
 *← Previous: [[MagiForm settings]]*
 
+### Configure fields
+
 In your `MagiFiltersForm`, you may configure your fields using `MagiFilter` objects, which take the following named parameters:
 
 | Name | Description | Default | Example |
@@ -14,6 +16,36 @@ In your `MagiFiltersForm`, you may configure your fields using `MagiFilter` obje
 | selectors | same as selector but works with multiple values. | None (will use selector) | ['card__name', 'card__japanese_name'] |
 | to_queryset | function that takes form, queryset, request, value and returns a queryset. Optional, will filter automatically. `selector`, `selectors` and `multiple` are ignored when specified. | None (default behavior) | lambda form, queryset, request, value: queryset.filter(name__in=['a', 'b'] if value == 'a_or_b' else queryset) |
 | to_value | function that takes the value and transforms the value if needed. May receive a string or a list. | None (will not transform the value) | lambda value: value + 1 |
+
+### Extra buttons
+
+`extra_buttons` is expected to return an ordered dict containing:
+
+| Key | Description | Default |
+|-----|-------------|---------|
+| `icon` | The [[Flaticon]] | Required |
+| `verbose_name` | The text displayed when you put your mouse over the icon | Required |
+| `url` | What the button links to | Required |
+| `new_tab` | Should the link open in a new tab? | False |
+| `ajax_callback` | Which Javascript function to call when the button exists. It will be called when the page is loaded, and it's your job to add an event handler on click, for example. | None |
+| `attributes` | HTML attributes | {} |
+| `insert_in_sidebar` | Any extra HTML that needs to be inserted in the sidebar, before the button. Can be useful to include hidden data | None |
+
+### Presets
+
+`presets` needs to be specified as a dict in your filter form.
+
+The keys correspond to the name of the preset + the URL. It needs to be simple and easily human-readable.
+
+The values are dict with details of the preset:
+
+| Key | Description | Default |
+|-----|-------------|---------|
+| `fields` | dict of field name and value, as it would be set by a form filled by a user | Required |
+| `verbose_name` | Verbose name of the preset. Example: _('Rare') | Required |
+| `label` | Label of the preset. | `All {verbose_name} {collection_plural_title}` Example: "All rare cards" |
+| `icon` | [[Flaticon]] displayed next to the label | None |
+| `image` | Image displayed next to the label | None |
 
 # ℹ︎ See also: [[MagiFiltersForm]]
 # → Next: [[Single pages settings]]
