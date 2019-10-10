@@ -51,4 +51,4 @@ WIP script to generate all translations
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[Coding style]]
 
-# → Next: [[Allow your staff team to change configurations]]
+# → Next: [[Page titles and descriptions]]
