@@ -6,20 +6,41 @@ What AutoForm and MagiForm provide that differ from regular [Django forms](https
 
 - Will show the correct date picker for date fields
 - Will replace any empty string with None for better database consistency
-- Will use tinypng to optimize images and will use settings specified in models
 - Will use the provided choices for `c_` fields and save values in CSV (See [[Store comma separated values]])
 - Will use soft choices to show the correct widget (See [[Check choices at form level instead of model level]])
 - In add view, if the [[MagiCollection settings in Add view]] `unique_per_owner` is `True`, will first check that the unique item exists and if it does will redirect to the edit view
 - If `max_per_user`, `max_per_user_per_day`, `max_per_user_per_hour` or `max_per_user_per_minute` is provided in [[MagiCollection settings in Add view]], will throw an error when user try to add more
+- Set initial values from `GET` if the field is in 'allow_initial_in_get'
+- Make CSV values with choices use a CheckboxSelectMultiple widget (See [[Store comma separated values]])
+- Add fields for d_ dict choices (See [[Store dictionaries]])
+- Add an help text to fields that allow Markdown (See [[Store Markdown texts]])
+- Add buttons to add/edit sub items (See SubItemCollection in [[MagiCollection settings]])
+- Will use TinyPNG to optimize images in `tinypng_on_save` and will use settings specified in models
+- and more
 
 In Meta, you may provide the following settings:
 
 | Name | Description |
 |------|-------------|
-| `optional_fields` | Makes the given fields optional, regardless of db field |
-| `save_owner_on_creation` | Saves the field `owner` using the authenticated user |
+| `optional_fields` | Makes the list of fields optional, regardless of db field  |
+| `all_optional` | Makes all the fields optional, regardless of db field |
+| `required_fields` | Makes the list of fields required, regardless of db field |
 | `hidden_fields` | Transforms any field to use a hidden widget. The field will still be part of the form, but not visible to the user. |
 | `hidden_foreign_keys` | Transforms any foreign key to use hidden widget and will only check for validity with the queryset when the form is submitted, which helps optimize page loading by limiting queries |
+| `allow_initial_in_get` | Allows the initial value to be specified in `GET` |
+| `date_times` | A dictionary of times to set by default for date time fields. |
+| `d_save_falsy_values_for_key` | By default, if a value of a dict is falsy, it doesn't get saved in the dictionary. This can be overridden by specifying a dictionary of field name -> list of values for which a falsy value can be saved. |
+| `tinypng_on_save` | By default, images are not processed when the form is saved. See [[MagiModel images]]. In some cases, you may want to compress images as the form is saved, and only save the compressed version (the original version will be lost). This is a list of field name. This feature is generally not recommended. |
+
+In MagiForm, you may provide the following settings:
+
+| Name | Description | Default |
+|------|-------------|---------|
+| `beforeform` | Will be displayed before the form | None |
+| `form_title | Value of the `h1` at the top of the form | value of h1 title (see [[]]) then `page_title` |
+| `form_icon` | Icon to display near the `h1` at the top of the form | None |
+| `form_image` | Image to display near the `h1` at the top of the form | value of `h1_page_title_image` |
+| `action_url` | URL to go to when the form is submitted. Defaults to 
 
 When providing your own form, in addition to what [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/) already provide, you have access to:
 
@@ -32,6 +53,8 @@ When providing your own form, in addition to what [Django forms](https://docs.dj
 | `allow_next` | From init | When set to `True`, some hidden fields will be added to specify the redirection URL. The logic of redirection is not handled in the form, so if you're using MagiForm outside of the context of a MagiCollection, you'll need to perform the redirection yourself using `form.cleaned_data.get('next', None)` |
 | `is_creating` | Auto | Is the form being used to edit or create? When `is_creating` is `False` and the form is not a `MagiFiltersForm`, you may access `self.instance` |
 | `is_translate_form` | When using to_translate_form_class | Is the form an edit form to edit translations? |
+| `is_reported` | Auto | Has this edit form been opened in the context of a report? |
+| `sub_collections` | Auto | Details about the sub collections that depend on this main collection |
 
 The following methods are available:
 
