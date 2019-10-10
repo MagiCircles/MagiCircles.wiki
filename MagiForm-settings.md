@@ -23,13 +23,15 @@ In Meta, you may provide the following settings:
 
 When providing your own form, in addition to what [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/) already provide, you have access to:
 
-| Name | Description |
-|------|-------------|
-| `request` | the current (Django request)[https://docs.djangoproject.com/en/1.7/ref/request-response/] |
-| `collection` | the MagiCollection object you're adding/editing (may be `None` if used outside of the context of MagiCollection) |
-| `type` | see [[Item types]] |
-| `ajax` | Is the form loaded in an ajax page? |
-| `is_creating` | Is the form being used to edit or create? When `is_creating` is `False` and the form is not a `MagiFiltersForm`, you may access `self.instance` |
+| Name | Set | Description |
+|------|-----|-------------|
+| `request` | From init | The current (Django request)[https://docs.djangoproject.com/en/1.7/ref/request-response/] |
+| `collection` | From init | The MagiCollection object you're adding/editing (may be `None` if used outside of the context of MagiCollection) |
+| `form_type` | From init `type` | See [[Item types]] |
+| `ajax` | From init | Is the form loaded in an ajax page? |
+| `allow_next` | From init | When set to `True`, some hidden fields will be added to specify the redirection URL. The logic of redirection is not handled in the form, so if you're using MagiForm outside of the context of a MagiCollection, you'll need to perform the redirection yourself using `form.cleaned_data.get('next', None)` |
+| `is_creating` | Auto | Is the form being used to edit or create? When `is_creating` is `False` and the form is not a `MagiFiltersForm`, you may access `self.instance` |
+| `is_translate_form` | When using to_translate_form_class | Is the form an edit form to edit translations? |
 
 The following methods are available:
 
