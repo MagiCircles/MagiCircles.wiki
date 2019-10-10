@@ -4,7 +4,7 @@
 
 ![](http://i.imgur.com/CjYBkCO.png)
 
-- Add views contain the following settings (can be overriden):
+- Add views contain the following settings (can be overridden):
 
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
@@ -25,10 +25,13 @@
 
 See also: [[MagiCollection settings in All views]].
 
-- Add views contain the following methods (can be overriden):
+- Add views contain the following methods (can be overridden):
 
 | Name | Description | Parameters | Return value | Default |
 |------|-------------|------------|--------------|---------|
+| get_page_title | See [[Page titles and descriptions]] | type=None | Translated string | unicode of item |
+| get_h1_title | See [[Page titles and descriptions]] | request, context, type=None | list of dict, dict | See [[Page titles and descriptions]] |
+| check_type_permissions | Check if the current user has permissions to add this specific type of item (See [[Item types]]). Should raise `PermissionDenied` if needed. | request, context, type=None | None | None |
 | after_save | Function called after the form is saved. Not recommended, override `save` in your form instead. Can be specified per collection. | request, instance, type=None | instance | Just returns the instance |
 | before_save | Function called before the form is saved. Not recommended, override `save` in your form instead. Can be specified per collection. | request, instance, type=None | instance | Just returns the instance |
 | form_class | Form class to add an item. Doesn't have to be a method (see above). Can be specified in collection. | request, context | A form class | AutoForm |
