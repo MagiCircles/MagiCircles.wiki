@@ -91,6 +91,55 @@ class CardFilterForm(MagiFiltersForm):
         fields = ('member_id', 'member_band')
 ```
 
+### Buttons below search button
+
+![Buttons below search button](https://i.imgur.com/D2MeLew.png)
+
+By default, 3 buttons can appear under the search button:
+
+- Random: will redirect to a random item that matches the search
+- Suggestions: will display a list of suggestions (see [presets](#presets-or-suggestions))
+- Clear: will clear the form to its default options
+
+You can change the buttons by overriding the `extra_buttons` method in the form.
+
+See details of the `extra_buttons` method in [[MagiFiltersForm settings]].
+
+### Presets (or "Suggestions")
+
+A list of suggestions of search can be displayed for users who may not be confident using the filters manually:
+
+![Example of suggestions](https://i.imgur.com/3HRuWhk.png)
+
+These are also very useful for SEO purpose, so it's recommended to set up a few for the main collections.
+
+`presetsFromChoices` can be used to create presets based on [[i_ choices|Save choices values as integer rather than strings]].
+
+`presetsFromCharacters` can be used to create preset based on what's in [[FAVORITE_CHARACTERS|Website settings]].
+
+Example:
+
+```python
+class CardFilterForm(MagiFiltersForm):
+    ...
+    presets = OrderedDict(
+        presetsFromChoices(models.Card, 'rarity')
+        + presetsFromCharacters('idol')
+        + [
+            ('event-cards', {
+                'verbose_name': _('Event'),
+                'fields': {
+                    'is_event': True,
+                    'is_promo': False,
+                },
+                'icon': 'event',
+            }),
+        ]
+    )
+```
+
+You can find all the details of what can be configured in a preset in [[MagiFiltersForm settings]].
+
 ### Merge fields
 
 It's possible to merge multiple choice filters into one, when it makes sense.
