@@ -57,6 +57,9 @@ See also: [[MagiCollection settings in All views]].
 
 | Name | Description | Parameters | Return value | Default |
 |------|-------------|------------|--------------|---------|
+| get_page_title | See [[Page titles and descriptions]] | | Translated string | `{plural_title} list` Ex: "Cards list" |
+| get_h1_title | See [[Page titles and descriptions]] | request, context, view=None, preset=None | list of dict,  dict | See [[Page titles and descriptions]] |
+| get_clear_url | URL to go to when button to clear is clicked (See [[MagiFiltersForm]]) | request | string | Value of `get_list_url` with `view` set |
 | buttons_per_item | Used to display buttons below item. Any new dictionary within the returned dictionary of buttons must contain the following keys: show, has_permissions, title, url, classes and may contain icon, image, url, open_in_new_window, ajax_url, ajax_title. Can be specified in collection. | request, context, item | Dictionary of dictionary | Method from collection will be called |
 | table_fields_headers | When `display_style` is `table`, provide a list of headers at the top of the table. | fields, view=None | List of pairs (name, verbose_name) | Will get them from the models verbose_names and make them from the field name otherwise (overall_max -> Overall max) |
 | table_fields_headers_sections | When `display_style` is `table`, allows to use colspans in table headers and have 2 layers of headers if needed | view=None | List of tuple (name, verbose_name, colspan) | [] |
