@@ -40,6 +40,14 @@ See also: [[MagiCollection settings in All views]].
 
 See also: [[MagiCollection methods in All views|MagiCollection settings in All views]].
 
+- Add views provide the following methods (not meant to be overridden):
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| has_type_permissions | Calls `check_type_permissions`, catches exceptions and returns True or False | request, context | True or False |
+
+See also: [[MagiCollection methods in All views|MagiCollection settings in All views]].
+
 # ℹ︎ See also: [[Views]]
 
 # → Next: [[MagiCollection settings in Edit view]]
