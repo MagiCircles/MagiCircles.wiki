@@ -36,11 +36,16 @@ In MagiForm, you may provide the following settings:
 
 | Name | Description | Default |
 |------|-------------|---------|
+| `form_title` | Value of the `h1` at the top of the form | value of h1 title (see [[Page titles and descriptions]]) |
+| `form_icon` | Icon to display near the `h1` at the top of the form (see [[Page titles and descriptions]]) | None |
+| `form_image` | Image to display near the `h1` at the top of the form (see [[Page titles and descriptions]]) | value of `h1_page_title_image` |
+| `action_url` | URL to go to when the form is submitted. | Current page |
+| `beforefields` | Will be displayed before the form fields | None |
+| `afterfields` | Will be displayed after the form fields | None |
 | `beforeform` | Will be displayed before the form | None |
-| `form_title | Value of the `h1` at the top of the form | value of h1 title (see [[]]) then `page_title` |
-| `form_icon` | Icon to display near the `h1` at the top of the form | None |
-| `form_image` | Image to display near the `h1` at the top of the form | value of `h1_page_title_image` |
-| `action_url` | URL to go to when the form is submitted. Defaults to 
+| `afterform` | Will be displayed after the form | None |
+| `otherbuttons` | Will be displayed next to the button to submit | None |
+| `submit_title` | String on the button to submit | Apply changes |
 
 When providing your own form, in addition to what [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/) already provide, you have access to:
 
