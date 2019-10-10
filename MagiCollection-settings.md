@@ -2,6 +2,12 @@
 
 *← Previous: [[Website settings]]*
 
+# ℹ︎ See also: [[MagiCollection]]
+
+See details of MainItemCollection and SubItemCollection at the end of this page.
+
+## MagiCollection
+
 - Required settings:
 
 | Key | Value | Default | Example |
@@ -69,6 +75,31 @@
 | form_class | Form class to add / edit an item. Doesn't have to be a method (see above). Can be overridden per view. | request, context | A form class | AutoForm |
 | get_queryset | Queryset used to retrieve the item(s). Can be overridden per view. | queryset, parameters, request | Django queryset | The queryset given as parameters |
 | to_fields | See ⎡[[MagiFields]]⎦ |
+
+## MainItemCollection
+
+- Not blockable or reportable
+- HTML is allowed in Markdown (because only staff members can edit it)
+- Staff status + 'manage_main_items' permission required to add/edit
+- Delete is allowed
+
+## SubItemCollection
+
+- All of MainItemCollection specifications
+- The list view is visible to all users, but only in the navbar for translators and database maintainers.
+- The item view doesn't have comments.
+- The add/edit view are only for translators and database maintainers.
+- The form to edit the main item has direct links to add/edit sub items.
+
+The following settings are only specific to SubItemCollection:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| main_collection | Name of the main collection | Required (or main_collections) | `card` |
+| main_collections | List of collection names | Required (or main_collection) | `['card', 'idol']` |
+| main_fk | In the model class of the collection, what's the name of the foreign key that links to the main item? | value of main_collection | `main_card` |
+| main_many2many | Is the relationship with the main item through a many to many? | False | |
+| main_related | If the relationship with the main item is through a many to many, what's the related name? | value of `plural_name` | `singers` |
 
 # ↓ Content
 
