@@ -90,6 +90,8 @@ In both cases, `reverse_related` is a list of dictionaries. Each dictionary can 
 | `max_per_line` | 5 | (Only with mini gallery or list of links) How many items are displayed in the preview. `None` will show all items, which is generally not recommended. | |
 | `allow_ajax_per_item` | True | (Only with mini gallery or list of links) Open an item's detail within a modal, or in a new tab? | |
 | `allow_ajax_for_more` | True | Open the link to see all within a modal, or in a new tab? | |
+| `to_preset` | None | Link to a preset to see all (See "Suggestions" in [[MagiFiltersForm]]) | '4-stars' |
+| `show_first` | False | Should the fields show up closer to the beginning of the fields or the end? | |
 
 ### Show a mini gallery or a list of links
 
