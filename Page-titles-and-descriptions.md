@@ -40,6 +40,15 @@ By default, the title prefixes correspond to which list the link is in the navba
 
 ![](https://i.imgur.com/QJaY0X5.png)
 
+# Make the title bigger or smaller
+
+Set `show_title` to True to get a big, centered title.
+Set `show_title` to False to get a small title at the top, after the prefixes.
+
+`show_title` can be changed in your [[Views]] settings, per view. For [[Single pages]], it's one of the keys when you configure your page.
+
+It's also possible to hide the title completely by setting `show_small_title` to False. This is not recommended, as search engine look for titles on the page for SEO.
+
 # Customize
 
 Of course, it's possible to customize the titles and prefixes for both [[Views]] and [[Single pages]].
