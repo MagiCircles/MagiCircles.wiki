@@ -434,6 +434,29 @@
     - [ ] Add to [rewards](https://github.com/MagiCircles/Circles/wiki/Donators-rewards/_edit)
     - [ ] Add to [milestones](https://github.com/MagiCircles/Circles/wiki/Donators-milestones/_edit)
 
+# Useful commands
+
+```shell
+# Updating a site
+pip install -r requirements.txt --upgrade
+git pull
+
+# Update static files version
+emacs ${PROJECT}_project/local_settings.py
+
+# Reload a site after updating
+sudo service uwsgi reload
+
+# Check incoming requests log (uwsgi level)
+sudo tail -n 100 -f /var/log/uwsgi/app/${PROJECT}.log
+
+# Check incoming requests log (nginx level)
+sudo tail -f /var/log/nginx/access.log
+
+# Check asynchronous log
+tail -n 2000 -f async_cronjob.log | \grep Info
+```
+
 # Current setup
 
 ## EC2 instances
