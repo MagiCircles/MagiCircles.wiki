@@ -6,8 +6,10 @@
 
 If you use [[MagiModel]] (or `BaseModel`), you can compress images 2 ways:
 
-- Asynchronously and by keeping the original image: See [[MagiModel images]]
-- On upload, and the original image is lost: See [[Transform images before saving them]]
+- **Asynchronously and by keeping the original image** (recommended):
+    - ↳ See [[MagiModel images]]
+- **On upload, and the original image is lost**:
+    - ↳ See [[Transform images before saving them]]
 
 In both cases, you can specify some compression settings in your model with the variable `tinypng_settings`.
 
