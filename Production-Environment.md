@@ -409,9 +409,8 @@
 
     * * * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py async_db_updates >> /home/ubuntu/RepoName/async_cronjob.log 2>&1
    0 */2 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py cron_notifications >> /home/ubuntu/RepoName/cronjob.log 2>&1
-   0 0 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py latlong >> /home/ubuntu/RepoName/latlong_cronjob.log 2>&1
    0 0 * * * /home/ubuntu/RepoName/env/bin/python /home/ubuntu/RepoName/manage.py generate_settings >> /home/ubuntu/RepoName/settings_cronjob.log 2>&1
-    0 0 1 * * rm /home/ubuntu/RepoName/cronjob.log /home/ubuntu/RepoName/async_cronjob.log /home/ubuntu/RepoName/latlong_cronjob.log /home/ubuntu/RepoName/settings_cronjob.log
+    0 0 1 * * rm /home/ubuntu/RepoName/cronjob.log /home/ubuntu/RepoName/async_cronjob.log /home/ubuntu/RepoName/settings_cronjob.log
 
     # All sites
 
