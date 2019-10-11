@@ -95,7 +95,14 @@ print card.http_art_original_url
 Examples:
 
 - [Original image](https://i.bandori.party/u/items/3k4wTVHappy-Gem-medium-musPsY.png) - [Compressed image](https://i.bandori.party/u/items/20Happy-Gem-medium-mUtj4o.png)
+
+![](https://i.bandori.party/u/items/3k4wTVHappy-Gem-medium-musPsY.png)
+![](https://i.bandori.party/u/items/20Happy-Gem-medium-mUtj4o.png)
+
 - [Original image](https://i.bandori.party/u/c/art/501Kasumi-Toyama-Pure-Go-Ahead-ZyYtxU.png) - [Compressed + resized version](https://i.bandori.party/u/c/art/501Kasumi-Toyama-Pure-Go-Ahead-T93cfm.png)
+
+![](https://i.bandori.party/u/c/art/501Kasumi-Toyama-Pure-Go-Ahead-ZyYtxU.png)
+![](https://i.bandori.party/u/c/art/501Kasumi-Toyama-Pure-Go-Ahead-T93cfm.png)
 
 ### Thumbnails
 
@@ -118,6 +125,9 @@ Example:
 
 - [Original image](https://i.bandori.party/u/c/art/501Kasumi-Toyama-Pure-Go-Ahead-ZyYtxU.png) - [Compressed thumbnail](https://i.bandori.party/u/c/art/tthumb/501Kasumi-Toyama-Pure-Go-Ahead-6T1aCt.png)
 
+![](https://i.bandori.party/u/c/art/501Kasumi-Toyama-Pure-Go-Ahead-ZyYtxU.png)
+![](https://i.bandori.party/u/c/art/tthumb/501Kasumi-Toyama-Pure-Go-Ahead-6T1aCt.png)
+
 #### Non-compressed thumbnails
 
 This is recommended for user generated content, specifically collectibles, because users may upload very large images which can cost us + users a lot to lot in bandwidth when usually a simple thumbnail would be enough.
@@ -136,6 +146,9 @@ class EventParticipation(MagiModel):
 Example:
 
 - [Original image](https://i.bandori.party/u/event_screenshot/fgXrfXEvento-partecipato-6POaxI.PNG) - [Non-compressed thumbnail](https://i.bandori.party/u/event_screenshot/thumb/17585Searching-for-Stars-5eqt4H.PNG)
+
+![](https://i.bandori.party/u/event_screenshot/fgXrfXEvento-partecipato-6POaxI.PNG)
+![](https://i.bandori.party/u/event_screenshot/thumb/17585Searching-for-Stars-5eqt4H.PNG)
 
 #### For both compressed and non-compressed thumbnails
 
