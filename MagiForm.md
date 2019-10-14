@@ -33,7 +33,7 @@ class CardForm(AutoForm):
         model = models.Card
 ```
 
-#### Hide some fields by default
+#### Hide portions of the form by default
 
 If you have a lot of fields, including some that rarely get changed or are changed automatically by some API and rarely by users, you may want to hide them by default, and show a button to show them.
 
@@ -49,6 +49,8 @@ class CardForm(AutoForm):
     ...
     show_more = FormShowMore(cutoff='image', including_cutoff=False, until='role')
 ```
+
+It's possible to hide multiple portions by providing a list of `FormShowMore` in the `show_more` variable.
 
 All settings available documented in [[MagiForm settings]].
 
