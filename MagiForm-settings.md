@@ -18,6 +18,8 @@ What AutoForm and MagiForm provide that differ from regular [Django forms](https
 - Will use TinyPNG to optimize images in `tinypng_on_save` and will use settings specified in models
 - and more
 
+### Settings in Meta
+
 In Meta, you may provide the following settings:
 
 | Name | Description |
@@ -31,6 +33,8 @@ In Meta, you may provide the following settings:
 | `date_times` | A dictionary of times to set by default for date time fields. |
 | `d_save_falsy_values_for_key` | By default, if a value of a dict is falsy, it doesn't get saved in the dictionary. This can be overridden by specifying a dictionary of field name -> list of values for which a falsy value can be saved. |
 | `tinypng_on_save` | By default, images are not processed when the form is saved. See [[MagiModel images]]. In some cases, you may want to compress images as the form is saved, and only save the compressed version (the original version will be lost). This is a list of field name. This feature is generally not recommended. |
+
+### Settings in MagiForm
 
 In MagiForm, you may provide the following settings:
 
@@ -46,6 +50,23 @@ In MagiForm, you may provide the following settings:
 | `afterform` | Will be displayed after the form | None |
 | `otherbuttons` | Will be displayed next to the button to submit | None |
 | `submit_title` | String on the button to submit | Apply changes |
+
+### FormShowMore
+
+When setting `show_more` in your form, you can instantiate a `FormShowMore` with the following settings:
+
+| Name | Description | Default |
+|------|-------------|---------|
+| `cutoff` | Name of the first field in the portion of the form that will get hidden | Required |
+| `including_cutoff` | Should the cutoff field be hidden as well? | False |
+| `until` | Name of the field at the end of the portion of the form that will get hidden (never included) | Hide all remaining fields |
+| `message_more` | Message displayed in the button to show the hidden fields | "More" |
+| `message_less` | Message displayed in the button to hide again the fields that were shown | "Less" |
+| `check_values` | By default, if any of the field in the portion contains a value, the portion will be shown (button to hide still available). Set to False to hide anyway. | True |
+
+*Note: an `including_until` variable exists but it doesn't work at the moment. Pull requests to fix this bug welcome.*
+
+### Available utils
 
 When providing your own form, in addition to what [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/) already provide, you have access to:
 
