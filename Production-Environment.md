@@ -44,6 +44,23 @@
             magi_models.StaffConfiguration.objects.filter(key='about_us', i_language='en').update(value="""
     """)
     ```
+- [ ] Set up `contact@` email address:
+    - [ ] Go to [Gandi domains](https://admin.gandi.net/) and add a forwarding address to all the managers + users who do "support"
+    - [ ] Go to [SES](https://console.aws.amazon.com/ses/home?region=us-east-1#verified-senders-email:) and verify the email address
+    - [ ] Edit `${PROJECT}_project/settings.py` to set the `AWS_SES_RETURN_PATH`
+    - [ ] Edit `${PROJECT}/settings.py` to set the `CONTACT_EMAIL`
+    - [ ] All managers + users who do support should set up their Gmail to send from the contact address:
+        - [ ] In the top right, click ⚙️ and then Settings.
+        - [ ] Click the Accounts and import tab.
+        - [ ] In the "Send mail as" section, click Add another email address.
+        - [ ] In `Name` set `{username} from {site} staff` (example: `db0 from Bandori Party staff`) 
+        - [ ] In address put `contact@{domain}` (example: `contact@bandori.party`)
+        - [ ] Check "Treat as an alias"
+        - [ ] For SMTP Server, put `smtp.gmail.com`
+        - [ ] For Username, your full Gmail address including @gmail.com
+        - [ ] For password, provide an App Password generated in Google Accounts from [here](https://security.google.com/settings/security/apppasswords) (for app select "Other (custom name)")
+        - [ ] Leave Secured connection using TLS selected as is.
+    - [ ] Make sure to test that everyone receives the email and can set from the email
 
 # Deploying a website to an EC2 instance for the first time
 
