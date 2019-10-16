@@ -227,6 +227,7 @@
     AWS_SES_REGION_ENDPOINT = 'email.aws_region.amazonaws.com'
 
     TINYPNG_API_KEY = 'tinpng_key'
+    GITHUB_API_KEY = 'github_key'
 
     DATABASES = {
         'default': {
@@ -276,6 +277,7 @@
     - `aws_key` and `aws_secret` with your AWS key and secret
     - `aws_region` with the AWS region you use (example: `us-east-1`)
     - `tinpng_key` with your TinyPNG developer key
+    - `github_key` with a GitHub token (can be retrieved [here](https://github.com/settings/tokens))
     - `shortname` with the short name of the project (example: `bang`)
     - `db_username` with the database username you configured on RDS
     - `db_password` with your database password
