@@ -56,6 +56,7 @@ IV. **[[Utils]]**
     - [[Transform images before saving them]]
     - [[Check choices at form level instead of model level]]
     - [[Use an internal cache for foreign keys in models]]
+    - [[Customize views with MagiModel properties]]
 - [[Python utils]]
     - [[Access MagiCollections]]
     - [[Optimize images with TinyPNG]]
