@@ -26,6 +26,7 @@ The following settings can be specified:
 |-----|-------|---------|---------|
 | comments_enabled | Should a comment section appear at the end of the page? Not available when `as_form` is True. | False | |
 | show_title | Should a large title be shown at the top of the page? (by default a small title is shown at the top of the page) | False | |
+| show_small_title | Should a title be shown at the top of the page at all? It's not recommended to hide it. | True | |
 | template | Name of the HTML template of the page, in `${PROJECT}/templates/pages/`. Not available when `as_form` is True. | name of the page | 'about' | as_form | Use form base template | False | |
 | as_sidebar | Use sidebar base template | False | |
 | share_image | Image used in share | None | 'screenshots/cards.png' |
