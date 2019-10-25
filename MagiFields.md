@@ -88,6 +88,7 @@ In both cases, `reverse_related` is a list of dictionaries. Each dictionary can 
 | `plural_verbose_name` | `verbose_name` value | (Only with total shown) Used in the sentence to say the total. If it contains `{total}`, it will be used as the full sentence, otherwise, it will be concatenated to the total. Can be callable | `_('A total of {total} cards')` or `_('Cards')` |
 | `filter_field_name` | item collection name | Will be used in the URL to see all the items. Example: `/users/?favorite_character=5` | `favorite_character` |
 | `max_per_line` | 5 | (Only with mini gallery or list of links) How many items are displayed in the preview. `None` will show all items, which is generally not recommended. | |
+| `show_per_line` | 5 | (Only with mini gallery) Used when max_per_line is set to `None`. How many items are displayed per line. | |
 | `allow_ajax_per_item` | True | (Only with mini gallery or list of links) Open an item's detail within a modal, or in a new tab? | |
 | `allow_ajax_for_more` | True | Open the link to see all within a modal, or in a new tab? | |
 | `to_preset` | None | Link to a preset to see all (See "Suggestions" in [[MagiFiltersForm]]). Can be a callable that takes the item as a parameter. | '4-stars' |
