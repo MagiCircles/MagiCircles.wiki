@@ -92,6 +92,7 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
     ```javascript
     // *****************************************
     // Name of the section
+
     some_code()
 
     // Smaller section
