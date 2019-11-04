@@ -199,6 +199,18 @@ def __unicode__(self):
 
 ### Optimize queries
 
+##### Add db indexes
+
+Checklist:
+
+- [ ] Default ordering for each collection
+- [ ] `fields_prefetched_together`, `fields_preselected`, `fields_prefetched`
+- [ ] Presets
+
+Don't add indexes to item and owner under collectibles.
+
+##### N+1
+
 A common problem in programming is the N+1 problem.
 
 Let's say you retrieve the list of cards:
