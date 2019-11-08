@@ -229,6 +229,12 @@
     TINYPNG_API_KEY = 'tinpng_key'
     GITHUB_API_KEY = 'github_key'
 
+    TWITTER_API_KEY = 'twitter_api_key'
+    TWITTER_API_SECRET = 'twitter_api_secret'
+
+    RECAPTCHA_PRIVATE_KEY = 'recaptcha_private_key'
+    RECAPTCHA_PUBLIC_KEY = 'recaptcha_public_key'
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -278,6 +284,10 @@
     - `aws_region` with the AWS region you use (example: `us-east-1`)
     - `tinpng_key` with your TinyPNG developer key
     - `github_key` with a GitHub token (can be retrieved [here](https://github.com/settings/tokens))
+    - 'twitter_api_key' with a Twitter API key (A Twitter developer account is required, see [here](https://developer.twitter.com/en/apps))
+    - twitter_api_secret' (A Twitter developer account is required, see [here](https://developer.twitter.com/en/apps))
+    - 'recaptcha_private_key' (can be retrieved [here](https://www.google.com/recaptcha/admin/create))
+    - 'recaptcha_public_key' (can be retrieved [here](https://www.google.com/recaptcha/admin/create))
     - `shortname` with the short name of the project (example: `bang`)
     - `db_username` with the database username you configured on RDS
     - `db_password` with your database password
