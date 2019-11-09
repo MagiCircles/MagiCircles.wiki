@@ -127,6 +127,8 @@ You will need to follow these steps only the first time you install your local d
 
     After your user has been created, you may change it to super administrator by doing so:
 
+    Replace `YOURUSERNAME` with the username you used when signing up.
+
     ```shell
     python manage.py shell
     ```
