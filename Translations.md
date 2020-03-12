@@ -22,6 +22,8 @@ WIP script to generate all translations
     )
     ```
 
+3. Check that the short code is the same for [Google Translate](https://translate.google.com/) by changing the source to the right language and looking at the URL value of `sl`. If it's different, update the function `googleTranslateFixLanguage` in `magi/utils.py`.
+
 3. Download the flag(s) image(s) from [this list](https://github.com/MagiCircles/MagiCircles/tree/80d4b61c8acec97f3e25c568e1602605871420e1/magi/static/img/language)
 
 4. Upload the flag(s) image(s) to the static repository + S3
