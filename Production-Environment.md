@@ -497,11 +497,12 @@ tail -n 2000 -f async_cronjob.log | \grep Info
 | bandori.party | kasumi | t2.large | us-east-1d | 2 |
 | bandori.org | kasumi | t2.large | us-east-1d | 2 |
 | starlight.academy | ichie | t2.medium | us-east-1ab | 2 |
-| i.idol.st | ichie | t2.medium | us-east-1ab | 2 |
+| idol.st | ichie | t2.medium | us-east-1ab | 2 |
 | cinderella.pro | layla | t2.small | us-east-1b | 1 |
 | stardust.run | layla | t2.small | us-east-1b | 1 |
 | maji.love | layla | t2.small | us-east-1b | 2 |
 | shiny.schoolido.lu | layla | t2.small | us-east-1b | 2 |
+| ac.db0.company | layla | t2.small | us-east-1b | 2 |
 
 ## S3 buckets
 
@@ -510,26 +511,28 @@ All buckets are in US East (N. Virginia).
 | Domain | Storage used |
 |--------|--------------|
 | i-frgl.db0.company | 700M |
-| i.bandori.party | 32G |
-| i.cinderella.pro | 3.4G |
+| i.bandori.party | 69.3G |
+| i.cinderella.pro | 3.6G |
 | i.maji.love | 25M |
 | i.schoolido.lu | 32G |
 | i.stardust.run | 51M |
-| i.starlight.academy | 132M |
-| i.idol.st | 21M |
+| i.starlight.academy | 3.3G |
+| i.idol.st | 12.7G |
+| i-ac.db0.company | 53M |
 
 ## DBS databases
 
 | DB name            | DB Size |
 |--------------------|---------|
-| bang               |      1G |
-| cpro               |    150M |
+| ac                 |      1M |
+| bang               |    1.3G |
+| cpro               |    260M |
 | frgl               |     10M |
-| majilove           |      1M |
+| idolstory          |     87M |
+| majilove           |      3M |
 | schoolidolapi      |    4.3G |
-| stardustrun        |     36M |
-| starlight          |      3M |
+| stardustrun        |    110M |
+| starlight          |     41M |
 | sukutomo           |      1M |
-| idolstory          |      1M |
 
 # → Next: [[Flaticon]]
