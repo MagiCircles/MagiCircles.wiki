@@ -35,18 +35,19 @@ You will need to follow these steps only the first time you install your local d
 
 | Project | Commands |
 |---------|----------|  
-| [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | ```REPO=SchoolIdolTomodachi; PROJECT=sukutomo``` |
-| [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```REPO=CinderellaProducers; PROJECT=cpro``` |
-| [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```REPO=BanGDream; PROJECT=bang``` |
-| [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```REPO=StardustRun; PROJECT=stardustrun``` |
-| [Maji Love](https://github.com/MagiCircles/MajiLove/) | ```REPO='MajiLove'; PROJECT='majilove'``` |
-| [Revue Starlight](https://github.com/MagiCircles/RevueStarlight/) | ```REPO='RevueStarlight'; PROJECT='starlight'``` |
-| [Idol Story](https://github.com/db0company/IdolStory/) | ```REPO='IdolStory'; PROJECT='idolstory'``` Please note that Idol Story is currently not public and requires permissions. |
+| [New version of School Idol Tomodachi](https://github.com/MagiCircles/SchoolIdolTomodachi/) | ```ORG='MagiCircles'; REPO=SchoolIdolTomodachi; PROJECT=sukutomo``` |
+| [Cinderella Producers](https://github.com/MagiCircles/CinderellaProducers/) | ```ORG='MagiCircles'; REPO=CinderellaProducers; PROJECT=cpro``` |
+| [Bandori Party](https://github.com/MagiCircles/BanGDream/) | ```ORG='MagiCircles'; REPO=BanGDream; PROJECT=bang``` |
+| [Stardust Run](https://github.com/MagiCircles/StardustRun/) | ```ORG='MagiCircles'; REPO=StardustRun; PROJECT=stardustrun``` |
+| [Maji Love](https://github.com/MagiCircles/MajiLove/) | ```ORG='MagiCircles'; REPO='MajiLove'; PROJECT='majilove'``` |
+| [Revue Starlight](https://github.com/MagiCircles/RevueStarlight/) | ```ORG='MagiCircles'; REPO='RevueStarlight'; PROJECT='starlight'``` |
+| [Idol Story](https://github.com/db0company/IdolStory/) | ```ORG='db0company'; REPO='IdolStory'; PROJECT='idolstory'``` Please note that Idol Story is currently not public and requires permissions. |
+| [AC](https://github.com/db0company/ac/) | ```ORG='db0company'; REPO='ac'; PROJECT='ac'``` |
 
 3. Clone the repository
 
     ```shell
-    git clone https://github.com/MagiCircles/$REPO.git
+    git clone https://github.com/$ORG/$REPO.git
     cd $REPO
     ```
 
@@ -78,7 +79,7 @@ You will need to follow these steps only the first time you install your local d
       workon env
       ```
 
-5. Install packages (including [MagiCircles](https://github.com/SchoolIdolTomodachi/MagiCircles))
+5. Install packages (including [MagiCircles](https://github.com/MagiCircles/MagiCircles))
 
     ```shell
     pip install --upgrade setuptools
@@ -95,7 +96,7 @@ You will need to follow these steps only the first time you install your local d
 7. Get the static files
 
     ```shell
-    git clone https://github.com/MagiCircles/$REPO-Static.git
+    git clone https://github.com/$ORG/$REPO-Static.git
     mv $REPO-Static $PROJECT/static
     ```
 
