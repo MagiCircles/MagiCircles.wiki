@@ -316,10 +316,6 @@
 
     1. Create the database:
 
-        ```shell
-        mysql -h something.abcdfefhr.us-east-1.rds.amazonaws.com -u root -p
-        ```
-
         Replace `shortname` with the short name of the project (example: `bang`):
 
         ```sql
@@ -330,6 +326,19 @@
 
         ```shell
         pm migrate
+        ```
+
+    1. Add an index on users page default ordering:
+
+        ```shell
+        mysql -h something.abcdfefhr.us-east-1.rds.amazonaws.com -u root -p
+        ```
+
+        Replace `shortname` with the short name of the project (example: `bang`):
+
+        ```sql
+        USE shortname;
+        CREATE INDEX manual_auth_user_date_joined ON auth_user (date_joined);
         ```
 
     1. Configure Cloudflare domain to point to the server IP.
