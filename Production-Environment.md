@@ -200,6 +200,7 @@
 
     ```python
     STATIC_FILES_VERSION = '0'
+    CONN_MAX_AGE = 100
 
     import os
     BASE_DIR = os.path.dirname(os.path.dirname(__file__))
