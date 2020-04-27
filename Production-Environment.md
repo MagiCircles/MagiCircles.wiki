@@ -502,13 +502,13 @@ tail -n 2000 -f async_cronjob.log | \grep Info
 
 | Domain | Server code name | Size | Region | MagiCircles version |
 |---------|------------------|------|--------|---------------------|
-| schoolido.lu | honoka | t2.large | us-east-1b | N/A |
-| frgl.db0.company | honoka | t2.large | us-east-1b | 0 |
 | bandori.party | kasumi | t2.large | us-east-1d | 2 |
 | bandori.org | kasumi | t2.large | us-east-1d | 2 |
 | starlight.academy | ichie | t2.medium | us-east-1ab | 2 |
 | idol.st | ichie | t2.medium | us-east-1ab | 2 |
 | cinderella.pro | layla | t2.small | us-east-1b | 1 |
+| schoolido.lu | layla | t2.small | us-east-1b | N/A |
+| frgl.db0.company | layla | t2.small | us-east-1b | 0 |
 | stardust.run | layla | t2.small | us-east-1b | 1 |
 | maji.love | layla | t2.small | us-east-1b | 2 |
 | shiny.schoolido.lu | layla | t2.small | us-east-1b | 2 |
