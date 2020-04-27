@@ -546,3 +546,129 @@ All buckets are in US East (N. Virginia).
 | sukutomo           |      1M |
 
 # → Next: [[Flaticon]]
+
+# Appendix
+
+### Sukutomo production
+
+```shell
+screen -S schoolidolu
+alias pm='python manage.py'
+git clone https://github.com/MagiCircles/SchoolIdolAPI.git
+cd SchoolIdolAPI
+virtualenv env
+source env/bin/activate
+pip install pip==9.0.1
+pip install -r requirements.txt
+sudo emacs /etc/nginx/sites-enabled/default
+```
+
+```nginx
+server {
+        listen 80;
+        server_name schoolido.lu www.schoolido.lu;
+        client_max_body_size 500M;
+        root /dev/null;
+        location /favicon.ico {
+                alias /home/ubuntu/SchoolIdolAPI/web/static/favicon.ico;
+        }
+
+        location /robots.txt {
+                alias /home/ubuntu/SchoolIdolAPI/web/static/robots.txt;
+        }
+
+        location /contest/ {
+                if ($http_user_agent = "") { return 403; }
+                if ($http_user_agent = "python-requests") { return 403; }
+                if ($http_user_agent = "python-requests/2.10.0") { return 403; }
+                include uwsgi_params;
+                uwsgi_pass_header Server;
+                uwsgi_param Host $http_host;
+                uwsgi_intercept_errors off;
+                uwsgi_param X-Real-IP $remote_addr;
+                uwsgi_param X-Scheme $scheme;
+                uwsgi_connect_timeout 20;
+                uwsgi_read_timeout 300;
+                uwsgi_pass 127.0.0.1:12345;
+                add_header Cache-Control private;
+        }
+        location / {
+                include uwsgi_params;
+                uwsgi_pass_header Server;
+                uwsgi_param Host $http_host;
+                uwsgi_intercept_errors off;
+                uwsgi_param X-Real-IP $remote_addr;
+                uwsgi_param X-Scheme $scheme;
+                uwsgi_connect_timeout 20;
+                uwsgi_read_timeout 300;
+                uwsgi_pass 127.0.0.1:12345;
+                add_header Cache-Control private;
+        }
+        location /static/ {
+                root /home/ubuntu/SchoolIdolAPI/web/;
+        }
+
+        location /contest/static/ {
+                alias /home/ubuntu/SchoolIdolContest/schoolidolcontest/static/;
+                autoindex on;
+        }
+}
+```
+
+```shell
+sudo emacs /etc/uwsgi/apps-enabled/schoolidolu.ini
+```
+
+```ini
+[uwsgi]
+chdir=/home/ubuntu/SchoolIdolAPI/
+home=/home/ubuntu/SchoolIdolAPI/env/
+module=schoolidolapi.wsgi:application
+master=True
+env=DJANGO_SETTINGS_MODULE=schoolidolapi.settings
+max-requests=1200
+socket = 127.0.0.1:12345
+protocol=uwsgi
+harakiri=60
+processes=6
+lazy-apps=True
+queue=900
+listen=128
+buffer-size=9000
+plugins=python
+```
+
+```shell
+sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/${PROJECT}.ini~
+scp EXISTING_LOCAL_SETTINGS.py NEWSERVER:schoolidolapi/local_settings.py
+pm generate_settings
+pm latlong
+
+# Test:
+pm runserver
+
+crontab -e
+```
+
+```cron
+# Schoolido.lu
+
+0 */2 * * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py cron_notifications >> /home/ubuntu/cronjob.log 2>&1
+# 0 * * * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py drown_negativity >> /home/ubuntu/cronjob.log 2>&1
+0 0 * * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py latlong >> /home/ubuntu/latlong_cronjob.log 2>&1
+0 0 * * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py update_cards_owners >> /home/ubuntu/cronjob.log 2>&1
+0 0 * * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py update_accounts_rankings >> /home/ubuntu/cronjob.log 2>&1
+0 0 * * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py generate_settings >> /home/ubuntu/settings_cronjob.log 2>&1
+0 0 1 * * /home/ubuntu/SchoolIdolAPI/env/bin/python /home/ubuntu/SchoolIdolAPI/manage.py update_cards_join_cache >> /home/ubuntu/update_cards_join_cache.log 2>&1
+
+0 0 1 * * rm -f /home/ubuntu/cronjob.log /home/ubuntu/latlong_cronjob.log /home/ubuntu/settings_cronjob.log /home/ubuntu/update_cards_join_cache.log
+```
+
+```shell
+# Reload:
+sudo /etc/init.d/nginx restart
+sudo service uwsgi restart
+
+# Update Cloudflare then check for traffic:
+sudo tail -n 100 -f /var/log/uwsgi/app/schoolidolu.log
+```
