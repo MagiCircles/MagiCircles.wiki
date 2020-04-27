@@ -62,13 +62,13 @@
         - [ ] Leave Secured connection using TLS selected as is.
     - [ ] Make sure to test that everyone receives the email and can set from the email
 
-# Deploying a website to an EC2 instance for the first time
+# Deploying a website to an EC2 instance
 
 ℹ️ This guide assumes you're using EC2, RDS, SES, Cloudflare and TinyPNG. You may need to do things differently if you want a different setup.
 
 ℹ️ This guide can be used when a website is launched for the first time or when it's migrated to a different instance (different size for example). It can be used for a new EC2 instance or an existing EC2 instance used for other Circles websites.
 
-ℹ️ This guide use emacs, but any editor works. If you use emacs, you may want to `M-x electric-indent-mode` before copy-pasting anything.
+ℹ️ This guide uses emacs, but any editor works. If you use emacs, you may want to `M-x electric-indent-mode` before copy-pasting anything.
 
 1. Go to [the EC2 console](https://console.aws.amazon.com/ec2/v2/home) and create your instance with ubuntu server.
 
@@ -639,7 +639,7 @@ plugins=python
 ```
 
 ```shell
-sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/${PROJECT}.ini~
+sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/schoolidolu.ini~
 scp EXISTING_LOCAL_SETTINGS.py NEWSERVER:schoolidolapi/local_settings.py
 pm generate_settings
 pm latlong
@@ -671,4 +671,76 @@ sudo service uwsgi restart
 
 # Update Cloudflare then check for traffic:
 sudo tail -n 100 -f /var/log/uwsgi/app/schoolidolu.log
+```
+
+#### frgl production
+
+```shell
+screen -S frgl
+alias pm='python manage.py'
+git clone https://github.com/MagiCircles/frgl.git
+cd frgl
+virtualenv env
+source env/bin/activate
+pip install pip==9.0.1
+pip install -r requirements.txt
+sudo emacs /etc/nginx/sites-enabled/default
+# EITHER
+npm install -g bower
+bower install
+# OR
+scp -r frgl/web/static/bower NEWSERVER:frgl/web/static/
+# EITHER
+lessc frgl/web/static/less/style.less frgl/web/static/css/style.css
+# OR
+scp frgl/web/static/css/style.css NEWSERVER:frgl/web/static/css/style.css
+```
+
+```nginx
+server {
+       listen 80;
+       server_name fr.gl frgl.db0.company;
+        location / {
+                include uwsgi_params;
+                uwsgi_pass_header Server;
+                uwsgi_param Host $http_host;
+                uwsgi_intercept_errors off;
+                uwsgi_param X-Real-IP $remote_addr;
+                uwsgi_param X-Scheme $scheme;
+                uwsgi_connect_timeout 20;
+                uwsgi_read_timeout 20;
+                uwsgi_pass 127.0.0.1:12347;
+                add_header Cache-Control private;
+        }
+
+       location /static/ {
+                root /home/ubuntu/frgl/web/;
+       }
+}
+```
+
+```shell
+sudo emacs /etc/uwsgi/apps-enabled/frgl.ini
+```
+
+```ini
+[uwsgi]
+chdir=/home/ubuntu/frgl/
+home=/home/ubuntu/frgl/env/
+module=frgl.wsgi:application
+master=True
+env=DJANGO_SETTINGS_MODULE=frgl.settings
+vacuum=True
+max-requests=5000
+socket = 127.0.0.1:12347
+protocol=uwsgi
+harakiri=15
+processes=2
+```
+```
+sudo rm /etc/nginx/sites-enabled/default~ /etc/uwsgi/apps-enabled/frgl.ini~
+scp EXISTING_LOCAL_SETTINGS.py NEWSERVER:schoolidolapi/local_settings.py
+
+# Test:
+pm runserver
 ```
