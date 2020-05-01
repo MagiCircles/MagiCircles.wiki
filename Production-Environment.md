@@ -506,8 +506,8 @@ tail -n 2000 -f async_cronjob.log | \grep Info
 | bandori.org | kasumi | t2.large | us-east-1d | 2 |
 | starlight.academy | ichie | t2.medium | us-east-1ab | 2 |
 | idol.st | ichie | t2.medium | us-east-1ab | 2 |
+| schoolido.lu | ichie | t2.medium | us-east-1b | N/A |
 | cinderella.pro | layla | t2.small | us-east-1b | 1 |
-| schoolido.lu | layla | t2.small | us-east-1b | N/A |
 | frgl.db0.company | layla | t2.small | us-east-1b | 0 |
 | stardust.run | layla | t2.small | us-east-1b | 1 |
 | maji.love | layla | t2.small | us-east-1b | 2 |
@@ -560,6 +560,7 @@ virtualenv env
 source env/bin/activate
 pip install pip==9.0.1
 pip install -r requirements.txt
+pip install mysql-python
 sudo emacs /etc/nginx/sites-enabled/default
 ```
 
@@ -589,7 +590,7 @@ server {
                 uwsgi_param X-Scheme $scheme;
                 uwsgi_connect_timeout 20;
                 uwsgi_read_timeout 300;
-                uwsgi_pass 127.0.0.1:12345;
+                uwsgi_pass 127.0.0.1:12346;
                 add_header Cache-Control private;
         }
         location / {
@@ -601,7 +602,7 @@ server {
                 uwsgi_param X-Scheme $scheme;
                 uwsgi_connect_timeout 20;
                 uwsgi_read_timeout 300;
-                uwsgi_pass 127.0.0.1:12345;
+                uwsgi_pass 127.0.0.1:12346;
                 add_header Cache-Control private;
         }
         location /static/ {
@@ -627,7 +628,7 @@ module=schoolidolapi.wsgi:application
 master=True
 env=DJANGO_SETTINGS_MODULE=schoolidolapi.settings
 max-requests=1200
-socket = 127.0.0.1:12345
+socket = 127.0.0.1:12346
 protocol=uwsgi
 harakiri=60
 processes=6
