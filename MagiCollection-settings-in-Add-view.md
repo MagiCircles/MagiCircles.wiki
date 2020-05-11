@@ -20,7 +20,7 @@
 | max_per_user_per_minute | Will limit how many a user can add within a minute. | None | 1 |
 | multipart | Should the HTML form allow multipart (uploaded files)? Can be specified in collection. | False | |
 | otherbuttons_template | Template path (without `.html`) for extra buttons at the end of the form | None | "include/cardsExtraButtons" |
-| savem2m | Should we call save_m2m to save the manytomany items after saving this model? | False | |
+| savem2m | Should we call save_m2m to save the manytomany items after saving this model? | Will automatically check for presence of manytomany fields | |
 | unique_per_owner | Will specify that only one of this item can be added. Will redirect to edit page when trying to add again. | False | |
 
 See also: [[MagiCollection settings in All views]].
