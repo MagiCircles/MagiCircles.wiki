@@ -14,7 +14,7 @@
 | form_class | Form class to edit an item. Can be a method (see below). Can be specified in collection. | AutoForm | | filter_cuteform | See ⎡[[CuteForm]]⎦. Can be specified in collection. | | |
 | multipart | Should the HTML form allow multipart (uploaded files)? Can be specified in collection. | False | |
 | otherbuttons_template | Template path (without `.html`) for extra buttons at the end of the form | None | "include/cardsExtraButtons" |
-| savem2m | Should we call save_m2m to save the manytomany items after saving this model? | False | |
+| savem2m | Should we call save_m2m to save the manytomany items after saving this model? | Will automatically check for presence of manytomany fields | |
 
 See also: [[MagiCollection settings in All views]].
 
