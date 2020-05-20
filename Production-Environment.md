@@ -504,9 +504,9 @@ tail -n 2000 -f async_cronjob.log | \grep Info
 |---------|------------------|------|--------|---------------------|
 | bandori.party | kasumi | t2.large | us-east-1d | 2 |
 | bandori.org | kasumi | t2.large | us-east-1d | 2 |
-| starlight.academy | ichie | t2.medium | us-east-1ab | 2 |
-| idol.st | ichie | t2.medium | us-east-1ab | 2 |
-| schoolido.lu | ichie | t2.medium | us-east-1b | N/A |
+| starlight.academy | ichie | t2.large | us-east-1b | 2 |
+| idol.st | ichie | t2.large | us-east-1b | 2 |
+| schoolido.lu | ichie | t2.large | us-east-1b | N/A |
 | cinderella.pro | layla | t2.small | us-east-1b | 1 |
 | frgl.db0.company | layla | t2.small | us-east-1b | 0 |
 | stardust.run | layla | t2.small | us-east-1b | 1 |
