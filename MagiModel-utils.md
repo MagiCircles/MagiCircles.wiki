@@ -51,5 +51,6 @@ These properties are only available for `MagiModel` and not `BaseMagiModel`.
 - [[Check choices at form level instead of model level]]
 - [[Use an internal cache for foreign keys in models]]
 - [[Customize views with MagiModel properties]]
+- [[Events]]
 
 # → Next: [[Python utils]]
