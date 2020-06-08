@@ -126,7 +126,7 @@ In addition, the following methods are available per version:
 |------|------------|-------------|
 | `get_relevant_name` | return_version=False | This is the same method called when accessing `relevant_name`, but allows an optional parameter to return the version name |
 | `get_field_for_relevant_version` | field_name, default=None, get_value=None, return_version=False, fallback=True | Get the value of a field for the most relevant version. It's the same method called by the auto properties `relevant_{}` described above, but allows more flexibility using parameters. |
-| `get_translated_value_for_relevant_version` | When `language` or `languages` is specified in `VERSIONS`, get the value of a translated field for the most relevant version by auto-detecting the most relevant language for the user |
+| `get_translated_value_for_relevant_version` | field_name, default=None, return_version=False | When `language` or `languages` is specified in `VERSIONS`, get the value of a translated field for the most relevant version by auto-detecting the most relevant language for the user |
 
 ##### Class methods
 
