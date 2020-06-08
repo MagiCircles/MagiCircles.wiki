@@ -4,7 +4,12 @@
 
 Abstract models are models that don't exist in the database, but you can use as a base for your own models using inheritance.
 
-MagiCircles provides some abstract models for you.
+MagiCircles provides some abstract models for you:
+
+- [A `BaseAccount` class](#baseaccount), which can be used in inheritance when creating your `Account` model (required).
+- [`AccountAsOwnerModel`](#accountasownermodel), useful for models that are linked to an `Account` instead of a `User`
+- [`CacheOwner`](#cacheowner), for any other model that doesn't have a `User` as an owner.
+- [A bunch of tools around events](#events), a common model
 
 ### BaseAccount
 
@@ -40,8 +45,8 @@ Most of the time, you will not need to display any information related to the ow
 
 If you do, it's recommended to [[use an internal cache|Use an internal cache for foreign keys in models]]. In that case, you don't need to write the code for the cache yourself, you  can just inherit from `CacheOwner`:
 
+`${PROJECT}/models.py`
 ```python
-# models.py
 from magi.abstract_models import CacheOwner
 
 class Card(CacheOwner):
@@ -67,5 +72,19 @@ No extra field is added besides caching fields.
     - i_status, status, t_status
     - twitter
     - color, localized_color, hex_color, rgb_color, css_color
+
+### Events
+
+`${PROJECT}/models.py`:
+```python
+from magi.abstract_models import BaseEvent
+
+class Event(BaseEvent):
+    ...
+```
+
+If your events have "versions", you can also use `getBaseEventWithVersions`.
+
+##### ℹ︎ See also: [[Events]]
 
 # → Next: [[MagiForm settings]]
