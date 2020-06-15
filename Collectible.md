@@ -10,8 +10,9 @@ Example of model:
 
 ```python
 from magi.models import AccountAsOwnerModel
+from magi.abstract_models import AutoImageFromParent
 
-class CollectibleCard(AccountAsOwnerModel):
+class CollectibleCard(AccountAsOwnerModel, AutoImageFromParent):
     collection_name = 'collectiblecards'
 
     account = models.ForeignKey(Account, related_name='collectedcards')
@@ -19,6 +20,8 @@ class CollectibleCard(AccountAsOwnerModel):
 
     ...
 ```
+
+*`AutoImageFromParent` is optional. It will use the image of the parent item as the image for the collectible. In this example, doing `collectedcard.image` will give you the same thing as doing `collectedcard.card.image`.*
 
 Then specify this model in the collection you want to make collectible with that model:
 
