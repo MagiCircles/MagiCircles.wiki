@@ -195,4 +195,32 @@ Only users with the permission `upload_custom_2x` can upload the 2x versions. By
 
 Note: It is planned to automate the generation of 2x images in the future versions of MagiCircles, just like thumbnails and compressed images.
 
+# Multiple images fields
+
+It's possible to save multiple images in a model without having a field for each image.
+
+`${PROJECT}/models.py`:
+```python
+from magi.item_model import (
+    MagiModel,
+    UserImage,
+)
+
+class Idol(MagiModel):
+    images = models.ManyToManyField(UserImage, related_name='idol_images', verbose_name=_('Photos'), null=True)
+```
+
+By default, multi images fields are limited to 10 images. This limit can be changed using `{FIELD_NAME}_MAX` in the model. To remove the limit completely (not recommended), set to `None`.
+
+`${PROJECT}/models.py`:
+```python
+class Idol(MagiModel):
+    images = models.ManyToManyField(UserImage, related_name='idol_images', verbose_name=_('Photos'), null=True)
+    IMAGES_MAX = 3
+```
+
+It's possible to select images for deletion when editing the item.
+
+![](https://i.imgur.com/IIbew0V.png)
+
 # → Next: [[DateTime fields]]
