@@ -223,4 +223,8 @@ It's possible to select images for deletion when editing the item.
 
 ![](https://i.imgur.com/IIbew0V.png)
 
+In the default Item view, they'll be displayed like so, with links to open them in a new window:
+
+![](https://i.imgur.com/u9dnV66.png)
+
 # → Next: [[DateTime fields]]
