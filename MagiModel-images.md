@@ -195,4 +195,4 @@ Only users with the permission `upload_custom_2x` can upload the 2x versions. By
 
 Note: It is planned to automate the generation of 2x images in the future versions of MagiCircles, just like thumbnails and compressed images.
 
-# → Next: [[BaseAccount model]]
+# → Next: [[DateTime fields]]
