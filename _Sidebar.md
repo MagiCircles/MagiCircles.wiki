@@ -46,6 +46,7 @@ IV. **[[Utils]]**
 - [[MagiModel utils]]
     - [[Models upload]]
     - [[MagiModel images]]
+    - [[DateTime fields]]
     - [[BaseAccount model]]
     - [[Save choices values as integer rather than strings]]
     - [[Store comma separated values]]
