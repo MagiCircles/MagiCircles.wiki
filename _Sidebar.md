@@ -64,6 +64,7 @@ IV. **[[Utils]]**
     - [[Access MagiCollections]]
     - [[Optimize images with TinyPNG]]
     - [[Validators]]
+    - [[Translations utils]]
     - [[Avoid generating translation terms for terms already available in Django framework]]
     - [[Use generated settings]]
 - [[Templates utils]]
