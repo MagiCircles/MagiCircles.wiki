@@ -22,6 +22,7 @@ All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the 
 | `collection` | Associated MagiCollection object (retrieved using the `collection_name`) | Instance of IdolCollection |
 | `collection_title` | MagiCollection setting for localized title | _('Idol') |
 | `collection_plural_name` | MagiCollection setting for non-localized plural | For 'idol', it would be  `idols`, for 'activity', it would be `activities` |
+| `collection_plural_title` | MagiCollection setting for localized plural | _('Idols') |
 | `item_url` | The URL to the ItemView | `/idol/1/Nozomi/` |
 | `ajax_item_url` | The URL to the ajax ItemView | `/ajax/idol/1/` |
 | `full_item_url` | The URL to the ItemView with the domain | `//sample.com/idol/1/Nozomi/` |
