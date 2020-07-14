@@ -11,7 +11,7 @@ MagiCircles provides a bunch of abstract models and collections you can use to s
 Can be used with or without using the BaseEvent models.
 
 ```python
-from magi.utils import ordinalNumber
+from magi.utils import eventToCountDownField
 ```
 
 | Name | Description | Parameters | Return value |
