@@ -14,6 +14,7 @@
 | logout_required | **Permissions:** only when the user is NOT authenticated | False | |
 | staff_required | **Permissions:** only when the user is authenticated AND part of the staff team | False | |
 | owner_only | **Permissions:** only for ItemView/EditView, only when the authenticated user is the owner of the item |<ul><li>ItemView: False</li><li>EditView: True</li></ul> | |
+| disable_on_high_traffic | False | When HIGH_TRAFFIC is set to True in local settings, the view will be disabled and a message will be shown to users. | |
 
 - All views provide the following properties (not meant to be overriden):
 
