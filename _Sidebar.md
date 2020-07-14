@@ -75,6 +75,7 @@ V. **[[Advanced tutorials]]**
     - [[Disable activities]]
 - [[Translations]]
 - [[Page titles and descriptions]]
+- [[Seasons]]
 - [[Roles and permissions]]
 - [[Allow your staff team to change configurations]]
 - [[Custom users preferences and settings]]
