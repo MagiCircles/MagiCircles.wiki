@@ -59,6 +59,7 @@ IV. **[[Utils]]**
     - [[Use an internal cache for foreign keys in models]]
     - [[Customize views with MagiModel properties]]
     - [[Events]]
+- [[Form utils]]
 - [[Python utils]]
     - [[Access MagiCollections]]
     - [[Optimize images with TinyPNG]]
