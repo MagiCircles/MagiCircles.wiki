@@ -37,6 +37,8 @@ All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the 
 
 These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
+By defaults, unicode for `MagiModel` (not `BaseMagiModel`) will try to return `t_name`, then the value of `collection_title`, then the value of `collection_name`.
+
 # ↓ Content
 
 - [[Models upload]]
