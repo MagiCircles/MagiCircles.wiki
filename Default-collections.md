@@ -4,11 +4,11 @@
 
 Some collections are enabled by default.
 
-| About | Details |
-|-------|---------|
+| About | Details | Extra settings |
+|-------|---------|----------------|
 | **UserCollection**<br>*User* | <ul><li>ItemView corresponds to the profile.</li><li>AddView is disabled (use signup page instead).</li><li>EditView is staff only, users may edit their profiles using the settings page.</li><li>ListView is enabled but likely to be used mostly when showing followers/following, likes for an activity and who you can send private messages to, in an ajax popup.</li><li>[User documentation](https://github.com/MagiCircles/Circles/wiki/Report)</li><li>Reportable.</li></ul>  |
-| **AccountCollection**<br>*`ACCOUNT_MODEL` in settings* | <ul><li>Also called "leaderboard", corresponds to the list of accounts.</li><li>That's the page users see to discover other users. It links to the profiles.</li><li>ItemView is enabled but is very likely to be used only in reports view.</li><li>Reportable.</li></ul> |
-| **ActivityCollection**<br>*Activity* | <ul><li>Activities posted by the community, with likes and comments.</li><li>Has an empty shortcut that corresponds to the homepage, allowing the homepage to be the list of activities.</li><li> Reportable.</li><li>[User documentation](https://github.com/MagiCircles/Circles/wiki/Create-an-Activity)</li></ul> |
+| **AccountCollection**<br>*`ACCOUNT_MODEL` in settings* | <ul><li>Also called "leaderboard", corresponds to the list of accounts.</li><li>That's the page users see to discover other users. It links to the profiles.</li><li>ItemView is enabled but is very likely to be used only in reports view.</li><li>Reportable.</li></ul> | See [[Account collection settings]] |
+| **ActivityCollection**<br>*Activity* | <ul><li>Activities posted by the community, with likes and comments.</li><li>Has an empty shortcut that corresponds to the homepage, allowing the homepage to be the list of activities.</li><li> Reportable.</li><li>[User documentation](https://github.com/MagiCircles/Circles/wiki/Create-an-Activity)</li></ul> | <ul><li>ListView: `header_template`</li></ul>
 | **NotificationCollection**<br>*Notification* | <ul><li>Only ListView is enabled.</li><li>Available as a small popup from the nav bar or as a separate page.</li><li>Notifications are generated automatically when something happens that might interest the user.</li><li>Users can configure notifications they receive by email via the settings page.</li></ul> |
 | **ReportCollection**<br>*Report* | <ul><li>Allows users and active moderators to report inappropriate or incorrect content.</li><li>Uses [[Item Types]], with types corresponding to reportable collections.</li><li>People who report can see/edit their own reports, but only staff can list all the reports and take actions.</ul> |
 | **StaffDetailsCollection**<br>*StaffDetails* | <ul><li>Available to staff members only, allowing them to personalize their section on the about page.</li></ul> |
