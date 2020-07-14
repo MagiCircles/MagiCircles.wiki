@@ -14,20 +14,23 @@ print ordinalNumber(1) # 1st
 |------|-------------|------------|--------------|
 | AttrDict | Make a python dictionary act like an object (ie you can do `the_dict.something` instead of `the_dict['something']`) | dict | AttrDict object |
 | ajaxContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
+| couldSpeakEnglish | Returns weather or not that language is spoken by people who generally can understand a bit of English. Will use the value of `LANGUAGES_CANT_SPEAK_ENGLISH` in settings. | language=None, request=None | bool |
 | cuteFormFieldsForContext | See ⎡[[CuteForm]]⎦. | cuteform_fields, context, form=None | None |
 | custom_item_template | To be used in MagiCollections when using a custom template instead of the default one. | view | string |
-| dumpModel | Take an instance of a model and transform it into a dictonary with all its info (easily flattenable). Allows to delete an instance without losing data (used by Report collection) | instance | dictionary |
 | emailContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
-| getCurrentEvents | For models that have a start and end date, will return current events | queryset, prefix='', ends_within=0, starts_within=0, start_field_name='start_date', end_field_name='end_date' | queryset |
-| getEventStatus | Can be useful for anything that has a start date and end date (If ends_within and starts_within are not specified, `starts_soon` and `ended_recently` will never be returned) | start_date, end_date, ends_within=0, starts_within=0) | String: invalid / future / starts_soon / current / ended_recently / ended |
+| failSafe | Allows to create one-liner for functions that may require to catch exceptions for error-handling. | f, exceptions=None, default=None | value returned by the function or default |
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
 | getAge | Return the age of someone/something from a birth date. When using formatted, will return a translated string "5 years old" | birthdate, formatted=False | int or string |
+| getCurrentEvents | For models that have a start and end date, will return current events | queryset, prefix='', ends_within=0, starts_within=0, start_field_name='start_date', end_field_name='end_date' | queryset |
+| getEventStatus | Can be useful for anything that has a start date and end date (If ends_within and starts_within are not specified, `starts_soon` and `ended_recently` will never be returned) | start_date, end_date, ends_within=0, starts_within=0) | String: invalid / future / starts_soon / current / ended_recently / ended |
+| getIndex | A fail-safe way to retrieve an item from a list at a given index | list, index, default=None | The item, or default |
 | getTranslatedName | Retrieve a t_ from a dict when thing and d_things exist in the dict | d, field_name='name', language=None | unicode |
 | globalContext | Default context required by MagiCircles | request | dict |
 | jsv | Transform any python value into a dumpable Javascript variable. The returned value should then be added to the `js_variables` dict in context. | value | string |
 | justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
+| localizeTimeOnly | Returns a string with formatted time.  Will not change the time but will display it differently based on localization. Ex: ‘en’ will show ‘3 p.m’, ‘it’ will show ’15:00:00`, `ko` will show `오후 3:00:00` | time (format: hh:mm:ss or hh:mm) | string |
 | matchesTemplate | Tells you if a string matches a template and returns the matches. Templates can use `{}` variables or `{named}` variables. | template, string | list or dict of matches |
-| modelHasField | Does this model class contain the field field_name in database? | model, field_name | bool |
+| newOrder | Takes a list of string and inserts new strings or replaces strings based on position. | current_order, insert_after=None, insert_before=None, insert_instead=None, insert_at=None, insert_at_instead=None | Returns the new list |
 | ordinalNumber | Returns 1st, 2nd, 3rd, 4th, etc. Not localized. | n | string |
 | propertyFromCollection | To be used in a view, will set the value to the value in the parent collection | property_name | any |
 | randomString | Generates a random string | length, choice=(string.ascii_letters + string.digits) | string |
