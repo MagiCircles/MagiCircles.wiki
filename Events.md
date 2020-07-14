@@ -141,4 +141,4 @@ These methods are directly available at the class level. In other words, you don
 | `get_version_languages` | version_name | Returns the list of languages for a given version |
 | `get_version_info` | version_name, field_name, default=None | Returns any field specified in `VERSIONS`. Fail safe. |
 
-# → Next: [[Python utils]]
+# → Next: [[Form utils]]
