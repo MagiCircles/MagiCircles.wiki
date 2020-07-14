@@ -112,12 +112,12 @@ In that case, you can limit the languages like so:
 
 `${PROJECT}/models.py`:
 ```python
-ALT_CHARSET_LANGUAGES = [ _l for _l in django_settings.LANGUAGES if _l[0] in ['ru', 'zh-hans', 'zh-hant', 'kr'] ]
+from magi.item_model import ALL_ALT_LANGUAGES # Also available: NON_LATIN_LANGUAGES
 
 class Character(MagiModel):
     ...
     name = models.CharField(_('Name'), max_length=100, null=True)
-    NAMES_CHOICES = ALT_CHARSET_LANGUAGES
+    NAMES_CHOICES = ALL_ALT_LANGUAGES
     d_names = models.TextField(_('Name'), null=True)
 ```
 
