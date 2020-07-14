@@ -37,6 +37,9 @@ If you'd like, you can customize fields using some simple variables in your view
 | `fields_preselected` | [] | In view | Will automatically preselect foreign keys in your model (ex: `idol` in `card`) and display a field with its image (if any) and link to see full details. | `['idol']` |
 | `fields_prefetched` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them, one field for each. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
 | `fields_prefetched_together` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them in a mini gallery. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
+| `fields_extra` | [] | In view | If you need to display more fields that are not automatically retrieved from the model, you can specify them as a list of dictionaries. The details of the dictionary can be found below, under "Advanced fields customization" / "Return value" | |
+| `get_extra_fields` | Returns [] | Same as `fields_extra` but a method that takes `item` as a parameter. | |
+
 
 Example:
 
@@ -71,9 +74,17 @@ class Idol(MagiModel):
     display_birthday = property(lambda _s: date_format(_s.birthday, format='MONTH_DAY_FORMAT', use_l10n=True))
 ```
 
-## Reverse relations
+## Reverse relations and many to many
 
-In your [[MagiModel]], you can specify `reverse_related` which corresponds to reverse relations. `to_fields` will use these details to show links to reverse relations, either as a total number of items or a mini preview gallery. See below for how to implement either.
+An item can be linked with multiple items in 2 ways:
+- If other items have a foreign key to this item. Ex: Cards have an idol foreign key. So an idol is linked to multiple cards.
+- If it contains a many to many field. Ex: A band contains members. So a band is linked to multiple members.
+
+In both cases, you can automatically display the details of the linked items using `prefetched_together` or `prefetched`. See "Show a mini gallery or a list of links" below.
+
+There are a bunch more options available for linked items. You can customize further how they are displayed, or even skip the prefetch and only show the total of items by caching it.
+
+In your [[MagiModel]], you can specify a `reverse_related` dictionary. `to_fields` will use these details to show links to reverse relations, either as a total number of items or a mini preview gallery.
 
 - [Show a mini gallery or a list of links](#show-a-mini-gallery-or-a-list-of-links)
 - [Show total](#show-total)
@@ -262,7 +273,7 @@ If you need to add more logic to your fields, you can use the `to_fields` method
         - image (needs images with 'value', 'ajax_link')
         - images
         - bool
-        - list ('value' becomes a lit of values)
+        - list ('value' becomes a lit of values, optional `inline` to True  to have the items in a cluster instead of one under the other)
         - list_links (needs 'links' with ['link', 'value' and optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
         - link (needs 'link_text')
         - image_link (needs 'link', 'link_text')
@@ -271,6 +282,7 @@ If you need to add more logic to your fields, you can use the `to_fields` method
         - text_with_link (needs 'link' and 'link_text', will show a 'View all' button)
         - timezone_datetime (needs 'ago' and 'timezones' list. can be 'local')
         - long_text
+       - alert (optional `alert_type`, `alert_flaticon`, `alert_button_link`, `alert_button_string`)
         - html
 - Default
     - Will automatically guess what should be displayed from the model fields and `reverse`  in the model if specified (see above for full example).
