@@ -19,7 +19,7 @@ Dictionary of:
     - `to_cuteform`: 'key' or 'value' or lambda that takes key and value, will be 'key' if not specified
     - `choices`: list of pair, if not specified will use form
     - `selector`: will be #id_{field_name} if not specified
-    - `transform`: when to_cuteform is a lambda: CuteFormTransform.No, .ImagePath, .Flaticon, .FlaticonWithText
+    - `transform`: when to_cuteform is a lambda: CuteFormTransform.No, .ImagePath, .Flaticon, .FlaticonWithText, .ImageWithText
     - `image_folder`: only when to_cuteform = 'images' or transform = .ImagePath, will specify the images path
     - `extra_settings`: any other CuteForm configuration to pass to the Javascript function
     - `title`: recommended when you provide `'modal': 'true'` in `extra_settings`, to show a `Select xxx` as a title when the modal opens
