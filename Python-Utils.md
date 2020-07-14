@@ -1,6 +1,6 @@
 *↑ Parent: [[Utils]]*
 
-*← Previous: [[MagiModel utils]]*
+*← Previous: [[Form utils]]*
 
 Python utility functions are in `magi.utils`.
 
