@@ -1,6 +1,6 @@
 *↑ Parent: [[Advanced tutorials]]*
 
-*← Previous: [[Page titles and descriptions]]*
+*← Previous: [[Seasons]]*
 
 Users can be in groups. These groups correspond to roles in the teams who make the websites work. Some roles give "staff" title, some just give the "contributors" title.
 
