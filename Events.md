@@ -6,6 +6,20 @@ Events are a common collection for MagiCircles websites, especially those about 
 
 MagiCircles provides a bunch of abstract models and collections you can use to save some time and effort.
 
+### Events utils
+
+Can be used with or without using the BaseEvent models.
+
+```python
+from magi.utils import ordinalNumber
+```
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| toCountDownField | Returns a countdown field that can be added to the list of fields displayed under an item in list view or item view, for example using `get_extra_fields` | date, field_name=None, verbose_name=None, sentence=None, classes=None, icon=None, image=None | dict (see [[MagiFields]]) |
+| eventToCountDownField | Auto-determines which date to display based on event status and returns a countdown field made using `toCountDownField` | start_date, end_date, field_name=None, verbose_name=None | dict (see [[MagiFields]]) |
+
+
 ### BaseEvent model
 
 `${PROJECT}/models.py`:
