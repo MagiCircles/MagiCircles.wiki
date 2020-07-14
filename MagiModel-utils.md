@@ -1,5 +1,7 @@
 *↑ Parent: [[Utils]]*
 
+## Within the model itself
+
 All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following class methods:
 
 | Name | Description | Parameters | Return value |
@@ -38,6 +40,21 @@ All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the 
 These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
 By defaults, unicode for `MagiModel` (not `BaseMagiModel`) will try to return `t_name`, then the value of `collection_title`, then the value of `collection_name`.
+
+## Utils functions
+
+```python
+from magi.utils import modelHasField
+```
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| dumpModel | Take an instance of a model and transform it into a dictonary with all its info (easily flattenable). Allows to delete an instance without losing data (used by Report collection) | instance | dictionary |
+| modelHasField | Does this model class contain the field field_name in database? | model, field_name | bool |
+| modelGetField | Fail-safe way to get a field from a model by its name | model, field_name | field or None |
+| modelFieldVerbose | Get the verbose name specified in the model for that field. Ex: `_('Idol')` | model, field_name | Translated string |
+| modelFieldHelpText | Get the help text specified in the model for that field. | model, field_name | Translated string |
+
 
 # ↓ Content
 
