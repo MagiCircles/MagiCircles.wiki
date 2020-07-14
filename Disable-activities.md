@@ -20,6 +20,8 @@ class ActivityCollection(_ActivityCollection):
     enabled = False
 ```
 
+The header can be changed by setting `header_template` in the context of the index function.
+
 ## Disable activities but keep news for staff members
 
 `${PROJECT}/settings.py`:
