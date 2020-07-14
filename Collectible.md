@@ -8,6 +8,7 @@ To make a collection collectible, you need to provide a [[MagiModel]]. The model
 
 Example of model:
 
+`
 ```python
 from magi.models import AccountAsOwnerModel
 from magi.abstract_models import AutoImageFromParent
