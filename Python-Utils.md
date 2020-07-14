@@ -43,9 +43,11 @@ print ordinalNumber(1) # 1st
 
 # ↓ Content
 
+- [[String utils]]
 - [[Access MagiCollections]]
 - [[Optimize images with TinyPNG]]
 - [[Validators]]
+- [[Translations utils]]
 - [[Avoid generating translation terms for terms already available in Django framework]]
 - [[Use generated settings]]
 
