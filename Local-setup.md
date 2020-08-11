@@ -58,7 +58,7 @@ You will need to follow these steps only the first time you install your local d
     - Any unix / linux system:
 
       ```shell
-      virtualenv env
+      virtualenv --python=`which python2` env
       source env/bin/activate
       ```
 
