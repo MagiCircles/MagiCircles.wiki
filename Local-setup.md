@@ -100,18 +100,18 @@ You will need to follow these steps only the first time you install your local d
     mv $REPO-Static $PROJECT/static
     ```
 
-8. Generate the generated settings and CSS
-
-    ```shell
-    python manage.py generate_settings # this is optional for some websites
-    python manage.py generate_css
-    ```
-
-9. Download front-end dependencies
+8. Download front-end dependencies
 
     ```shell
     npm install -g bower
     bower install
+    ```
+
+9. Generate the generated settings and CSS
+
+    ```shell
+    python manage.py generate_settings # this is optional for some websites
+    python manage.py generate_css
     ```
 
 10. Launch the server
