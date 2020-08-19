@@ -1,6 +1,6 @@
 *↑ Parent: [[References]]*
 
-*← Previous: [[Abstract models]]*
+*← Previous: [[Abstract collections]]*
 
 What AutoForm and MagiForm provide that differ from regular [Django forms](https://docs.djangoproject.com/en/1.7/topics/forms/):
 
