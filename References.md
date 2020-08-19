@@ -8,6 +8,7 @@
 - [[Website settings]]
 - [[MagiCollection settings]]
 - [[Abstract models]]
+- [[Abstract collections]]
 - [[MagiForm settings]]
 - [[MagiFiltersForm settings]]
 - [[Single pages settings]]
