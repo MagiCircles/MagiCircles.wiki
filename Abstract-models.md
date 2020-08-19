@@ -87,4 +87,4 @@ If your events have "versions", you can also use `getBaseEventWithVersions`.
 
 ##### ℹ︎ See also: [[Events]]
 
-# → Next: [[MagiForm settings]]
+# → Next: [[MagiForm collections]]
