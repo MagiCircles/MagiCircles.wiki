@@ -12,10 +12,6 @@ class EventCollection(BaseEventCollection):
     queryset = models.Event.objects.all()
 ```
 
-See [[Events]].
-
-##### ℹ︎ See also: [[Events]]
-
 ##### ℹ︎ See also: [[Events]]
 
 # → Next: [[MagiForm settings]]
