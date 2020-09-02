@@ -6,7 +6,15 @@ Events are a common collection for MagiCircles websites, especially those about 
 
 MagiCircles provides a bunch of abstract models and collections you can use to save some time and effort.
 
-### Events utils
+- [Utils](#utils)
+- [BaseEvent Model](#baseevent-model)
+- [Base event model when multiple versions exist](#base-event-model-when-multiple-versions-exist)
+
+Also available & highly recommended with event models:
+
+- [[BaseEventCollection|Abstract collections]]
+
+### Utils
 
 Can be used with or without using the BaseEvent models.
 
