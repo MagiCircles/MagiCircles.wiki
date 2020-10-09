@@ -80,7 +80,7 @@ class Event(getBaseEventWithVersions(VERSIONS)):
 
 `VERSIONS` is an ordered dict with values being dicts containing:
 - required: `translation`, `prefix`
-- optional: `language`, `languages`, `image`, `icon`, `timezone`
+- optional: `language`, `languages`, `image`, `icon`, `timezone`, `timezones`
 
 `getBaseEventWithVersions` allows a few optional parameters:
 
