@@ -12,6 +12,18 @@ You can provide (which will override the value provided in [[MagiCollection sett
 - `display_style`
 - `display_style_table_fields`
 - `per_line`
+- `icon`
+- `image`
+- `page_size`
+- `show_items_names`
+- `show_collect_button`
+- `show_relevant_fields_on_ordering`
+- `show_item_buttons`
+- `show_item_buttons_as_icons`
+- `item_padding`
+- `full_width`
+- `col_break`
+
 
 ```python
 class CardCollection(MagiCollection):
