@@ -300,7 +300,7 @@ You may also want to contribute to MagiCircles while contributing to one of our 
 
     ```shell
     cd .. # assuming you're in the project's folder
-    git clone -b MagiCircles2 https://github.com/MagiCircles/MagiCircles.git
+    git clone https://github.com/MagiCircles/MagiCircles.git
     ```
 
 2. Remove the version installed via `pip`:
