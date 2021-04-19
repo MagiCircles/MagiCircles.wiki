@@ -110,7 +110,7 @@ You will need to follow these steps only the first time you install your local d
 9. Generate the generated settings and CSS
 
     ```shell
-    python manage.py generate_settings # this is optional for some websites
+    python manage.py generate_settings
     python manage.py generate_css
     ```
 
