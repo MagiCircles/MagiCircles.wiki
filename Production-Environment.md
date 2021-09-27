@@ -477,7 +477,7 @@
 
 ```shell
 # Updating a site
-pip install -r requirements.txt --upgrade
+pip install -r requirements.txt --upgrade && pip install --no-deps django-ses==1.0.2 && pip install boto3
 git pull
 
 # Update static files version
@@ -560,6 +560,8 @@ virtualenv env
 source env/bin/activate
 pip install pip==9.0.1
 pip install -r requirements.txt
+pip install --no-deps django-ses==1.0.2
+pip install boto3
 pip install mysql-python
 sudo emacs /etc/nginx/sites-enabled/default
 ```
