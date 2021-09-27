@@ -226,6 +226,7 @@
     EMAIL_BACKEND = 'django_ses.SESBackend'
     AWS_SES_REGION_NAME = 'aws_region'
     AWS_SES_REGION_ENDPOINT = 'email.aws_region.amazonaws.com'
+    SERVER_EMAIL = 'emails-log@schoolido.lu'
 
     TINYPNG_API_KEY = 'tinpng_key'
     GITHUB_API_KEY = 'github_key'
