@@ -257,23 +257,29 @@
                 'class': 'logging.StreamHandler',
                 'level': 'DEBUG',
             },
+            'mail_admins': {
+                'level': 'ERROR',
+                'class': 'django.utils.log.AdminEmailHandler'
+            },
         },
         'loggers': {
             '': {
-                'handlers': ['console'],
+                'handlers': ['console', 'mail_admins'],
                 'level': 'DEBUG',
                 'propagate': False,
             },
             'django.request': {
-                'handlers': ['console'],
+                'handlers': ['console', 'mail_admins'],
                 'level': 'DEBUG',
                 'propagate': True,
             },
             'django.db.backends.mysql': {
-                'handlers': ['console'],
+                'handlers': ['console', 'mail_admins'],
                 'level': 'DEBUG',
             },
             'django.db': {
+                'handlers': ['mail_admins'],
+                'level': 'DEBUG',
             },
         },
     }
