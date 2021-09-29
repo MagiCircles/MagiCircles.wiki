@@ -92,6 +92,40 @@ Otherwise, it will contain for each version:
 | `fallbacks` | See `Properties per version` | dict of `field name` -> `bool`<br>Ex: { '{}image': False } |
 | `defaults` | See `Utils per version` and `Properties per version` | dict of field name -> default value<br>Ex: { '{}image': 'default.png' } |
 
+In this example, the list of cards given during an event varies depending on which version, so we want to have a cards field per version. We also have a "banner" that varies depending on which version AND language. We also want an utility property to check if the version has a name.
+
+`${PROJECT}/models.py`:
+```python
+from django.utils.translation import ugettext_lazy as _, string_concat
+from magi.utils	import getVerboseLanguage, uploadItem
+from magi.versions_utils import	getFieldNameForVersion
+
+EVENT_EXTRA_FIELDS = OrderedDict([
+    ('{}cards', lambda _version_name, _version: models.ManyToManyField(
+        Card, related_name=getFieldNameForVersion(u'{}events', _version), null=True,
+        verbose_name=string_concat(_version['translation'], ' - ', _('Cards')),
+    )),
+])
+
+EVENT_EXTRA_FIELDS_PER_LANGUAGE = OrderedDict([
+    ('{}banner', lambda _version_name, _version, _language: models.ImageField(
+        string_concat(_version['translation'], ' - ', _('Banner'),' - ', getVerboseLanguage(_language)),
+	upload_to=uploadItem('events/banners/{}/{}'.format(_version_name, _language)), null=True,
+    )),
+])
+
+EVENT_EXTRA_UTILS = OrderedDict([
+    (u'{}has_start_date', lambda _version_name, _version: property(lambda _s: bool(_s.get_field_for_version('{}start_date', _version_name))),
+
+class Event(getBaseEventWithVersions(
+	VERSIONS,
+	extra_fields=EVENT_EXTRA_FIELDS,
+        extra_fields_per_language=EVENT_EXTRA_FIELDS_PER_LANGUAGE,
+        extra_utils=EVENT_EXTRA_UTILS,
+)):
+    ...
+```
+
 Your Event model will also provide a few utility methods and properties for you:
 
 ##### Properties per version
@@ -156,7 +190,7 @@ In addition, the following methods are available per version:
 | Name | Parameters | Description |
 |------|------------|-------------|
 | `get_name_for_version` | version_name | When `language` or `languages` is specified in `VERSIONS`, returns the most relevant name for this event and this version by auto-detecting the most relevant language for the user |
-| `get_field_for_version` | field_name, version_name, get_value=None<sup>[1](#get_value)</sup> | This is the same method called by the auto methods `get_{}_for_version` described above. |
+| `get_field_for_version` | field_name, version_name, get_value=None<sup>[1](#get_value)</sup>, language=None | This is the same method called by the auto methods `get_{}_for_version` described above. |
 | `get_status_for_version` | version_name | This is the same method called by the auto-properties `{}_status` described above. |
 | `get_translated_values_for_version` | field_name, version_name | When `language` or `languages` is specified in `VERSIONS`, return all the values for a translated field in that version. For example, if `WW` version has languages `['en', 'th']`, then it will return the value in English and Thai. This is useful if you have other translated fields than the `name` that should still be displayed per version. |
 | `get_values_per_languages_for_version` | field_name, version_name, get_value=None<sup>[1](#get_value)</sup> | Returns a dictionary with keys = languages, values = the value for that language and version |
@@ -186,7 +220,6 @@ These methods are directly available at the class level. In other words, you don
 | `get_version_info` | version_name, field_name, default=None | Returns any field specified in `VERSIONS`. Fail safe. |
 | `get_field_names_all_versions` | field_name | Returns all the actual field names for that field name: `['jp_start_date', 'ww_start_date']` |
 | `get_field_names_all_versions_and_languages` | field_name | When the field has values per language, return all the actual field names for that field name: `['jp_ja_image', 'ww_en_image', 'ww_th_image']` |
-| 
 
 ### Utils
 
