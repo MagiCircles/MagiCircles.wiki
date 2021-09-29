@@ -6,27 +6,13 @@ Events are a common collection for MagiCircles websites, especially those about 
 
 MagiCircles provides a bunch of abstract models and collections you can use to save some time and effort.
 
-- [Utils](#utils)
 - [BaseEvent Model](#baseevent-model)
 - [Base event model when multiple versions exist](#base-event-model-when-multiple-versions-exist)
+- [Utils](#utils)
 
 Also available & highly recommended with event models:
 
 - [[BaseEventCollection|Abstract collections]]
-
-### Utils
-
-Can be used with or without using the BaseEvent models.
-
-```python
-from magi.utils import eventToCountDownField
-```
-
-| Name | Description | Parameters | Return value |
-|------|-------------|------------|--------------|
-| toCountDownField | Returns a countdown field that can be added to the list of fields displayed under an item in list view or item view, for example using `get_extra_fields` | date, field_name=None, verbose_name=None, sentence=None, classes=None, icon=None, image=None | dict (see [[MagiFields]]) |
-| eventToCountDownField | Auto-determines which date to display based on event status and returns a countdown field made using `toCountDownField` | start_date, end_date, field_name=None, verbose_name=None | dict (see [[MagiFields]]) |
-
 
 ### BaseEvent model
 
@@ -47,21 +33,14 @@ It contains:
 
 `event.status` can be access to know the status of the event. For details of what status can be, see `getEventStatus` in [[Python Utils]].
 
+The following variables can be set in your Event model to customize it:
+- `STATUS_STARTS_WITHIN`: Number of days. By default, `event.status` returns "starts_soon" 3 days before the start date. You can set the value to 0 to never get "starts_soon".
+- `STATUS_ENDS_WITHIN`: Number of days. By default, `event.status` returns "ended_recently" 3 days after the end date. You can set the value to 0 to never get "ended_recently".
+
 ### Base event model when multiple versions exist
 
-Just like `BaseEvent`, it contains:
-- a name (translatable)
-- a description (allowing markdown)
-
-It also contains, for each version, using the prefix specified in `VERSIONS`:
-- a start date
-- an end date
-- an image
-
-`${PROJECT}/models.py`:
 ```python
 from collections import OrderedDict
-from magi.abstract_models import getBaseEventWithVersions
 
 VERSIONS = OrderedDict((
     ('JP', {
@@ -73,14 +52,36 @@ VERSIONS = OrderedDict((
         'prefix': 'ww_',
     }),
 ))
-
-class Event(getBaseEventWithVersions(VERSIONS)):
-    ...
 ```
 
 `VERSIONS` is an ordered dict with values being dicts containing:
 - required: `translation`, `prefix`
 - optional: `language`, `languages`, `image`, `icon`, `timezone`, `timezones`
+
+To create an Event model using `VERSIONS`, you'll need to call `getBaseEventWithVersions`:
+
+`${PROJECT}/models.py`:
+
+```python
+from magi.abstract_models import getBaseEventWithVersions
+
+class Event(getBaseEventWithVersions(VERSIONS)):
+    ...
+```
+
+Just like `BaseEvent`, your Event model will contain:
+- a name (translatable)
+- a description (allowing markdown)
+
+It also contains, for each version, using the prefix specified in `VERSIONS`:
+- a start date (Example: `ww_start_date`, `jp_start_date`)
+- an end date (Example: `ww_end_date`, `jp_end_date`)
+
+If languages are specified for each version, it will contain, for each language for each version:
+- an image (Example: `ww_en_image`, `ww_th_image`, `jp_ja_image`)
+
+Otherwise, it will contain for each version:
+- an image (Example: `ww_image`, `jp_image`)
 
 `getBaseEventWithVersions` allows a few optional parameters:
 
@@ -91,9 +92,11 @@ class Event(getBaseEventWithVersions(VERSIONS)):
 | `fallbacks` | See `Properties per version` | dict of `field name` -> `bool`<br>Ex: { '{}image': False } |
 | `defaults` | See `Utils per version` and `Properties per version` | dict of field name -> default value<br>Ex: { '{}image': 'default.png' } |
 
+Your Event model will also provide a few utility methods and properties for you:
+
 ##### Properties per version
 
-All the default fields and custom fields will be available per version using their prefix as native model fields (`extra_fields`). Ex: `ww_image`.
+All the default fields and custom fields will be available per version using their prefix as native model fields (`extra_fields`). Ex: `ww_start_date`.
 
 The following utility properties are also available:
 
@@ -104,25 +107,40 @@ The following utility properties are also available:
 
 ##### Properties with auto-detected version
 
-`relevant_{}` properties will automatically be available for all the fields, including the default ones and your custom ones (`extra_fields`). These properties will automatically determine the relevant value to return within the available versions.
+All the fields with prefixes are also accessible without prefixes: when `ww_start_date` and `jp_start_date` exist, accessing `relevant_start_date` will give you the most relevant start date based on what's more relevant for the current user.
+
+These properties will automatically be available for all the fields, including the default ones and your custom ones (`extra_fields`). These properties will automatically determine the relevant value to return within the available versions.
+
+All the fields per language per version will also have a shortcut property. For example, if Worldwide version is available in English and Thai, you'll be able to access the images with `ww_en_image` and `ww_th_image`, but you'll also be able to access `ww_image`: it will simply automatically determine which image to give you based on which version is more relevant to the current user.
 
 ```python
 event = models.Event.objects.get(pk=1)
-print event.versions # [ "WW" ]
-event.relevant_image # will return value of ww_image
+print event.relevant_versions # [ "WW" ]
+print django.utils.translation.get_language() # "en"
+event.image # will return value of ww_en_image
 ```
 
 By default, if none of the "relevant" versions have a value, it will try to fallback to other versions that have a value.
 
-This can be disabled by setting `fallbacks` to False for the given field name. Finally, if no value is available in any version (or fallback is disabled), it will return what's in `defaults` for the given field, or None.
-
-##### Other properties
+This can be disabled by setting `fallbacks` to False (as a parameter when calling `getBaseEventWithVersions`) for the given field name. Finally, if no value is available in any version (or fallback is disabled), it will return what's in `defaults` (as a parameter when calling `getBaseEventWithVersions`) for the given field, or `None`.
 
 | Name | Description |
 |------|-------------|
-| `relevant_version` | Returns the most relevant version for this event |
+| `relevant_version` | The most relevant version for this event |
+| `relevant_versions` | The most relevant versions for this event |
+| `opened_versions` | Which versions would be opened by default when viewing the details of an event (item view). Opened versions checks for relevancy without taking into account which version(s) the current user plays or which language the current user prefers. |
 | `relevant_name` | When `language` or `languages` is specified in `VERSIONS`, returns the most relevant name for this event by auto-detecting the most relevant language for the user |
-| `image` | A shortcut to `relevant_image` |
+
+##### Other properties
+
+| Name | Description | Example |
+|------|-------------|---------|
+| `FIELDS_PER_VERSION` | List of fields per version | `['{}start_date', '{}end_date']` |
+| `ALL_FIELDS_PER_VERSION` | Actual fields names per version | `['jp_start_date', 'jp_end_date', 'ww_start_date', 'ww_end_date']` |
+| `FIELDS_PER_VERSION_AND_LANGUAGE` | List of fields per language per version | `['image']` |
+| `ALL_FIELDS_PER_VERSION_AND_LANGUAGE` | Actual fields names per language per version | `['jp_ja_image', 'ww_en_image', 'ww_th_image']` |
+| `FIELDS_PER_VERSION_AND_LANGUAGE_BY_LANGUAGE` | Same, but as a dictionary per language | `{'en': ['ww_en_image'], 'th': ['ww_th_image'], 'ja': ['jp_ja_image']}` |
+| `ALL_FIELDS_BY_VERSION` | Actual fields names of all the fields per version, including per language per version, as a dictionary per version | `{ 'JP': ['jp_start_date', 'jp_end_date', 'jp_ja_image'], 'WW': ['ww_start_date', 'ww_end_date', 'ww_en_image', 'ww_th_image'] }` |
 
 ##### Methods per version
 
@@ -138,16 +156,19 @@ In addition, the following methods are available per version:
 | Name | Parameters | Description |
 |------|------------|-------------|
 | `get_name_for_version` | version_name | When `language` or `languages` is specified in `VERSIONS`, returns the most relevant name for this event and this version by auto-detecting the most relevant language for the user |
-| `get_field_for_version` | field_name, version_name, get_value=None | This is the same method called by the auto methods `get_{}_for_version` described above. |
+| `get_field_for_version` | field_name, version_name, get_value=None<sup>[1](#get_value)</sup> | This is the same method called by the auto methods `get_{}_for_version` described above. |
 | `get_status_for_version` | version_name | This is the same method called by the auto-properties `{}_status` described above. |
-| `get_translated_values_for_version` | field_name, version_name | When `language` or `languages` is specified in `VERSIONS`, return all the values for a translated field in that version. For example, if `WW` version has languages `['en', 'zh-hant']`, then it will return the value in English and Chinese. This is useful if you have other translated fields than the `name` that should still be displayed per version. |
+| `get_translated_values_for_version` | field_name, version_name | When `language` or `languages` is specified in `VERSIONS`, return all the values for a translated field in that version. For example, if `WW` version has languages `['en', 'th']`, then it will return the value in English and Thai. This is useful if you have other translated fields than the `name` that should still be displayed per version. |
+| `get_values_per_languages_for_version` | field_name, version_name, get_value=None<sup>[1](#get_value)</sup> | Returns a dictionary with keys = languages, values = the value for that language and version |
+| `get_value_of_relevant_language_for_version` | field_name, version_name, default=None | Returns the value for the most relevant language for a given version. |
+| `get_relevant_translated_value_for_version` | field_name, version_name, fallback=False, default=None | For text fields with translations (like "name"), return the translated value for the most relevant language for a given version. This is useful if you have other translated fields than the `name` that should still be displayed per version. |
 
 ##### Methods with auto-detected version
 
 | Name | Parameters | Description |
 |------|------------|-------------|
 | `get_relevant_name` | return_version=False | This is the same method called when accessing `relevant_name`, but allows an optional parameter to return the version name |
-| `get_field_for_relevant_version` | field_name, default=None, get_value=None, return_version=False, fallback=True | Get the value of a field for the most relevant version. It's the same method called by the auto properties `relevant_{}` described above, but allows more flexibility using parameters. |
+| `get_field_for_relevant_version` | field_name, default=None, get_value=None<sup>[1](#get_value)</sup, return_version=False, fallback=True | Get the value of a field for the most relevant version. It's the same method called by the auto properties `relevant_{}` described above, but allows more flexibility using parameters. |
 | `get_translated_value_for_relevant_version` | field_name, default=None, return_version=False | When `language` or `languages` is specified in `VERSIONS`, get the value of a translated field for the most relevant version by auto-detecting the most relevant language for the user |
 
 ##### Class methods
@@ -160,7 +181,57 @@ These methods are directly available at the class level. In other words, you don
 | `get_version_image` | version_name | Returns the value specified in `VERSIONS` for given version |
 | `get_version_icon` | version_name | Returns the value specified in `VERSIONS` for given version |
 | `get_field_name_for_version` | field_name, version_name | Returns the name of a field for a given version. For ex: `models.Event.get_field_name_for_version('{}name', 'WW')` will return `"ww_name"` |
+| `get_field_name_for_version_and_language` | field_name, version_name, language | Returns the name of a field for a given version and language. For ex: `models.Event.get_field_name_for_version_and_language('{}image', 'WW', 'en') will return `"ww_en_image"`. |
 | `get_version_languages` | version_name | Returns the list of languages for a given version |
 | `get_version_info` | version_name, field_name, default=None | Returns any field specified in `VERSIONS`. Fail safe. |
+| `get_field_names_all_versions` | field_name | Returns all the actual field names for that field name: `['jp_start_date', 'ww_start_date']` |
+| `get_field_names_all_versions_and_languages` | field_name | When the field has values per language, return all the actual field names for that field name: `['jp_ja_image', 'ww_en_image', 'ww_th_image']` |
+| 
 
+### Utils
+
+Can be used with or without using the BaseEvent models.
+
+```python
+from magi.utils import eventToCountDownField
+```
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+| toCountDownField | Returns a countdown field that can be added to the list of fields displayed under an item in list view or item view, for example using `get_extra_fields` | date, field_name=None, verbose_name=None, sentence=None, classes=None, icon=None, image=None | dict (see [[MagiFields]]) |
+| eventToCountDownField | Auto-determines which date to display based on event status and returns a countdown field made using `toCountDownField` | start_date, end_date, field_name=None, verbose_name=None | dict (see [[MagiFields]]) |
+
+Please also note that most methods available for event models also exist as standalone utility functions with a camel case equivalent.
+
+Example:
+
+```python
+from versions_utils import getFieldForRelevantVersion
+
+event = models.Event.objects.get(id=1)
+event.get_field_for_relevant_version('start_date')
+getFieldForRelevantVersion(e, 'start_date') # will return the same thing as above
+```
+
+***
+
+
+### How are relevant versions determined?
+
+In order of relevancy:
+- The current user is filtering the list of events by a certain version ("See all Worldwide events")
+- The event in this version is currently running ("current")
+- The event in this version starts soon or ended recently
+- The current user plays that version (has an account with that version)
+- The current user prefers a language in which that version exists (ex: Speaks Japanese and `jp` version is available in Japanese)
+- Fallback to first version specified in VERSIONS list
+
+Please note that if you're calling functions to check which version(s) is/are relevant, some parameters are available to let you bypass some of these criterion.
+
+
+# Footnotes
+
+<a name="get_value">1</a>: `get_value` is a lambda that transforms the value for you. It takes as parameters: item, version_name, version.
+
+## ℹ︎ See also: [[BaseEventCollection|Abstract collections]]
 # → Next: [[Form utils]]
