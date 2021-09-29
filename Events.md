@@ -92,7 +92,7 @@ Otherwise, it will contain for each version:
 | `fallbacks` | See `Properties per version` | dict of `field name` -> `bool`<br>Ex: { '{}image': False } |
 | `defaults` | See `Utils per version` and `Properties per version` | dict of field name -> default value<br>Ex: { '{}image': 'default.png' } |
 
-In this example, the list of cards given during an event varies depending on which version, so we want to have a cards field per version. We also have a "banner" that varies depending on which version AND language. We also want an utility property to check if the version has a name.
+In this example, the list of cards given during an event varies depending on which version, so we want to have a cards field per version. We also have a "banner" that varies depending on which version AND language. We also want an utility property to check if the version has a start date.
 
 `${PROJECT}/models.py`:
 ```python
