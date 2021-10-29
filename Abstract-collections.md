@@ -16,12 +16,24 @@ class EventCollection(_BaseEventCollection):
     queryset = models.Event.objects.all()
 ```
 
+##### Update icons and images
+
+ℹ️  For images, the same settings and methods are available! Just replace "icon" with "image".
+
 - Available settings:
 
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
-| base_fields_icons | To use instead of `fields_icons` when setting icons for fields that are not per version or language. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | <code>base_fields_icons = _BaseEventCollection.base_fields_icons.copy()<br>base_fields_icons.update({ 'boost_value': 'statistics' })</code> |
-| fields_icons_per_version | Set icons for fields that are per version. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | 
+| base_fields_icons | To use instead of `fields_icons` when setting icons for fields that are not per version or language. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | ```base_fields_icons = _BaseEventCollection.base_fields_icons.copy()```<br>```base_fields_icons.update({ 'boost_value': 'statistics' })``` |
+| fields_icons_per_version | Set icons for fields that are per version. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | ```fields_icons_per_version = _BaseEventCollection.fields_icons_per_version.copy()```<br>```fields_icons_per_version.update({ '{}start_date': 'event' })``` |
+| fields_icons_per_version_and_language | Same but for fields per version and language | | | |
+
+- Available methods (can be overridden):
+
+| Name | Description | Parameters | Return value | Default |
+|------|-------------|------------|--------------|---------|
+| get_fields_icons_per_version | Same as fields_icons_per_version but called dynamically | version_name, version | Dict | A bunch of icons already set |
+| get_fields_icons_per_version_and_language | Same but for fields per version and language | version_name, version, language | | |
 
 ##### Form
 
