@@ -10,11 +10,18 @@ See [[Events]] for full details of how the generic event models work.
 
 `${PROJECT}/magicollections.py`:
 ```python
-from magi.abstract_collections import _BaseEventCollection
+from magi.abstract_collections import BaseEventCollection as _BaseEventCollection
 
 class EventCollection(_BaseEventCollection):
     queryset = models.Event.objects.all()
 ```
+
+- Available settings:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| base_fields_icons | To use instead of `fields_icons` when setting icons for fields that are not per version or language. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | <code>base_fields_icons = _BaseEventCollection.base_fields_icons.copy()<br>base_fields_icons.update({ 'boost_value': 'statistics' })</code> |
+| fields_icons_per_version | Set icons for fields that are per version. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | 
 
 ##### Form
 
