@@ -87,4 +87,16 @@ If your events have "versions", you can also use `getBaseEventWithVersions`.
 
 ##### ℹ︎ See also: [[Events]]
 
+### Event participations
+
+`${PROJECT}/models.py`:
+```python
+from magi.abstract_models import BaseEventParticipation
+
+class EventParticipation(BaseEventParticipation):
+    ...
+```
+
+##### ℹ︎ See also: [[Events]]
+
 # → Next: [[MagiForm collections]]
