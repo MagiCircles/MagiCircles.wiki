@@ -15,7 +15,7 @@ MagiCircles provides a bunch of abstract models and collections you can use to s
     - [BaseEventParticipationCollection](#baseeventparticipationcollection)
 - **More**:
     - [Utils](#utils)
-    - [How are relevant versions determined?](#how-are-relevant-versions-determined-)
+    - [How are relevant versions determined?](#how-are-relevant-versions-determined)
 
 ## Models
 
