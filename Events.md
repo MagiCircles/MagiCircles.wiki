@@ -169,6 +169,7 @@ This can be disabled by setting `fallbacks` to False (as a parameter when callin
 | `relevant_versions` | The most relevant versions for this event |
 | `opened_versions` | Which versions would be opened by default when viewing the details of an event (item view). Opened versions checks for relevancy without taking into account which version(s) the current user plays or which language the current user prefers. |
 | `relevant_name` | When `language` or `languages` is specified in `VERSIONS`, returns the most relevant name for this event by auto-detecting the most relevant language for the user |
+| `versions_display_order` | List of versions, sorted by recommended display order (opened first, then other relevant versions, then all other versions) |
 
 ##### Other properties
 
