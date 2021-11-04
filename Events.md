@@ -250,6 +250,8 @@ class EventParticipation(BaseEventParticipation):
 
 ## Collections
 
+### BaseEventCollection
+
 `BaseEventCollection` only works with a model made from `BaseEvent` (with or without versions).
 
 `${PROJECT}/magicollections.py`:
@@ -343,9 +345,9 @@ class EventCollection(_BaseEventCollection):
 | fields_exclude_per_version | Will exclude given fields for all versions | [] | `['{}start_date']` |
 | fields_exclude_per_version_and_language | Will exclude given fields for all versions and languages | [] | `['{}image']` |
 
-##### Collectibles
+### BaseEventParticipationCollection
 
-Assuming you have an [EventParticipation](https://github.com/MagiCircles/MagiCircles/wiki/Events#baseeventparticipation-model) model in `${PROJECT}/models.py` (see [Abstract models](https://github.com/MagiCircles/MagiCircles/wiki/Events#baseeventparticipation-model)), you can link it to your collection like so:
+Assuming you have an [EventParticipation](https://github.com/MagiCircles/MagiCircles/wiki/Events#baseeventparticipation-model) model in `${PROJECT}/models.py` (see [Abstract models](https://github.com/MagiCircles/MagiCircles/wiki/Events#baseeventparticipation-model)), you can link it to your event collection like so:
 
 `${PROJECT}/magicollections.py`:
 ```python
@@ -353,6 +355,8 @@ class EventCollection(_BaseEventCollection):
     ...
     collectible = models.EventParticipation
 ```
+
+A base event participation collection will get setup automatically.
 
 ***
 
