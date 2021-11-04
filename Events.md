@@ -238,15 +238,11 @@ class EventParticipation(BaseEventParticipation):
 
 The collection name is `eventparticipation`.
 
-It contains:
-- an account
-- an event
-
-It assumes that your event model is simply called "Event". If you're using a different model name (in this example, "Gacha"):
+It contains an account, and you need to add an event foreign key yourself.
 
 ```python
-class GachaParticipation(BaseEventParticipation):
-   event = models.ForeignKey(Gacha, related_name='participations', verbose_name=_('Gacha'))
+class EventParticipation(BaseEventParticipation):
+   event = models.ForeignKey(Event, related_name='participations', verbose_name=_('Event'))
 ```
 
 ***
