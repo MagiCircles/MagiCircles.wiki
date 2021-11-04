@@ -9,10 +9,12 @@ MagiCircles provides a bunch of abstract models and collections you can use to s
 - [BaseEvent Model](#baseevent-model)
 - [Base event model when multiple versions exist](#base-event-model-when-multiple-versions-exist)
 - [Utils](#utils)
+- [BaseEventParticipation Model](#baseeventparticipation-model)
 
 Also available & highly recommended with event models:
 
 - [[BaseEventCollection|Abstract collections]]
+- [[BaseEventParticipationCollection|Abstract collections]]
 
 ### BaseEvent model
 
@@ -261,6 +263,28 @@ In order of relevancy:
 
 Please note that if you're calling functions to check which version(s) is/are relevant, some parameters are available to let you bypass some of these criterion.
 
+### BaseEventParticipation model
+
+`${PROJECT}/models.py`:
+```python
+from magi.abstract_models import BaseEventParticipation
+
+class EventParticipation(BaseEventParticipation):
+    ...
+```
+
+The collection name is `eventparticipation`.
+
+It contains:
+- an account
+- an event
+
+It assumes that your event model is simply called "Event". If you're using a different model name (in this example, "Gacha"):
+
+```python
+class GachaParticipation(BaseEventParticipation):
+   event = models.ForeignKey(Gacha, related_name='participations', verbose_name=_('Gacha'))
+```
 
 # Footnotes
 
