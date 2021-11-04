@@ -12,7 +12,7 @@ MagiCircles provides a bunch of abstract models and collections you can use to s
     - [BaseEventParticipation Model](#baseeventparticipation-model)
 - **Collections**:
     - [BaseEventCollection](#baseeventcollection)
-    - [[BaseEventParticipationCollection](#baseeventparticipationcollection)
+    - [BaseEventParticipationCollection](#baseeventparticipationcollection)
 - **More**:
     - [Utils](#utils)
     - [How are relevant versions determined?](#how-are-relevant-versions-determined-)
