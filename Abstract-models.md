@@ -99,4 +99,4 @@ class EventParticipation(BaseEventParticipation):
 
 ##### ℹ︎ See also: [[Events]]
 
-# → Next: [[MagiForm collections]]
+# → Next: [[Abstract collections]]
