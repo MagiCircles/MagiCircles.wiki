@@ -6,15 +6,18 @@ Events are a common collection for MagiCircles websites, especially those about 
 
 MagiCircles provides a bunch of abstract models and collections you can use to save some time and effort.
 
-- [BaseEvent Model](#baseevent-model)
-- [Base event model when multiple versions exist](#base-event-model-when-multiple-versions-exist)
-- [Utils](#utils)
-- [BaseEventParticipation Model](#baseeventparticipation-model)
+- **Models**:
+    - [BaseEvent Model](#baseevent-model)
+    - [Base event model when multiple versions exist](#base-event-model-when-multiple-versions-exist)
+    - [BaseEventParticipation Model](#baseeventparticipation-model)
+- **Collections**:
+    - [BaseEventCollection](#baseeventcollection)
+    - [[BaseEventParticipationCollection](#baseeventparticipationcollection)
+- **More**:
+    - [Utils](#utils)
+    - [How are relevant versions determined?](#how-are-relevant-versions-determined-)
 
-Also available & highly recommended with event models:
-
-- [[BaseEventCollection|Abstract collections]]
-- [[BaseEventParticipationCollection|Abstract collections]]
+## Models
 
 ### BaseEvent model
 
@@ -223,6 +226,106 @@ These methods are directly available at the class level. In other words, you don
 | `get_field_names_all_versions` | field_name | Returns all the actual field names for that field name: `['jp_start_date', 'ww_start_date']` |
 | `get_field_names_all_versions_and_languages` | field_name | When the field has values per language, return all the actual field names for that field name: `['jp_ja_image', 'ww_en_image', 'ww_th_image']` |
 
+### BaseEventParticipation model
+
+`${PROJECT}/models.py`:
+```python
+from magi.abstract_models import BaseEventParticipation
+
+class EventParticipation(BaseEventParticipation):
+    ...
+```
+
+The collection name is `eventparticipation`.
+
+It contains:
+- an account
+- an event
+
+It assumes that your event model is simply called "Event". If you're using a different model name (in this example, "Gacha"):
+
+```python
+class GachaParticipation(BaseEventParticipation):
+   event = models.ForeignKey(Gacha, related_name='participations', verbose_name=_('Gacha'))
+```
+
+***
+
+## Collections
+
+`BaseEventCollection` only works with a model made from `BaseEvent` (with or without versions).
+
+`${PROJECT}/magicollections.py`:
+```python
+from magi.abstract_collections import BaseEventCollection as _BaseEventCollection
+
+class EventCollection(_BaseEventCollection):
+    queryset = models.Event.objects.all()
+```
+
+##### Update icons and images
+
+ℹ️  For images, the same settings and methods are available! Just replace "icon" with "image".
+
+- Available settings:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| base_fields_icons | To use instead of `fields_icons` when setting icons for fields that are not per version or language. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | ```base_fields_icons = _BaseEventCollection.base_fields_icons.copy()```<br>```base_fields_icons.update({ 'boost_value': 'statistics' })``` |
+| fields_icons_per_version | Set icons for fields that are per version. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | ```fields_icons_per_version = _BaseEventCollection.fields_icons_per_version.copy()```<br>```fields_icons_per_version.update({ '{}start_date': 'event' })``` |
+| fields_icons_per_version_and_language | Same but for fields per version and language | | | |
+
+- Available methods (can be overridden):
+
+| Name | Description | Parameters | Return value | Default |
+|------|-------------|------------|--------------|---------|
+| get_fields_icons_per_version | Same as fields_icons_per_version but called dynamically | version_name, version | Dict | A bunch of icons already set |
+| get_fields_icons_per_version_and_language | Same but for fields per version and language | version_name, version, language | | |
+
+##### Form
+
+The `BaseEventCollection` comes with:
+- a form class
+- a filter form class (in list view)
+
+The form class that can be overridden like so:
+
+`${PROJECT}/magicollections.py`:
+```python
+from . import forms
+
+class EventCollection(_BaseEventCollection):
+    ...
+    def to_form_class(self):
+        self._form_class = forms.to_EventForm(self)
+```
+
+`${PROJECT}/forms.py`:
+```python
+from magi.forms import to_EventForm as _to_EventForm
+
+def to_EventForm(cls):
+    form_class = _to_EventForm(cls)
+    class _EventForm(form_class):
+        ...
+    return _EventForm
+```
+
+##### Collectibles
+
+Assuming you have an [EventParticipation](https://github.com/MagiCircles/MagiCircles/wiki/Events#baseeventparticipation-model) model in `${PROJECT}/models.py` (see [Abstract models](https://github.com/MagiCircles/MagiCircles/wiki/Events#baseeventparticipation-model)), you can link it to your collection like so:
+
+`${PROJECT}/magicollections.py`:
+```python
+class EventCollection(_BaseEventCollection):
+    ...
+    collectible = models.EventParticipation
+```
+
+***
+
+## More
+
 ### Utils
 
 Can be used with or without using the BaseEvent models.
@@ -248,9 +351,6 @@ event.get_field_for_relevant_version('start_date')
 getFieldForRelevantVersion(e, 'start_date') # will return the same thing as above
 ```
 
-***
-
-
 ### How are relevant versions determined?
 
 In order of relevancy:
@@ -263,30 +363,10 @@ In order of relevancy:
 
 Please note that if you're calling functions to check which version(s) is/are relevant, some parameters are available to let you bypass some of these criterion.
 
-### BaseEventParticipation model
+***
 
-`${PROJECT}/models.py`:
-```python
-from magi.abstract_models import BaseEventParticipation
 
-class EventParticipation(BaseEventParticipation):
-    ...
-```
-
-The collection name is `eventparticipation`.
-
-It contains:
-- an account
-- an event
-
-It assumes that your event model is simply called "Event". If you're using a different model name (in this example, "Gacha"):
-
-```python
-class GachaParticipation(BaseEventParticipation):
-   event = models.ForeignKey(Gacha, related_name='participations', verbose_name=_('Gacha'))
-```
-
-# Footnotes
+## Footnotes
 
 <a name="get_value">1</a>: `get_value` is a lambda that transforms the value for you. It takes as parameters: item, version_name, version.
 
