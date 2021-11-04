@@ -263,6 +263,10 @@ class EventCollection(_BaseEventCollection):
     queryset = models.Event.objects.all()
 ```
 
+- [Update icons and images](#update-icons-and-images)
+- [Form and filter form](#form-and-filter-form)
+- [Item view](#item-view)
+
 ##### Update icons and images
 
 ℹ️  For images, the same settings and methods are available! Just replace "icon" with "image".
@@ -282,23 +286,13 @@ class EventCollection(_BaseEventCollection):
 | get_fields_icons_per_version | Same as fields_icons_per_version but called dynamically | version_name, version | Dict | A bunch of icons already set |
 | get_fields_icons_per_version_and_language | Same but for fields per version and language | version_name, version, language | | |
 
-##### Form
+##### Form and filter form
 
 The `BaseEventCollection` comes with:
 - a form class
 - a filter form class (in list view)
 
-The form class that can be overridden like so:
-
-`${PROJECT}/magicollections.py`:
-```python
-from . import forms
-
-class EventCollection(_BaseEventCollection):
-    ...
-    def to_form_class(self):
-        self._form_class = forms.to_EventForm(self)
-```
+The form class can be overridden like so:
 
 `${PROJECT}/forms.py`:
 ```python
@@ -310,6 +304,47 @@ def to_EventForm(cls):
         ...
     return _EventForm
 ```
+
+`${PROJECT}/magicollections.py`:
+```python
+from . import forms
+
+class EventCollection(_BaseEventCollection):
+    ...
+    def to_form_class(self):
+        self._form_class = forms.to_EventForm(self)
+```
+
+To override the filter form class:
+
+`${PROJECT}/forms.py`:
+```python
+from magi.forms import to_EventFilterForm as _to_EventFilterForm
+
+def to_EventFilterForm(cls):
+    form_class = _to_EventFilterForm(cls)
+    class _EventFilterForm(form_class):
+        ...
+    return _EventFilterForm
+```
+
+`${PROJECT}/magicollections.py`:
+```python
+class EventCollection(_BaseEventCollection):
+    class ListView(_BaseEventCollection.ListView):
+        def to_filter_form_class(self):
+            self._filter_form = forms.to_EventFilterForm(self)
+```
+
+##### Item view
+
+- Item views contain the following settings (can be overriden):
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| fields_order_before | Because fields_order gets generated automatically based on relevant versions, you can set the order of all the other fields with this value. | ['name', 'c_versions'] | |
+| fields_exclude_per_version | Will exclude given fields for all versions | [] | `['{}start_date']` |
+| fields_exclude_per_version_and_language | Will exclude given fields for all versions and languages | [] | `['{}image']` |
 
 ##### Collectibles
 
@@ -370,5 +405,4 @@ Please note that if you're calling functions to check which version(s) is/are re
 
 <a name="get_value">1</a>: `get_value` is a lambda that transforms the value for you. It takes as parameters: item, version_name, version.
 
-## ℹ︎ See also: [[BaseEventCollection|Abstract collections]]
 # → Next: [[Form utils]]
