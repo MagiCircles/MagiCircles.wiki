@@ -37,6 +37,7 @@ III. **[[References]]**
     - [[Edit view|MagiCollection settings in Edit view]]
     - [[Account collection settings]]
 - [[Abstract models]]
+- [[Abstract collections]]
 - [[MagiForm settings]]
 - [[MagiFiltersForm settings]]
 - [[Single pages settings]]
