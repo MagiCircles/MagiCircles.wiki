@@ -60,8 +60,15 @@ VERSIONS = OrderedDict((
 ```
 
 `VERSIONS` is an ordered dict with values being dicts containing:
-- required: `translation`, `prefix`
-- optional: `language`, `languages`, `image`, `icon`, `timezone`, `timezones`
+
+| Key | Value | Example | Default |
+|-----|-------|---------|---------|
+| `translation` | Full version name | `_('Japanese version')` | ***required*** |
+| `prefix` | Prefix used for each field per version | `jp_` | ***required*** |
+| `language` | Language in which this version is. You can also set `languages` (list) if there are multiple languages. | `ja` | All languages |
+| `image` | Used in forms and filters when selecting a version | `language/ja` | None |
+| `icon` | Used in forms and filters when selecting a version | `jp` | None |
+| `timezone` | In which timezone should dates be displayed for this version? (In addition to local time) You can also set `timezones` (list) if you want to display multiple timezones. | `Asia/Tokyo` | Only local time gets displayed |
 
 To create an Event model using `VERSIONS`, you'll need to call `getBaseEventWithVersions`:
 
