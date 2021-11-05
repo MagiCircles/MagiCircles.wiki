@@ -184,7 +184,7 @@ This can be disabled by setting `fallbacks` to False (as a parameter when callin
 |------|-------------|---------|
 | `FIELDS_PER_VERSION` | List of fields per version | `['{}start_date', '{}end_date']` |
 | `ALL_FIELDS_PER_VERSION` | Actual fields names per version | `['jp_start_date', 'jp_end_date', 'ww_start_date', 'ww_end_date']` |
-| `FIELDS_PER_VERSION_AND_LANGUAGE` | List of fields per language per version | `['image']` |
+| `FIELDS_PER_VERSION_AND_LANGUAGE` | List of fields per language per version | `['{}image']` |
 | `ALL_FIELDS_PER_VERSION_AND_LANGUAGE` | Actual fields names per language per version | `['jp_ja_image', 'ww_en_image', 'ww_th_image']` |
 | `FIELDS_PER_VERSION_AND_LANGUAGE_BY_LANGUAGE` | Same, but as a dictionary per language | `{'en': ['ww_en_image'], 'th': ['ww_th_image'], 'ja': ['jp_ja_image']}` |
 | `ALL_FIELDS_BY_VERSION` | Actual fields names of all the fields per version, including per language per version, as a dictionary per version | `{ 'JP': ['jp_start_date', 'jp_end_date', 'jp_ja_image'], 'WW': ['ww_start_date', 'ww_end_date', 'ww_en_image', 'ww_th_image'] }` |
