@@ -232,8 +232,7 @@ These methods are directly available at the class level. In other words, you don
 | `get_field_name_for_version_and_language` | field_name, version_name, language | Returns the name of a field for a given version and language. For ex: `models.Event.get_field_name_for_version_and_language('{}image', 'WW', 'en') will return `"ww_en_image"`. |
 | `get_version_languages` | version_name | Returns the list of languages for a given version |
 | `get_version_info` | version_name, field_name, default=None | Returns any field specified in `VERSIONS`. Fail safe. |
-| `get_field_names_all_versions` | field_name | Returns all the actual field names for that field name: `['jp_start_date', 'ww_start_date']` |
-| `get_field_names_all_versions_and_languages` | field_name | When the field has values per language, return all the actual field names for that field name: `['jp_ja_image', 'ww_en_image', 'ww_th_image']` |
+| `get_all_versions_field_names` | field_name | Returns all the actual field names for that field name: `['jp_start_date', 'ww_start_date']` (works with fields per version and language too) |
 
 ### BaseEventParticipation model
 
