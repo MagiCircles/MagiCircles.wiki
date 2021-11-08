@@ -277,6 +277,16 @@ class EventCollection(_BaseEventCollection):
 
 ℹ️  For images, the same settings and methods are available! Just replace "icon" with "image".
 
+###### For BaseEvent models (without versions)
+
+- Available settings:
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| base_fields_icons | To use instead of `fields_icons` when setting icons. Make sure you extend the existing value instead of overriding it | A bunch of icons already set | ```base_fields_icons = _BaseEventCollection.base_fields_icons.copy()```<br>```base_fields_icons.update({ 'boost_value': 'statistics' })``` |
+
+###### With versions
+
 - Available settings:
 
 | Key | Value | Default | Example |
@@ -349,6 +359,7 @@ class EventCollection(_BaseEventCollection):
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
 | fields_order_before | Because fields_order gets generated automatically based on relevant versions, you can set the order of all the other fields with this value. | ['name', 'c_versions'] | |
+| fields_exclude_before | To use instead of `fields_exclude` for fields that are not per version or per version and language. Make sure you extend it and not override it. | [] | ```fields_exclude_before = _BaseEventCollection.ItemView.fields_exclude_before + ['boost_value']``` |
 | fields_exclude_per_version | Will exclude given fields for all versions | [] | `['{}start_date']` |
 | fields_exclude_per_version_and_language | Will exclude given fields for all versions and languages | [] | `['{}image']` |
 
