@@ -390,6 +390,10 @@ from magi.utils import eventToCountDownField
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
+| getRelevantVersion | Returns the most relevant version | request=None, exclude_versions=[],<br>***Either:*** (item=None)<br>***Or:*** (versions=None, versions_statuses=None)<br>check_filtered_choice=True, check_status=True, check_accounts=True, check_language=True, fallback_to_first=True | The name of the relevant version or None |
+| getRelevantVersions | Return the list of most relevant versions, order by relevance | Same as `getRelevantVersion` | List |
+| getAllVersionsOrderedByRelevance | Returns all the version names with relevant versions first | Same as `getRelevantVersion` | List |
+| sortByRelevantVersions | Changes the order of a queryset to sort by relevant version(s) | queryset, sorted_field_name='{}start_date' and the same parameters as `getRelevantVersion` | Queryset |
 | toCountDownField | Returns a countdown field that can be added to the list of fields displayed under an item in list view or item view, for example using `get_extra_fields` | date, field_name=None, verbose_name=None, sentence=None, classes=None, icon=None, image=None | dict (see [[MagiFields]]) |
 | eventToCountDownField | Auto-determines which date to display based on event status and returns a countdown field made using `toCountDownField` | start_date, end_date, field_name=None, verbose_name=None | dict (see [[MagiFields]]) |
 
