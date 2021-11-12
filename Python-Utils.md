@@ -46,7 +46,6 @@ print ordinalNumber(1) # 1st
 
 # ↓ Content
 
-- [[String utils]]
 - [[Access MagiCollections]]
 - [[Optimize or resize images]]
 - [[Validators]]
