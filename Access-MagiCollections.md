@@ -18,4 +18,4 @@
 
 Both are not recommended, and you'll usually find other ways to get the information you need than by accessing the collection object.
 
-# → Next: [[Optimize images with TinyPNG]]
+# → Next: [[Optimize or resize images]]
