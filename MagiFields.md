@@ -109,8 +109,8 @@ In both cases, `reverse_related` is a list of dictionaries. Each dictionary can 
 
 | Key | Value | Default | Example |
 |-----|-------|---------|---------|
-| `icon_for_prefetched` | The flaticon to display on the left of the field. | `icon` set in the collection associated with this model, if any | `cards` |
-| `image_for_prefetched` | The image to display on the left of the field. | `image` set in the collection associated with this model, if any | `property(lambda _s: staticImageURL('cards.png'))` |
+| `icon_for_prefetched` | The flaticon to display on the left of the field. | `icon` set in the collection associated with this model, if any | `'cards'` |
+| `image_for_prefetched` | The image to display on the left of the field. | `image` set in the collection associated with this model, if any | `'cards.png'` |
 | `template_for_prefetched` | An HTML template that will be included to display the prefetched items. Items will be available in the `items` variable | Will display a list of link or images based on what was configured in `reverse_related` | `'list_of_cards.html'`<br>```<ul>{% for item in items %}<li>{{ item.t_name }}</li>{% endfor %}</ul>``` |
 
 ### Show a mini gallery or a list of links
