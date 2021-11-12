@@ -105,6 +105,14 @@ In both cases, `reverse_related` is a list of dictionaries. Each dictionary can 
 | `to_preset` | None | Link to a preset to see all (See "Suggestions" in [[MagiFiltersForm]]). Can be a callable that takes the item as a parameter. | '4-stars' |
 | `show_first` | False | Should the fields show up closer to the beginning of the fields or the end? | |
 
+**Some settings can also be set within the concerned model.** For example, if we're trying to customize the item view of an Idol to show the cards of that idol, the settings above would be set in the `Idol` collection. The following settings, on the other hand, would be set within the `Card` model. They would be applied to any other collection displaying cards, not just `Idol`.
+
+| Key | Value | Default | Example |
+|-----|-------|---------|---------|
+| `icon_for_prefetched` | The flaticon to display on the left of the field. | `icon` set in the collection associated with this model, if any | `cards` |
+| `image_for_prefetched` | The image to display on the left of the field. | `image` set in the collection associated with this model, if any | `property(lambda _s: staticImageURL('cards.png'))` |
+| `template_for_prefetched` | An HTML template that will be included to display the prefetched items. Items will be available in the `items` variable | Will display a list of link or images based on what was configured in `reverse_related` | `'list_of_cards.html'`<br>```<ul>{% for item in items %}<li>{{ item.t_name }}</li>{% endfor %}</ul>``` |
+
 ### Show a mini gallery or a list of links
 
 You need to prefetch the items in your queryset.
