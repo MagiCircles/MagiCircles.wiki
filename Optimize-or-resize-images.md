@@ -64,14 +64,6 @@ The following utils functions all return a Django `ImageFile` and take as parame
 - `return_data`, when set to `True`, will return the resulting image data in addition to the `ImageFile`
 - `return_pil_image`, when set to `True`, will return the `Image` from `PIL` library in addition to the `ImageFile`
 
-| Function name | Description | Settings | Example |
-|---------------|-------------|----------|---------|
-| | | | Original image: ![](https://i.imgur.com/AdHBM9n.png) *1386x640* |
-| `imageSquareThumbnailFromData` | Will make a square thumbnail by cropping out any extra | size=200 | ![](https://i.imgur.com/usibP8N.png) *250x250* |
-| `imageThumbnailFromData` | Will resize an image to fit within the given width and height but keep original ratio. Doesn't add extra pixels, so the resulting image will not be always be the given size. | width=200, height=200 | ![](https://i.imgur.com/v3Nn45b.png) *250x115* |
-| `imageResizeScaleFromData` | Same as `imageThumbnailFromData` but resulting width/height is calculated by MagiCircles. I'm honestly not sure why I wrote this function manually. | width=200, height=200 | ![](https://i.imgur.com/38JUJ4q.png) *250x115* |
-| `imageResizeFromData | Will resize the image to the given width and height, stretching it if needed. | width=200, height=200 | ![](https://i.imgur.com/Uk7a1tP.png) *250x250* |
-
 ```python
 from magi.utils import imageSquareThumbnailFromData
 
@@ -79,5 +71,14 @@ f = open('image.png', 'r+')
 idol.image = imageSquareThumbnailFromData(f.read(), 'maki.png', size=250)
 idol.save()
 ```
+
+| Function name | Description | Settings | Example |
+|---------------|-------------|----------|---------|
+| | | | Original image: ![](https://i.imgur.com/AdHBM9n.png) *1386x640* |
+| `imageSquareThumbnailFromData` | Will make a square thumbnail by cropping out any extra | size=200 | ![](https://i.imgur.com/usibP8N.png) *250x250* |
+| `imageThumbnailFromData` | Will resize an image to fit within the given width and height but keep original ratio. Doesn't add extra pixels, so the resulting image will not be always be the given size. | width=200, height=200 | ![](https://i.imgur.com/v3Nn45b.png) *250x115* |
+| `imageResizeScaleFromData` | Same as `imageThumbnailFromData` but resulting width/height is calculated by MagiCircles. I'm honestly not sure why I wrote this function manually. | width=200, height=200 | ![](https://i.imgur.com/38JUJ4q.png) *250x115* |
+| `imageResizeFromData` | Will resize the image to the given width and height, stretching it if needed. | width=200, height=200 | ![](https://i.imgur.com/Uk7a1tP.png) *250x250* |
+
 
 # → Next: [[Validators]]
