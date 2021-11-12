@@ -112,6 +112,8 @@ This is recommended for all the images in the main items that are visited the mo
 
 It doesn't make sense to have both compressed thumbnails and compressed images (see above) if the images only show up at the top of the item or in the list, because the compressed image will always be used, and not the compressed thumbnail.
 
+It's also recommended to resize images to the max width they can be displayed at, using `tinypng_settings` in your model (See [[Optimize or resize images]] for how to configure these settings).
+
 `${PROJECT}/models.py`:
 ```python
 from magi.models import uploadItem, uploadTthumb
@@ -131,6 +133,8 @@ Example:
 #### Non-compressed thumbnails
 
 This is recommended for user generated content, specifically collectibles, because users may upload very large images which can cost us + users a lot to lot in bandwidth when usually a simple thumbnail would be enough.
+
+It's also recommended to resize images to the max width they can be displayed at, using `thumbnail_size` in your model (See [[Optimize or resize images]] for how to configure these settings).
 
 Example: account screenshots, event ranking screenshots.
 
