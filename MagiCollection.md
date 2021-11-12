@@ -37,17 +37,17 @@ When you're creating a collection, make sure you make full use of all the featur
 - [ ] Contains a queryset, translated `title` and `plural_title`
 - [ ] Have either an `icon` or an `image`, for aesthetics
 - [ ] If it's reportable, provide `report_edit_templates` and `report_delete_templates`
-- [ ] Item view: fields are being customized if needed, `filter_cuteform` is provided for choices
-- [ ] List view: a filter form has been made to allow to search and filter through fields
-- [ ] Add and edit views: If the model can contain images, `multipart = True`
-- [ ] Add and edit views: If the model contains caches, make sure the `save` function of the form is overrided to call `update_cache` on the instance before saving it. If it relies on `ManyToMany` fields, that logic should be in `after_save` method of view.
+- [ ] Item view:
+    - [ ] Fields are being customized if needed, with [[MagiFields]] or using `display_` fields (see [[Customize views with MagiModel properties]])
+    - [ ] Fields have their icon or images set using `fields_icons` or `fields_images`, see [[MagiFields]]
+    - [ ] Many to many fields or reverse relations are displayed under the item view, see [[MagiFields]] (Reverse relations and many to many)
+- [ ] List view:
+    - [ ] Filter form has been made to allow to search and filter through fields
+    - [ ] `filter_cuteform` is provided to make choices pretty
+- [ ] Add and edit views:
+    - [ ] If the model contains caches, make sure the `save` function of the form is overrided to call `update_cache` on the instance before saving it. If it relies on `ManyToMany` fields, that logic should be in `after_save` method of view.
 
 If it's one of the main items such as characters, cards, etc:
-- [ ] `reportable = False`
-- [ ] `blockable = False`
 - [ ] Has a `share_image`
-- [ ] Add and edit views: `staff_required = True`
-- [ ] Add and edit views: `permissions_required = ['manage_main_items']`
-- [ ] Edit view: `allow_delete = True`
 
 # → Next: [[MagiForm]]
