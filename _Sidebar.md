@@ -63,7 +63,7 @@ IV. **[[Utils]]**
 - [[Form utils]]
 - [[Python utils]]
     - [[Access MagiCollections]]
-    - [[Optimize images with TinyPNG]]
+    - [[Optimize or resize images]]
     - [[Validators]]
     - [[Translations utils]]
     - [[Avoid generating translation terms for terms already available in Django framework]]
