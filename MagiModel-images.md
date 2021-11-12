@@ -55,7 +55,7 @@ The compressed images will be used in list view or at the top of the item detail
 
 For other images in the main models that only show up in the list of details in the item view, it's recommended to use thumbnails instead (see below).
 
-It's also recommended to resize the images in the list to the max width they can be displayed at, using `tinypng_settings` in your model (See [[Optimize images with TinyPNG]] for how to configure these settings).
+It's also recommended to resize the images in the list to the max width they can be displayed at, using `tinypng_settings` in your model (See [[Optimize or resize images]] for how to configure these settings).
 
 Because each compressed image costs $0.009, and $0.018 when compressed + resized, it is not recommended to compress images that are created by users (activities, collectibles, etc) or not viewed often.
 
@@ -227,4 +227,5 @@ In the default Item view, they'll be displayed like so, with links to open them 
 
 ![](https://i.imgur.com/u9dnV66.png)
 
+# ℹ︎ See also: [[Optimize or resize images]]
 # → Next: [[DateTime fields]]
