@@ -12,7 +12,7 @@ By default, the following settings will be generated / data will be cached.
 |---------------------------|-------------|------|
 | `STAFF_CONFIGURATIONS` | Staff configurations get cached (see [[Allow your staff team to change configurations]]) | Dict |
 | `LATEST_NEWS` | Banners saved in staff configurations get cached (see "Latest news" below)<br>Banners to celebrate characters birthdays get cached (see [[Characters]] and "Latest news" below) | Dict |
-| `FAVORITE_CHARACTERS`, `OTHER_CHARACTERS_KEYS`, `FAVORITE_CHARACTERS_BIRTHDAYS`, `FAVORITE_CHARACTERS_BIRTHDAY_TODAY`, `FAVORITE_CHARACTERS_NAMES`, `{character_type}`, `{character_type}_BIRTHDAYS`, `{character_type}_BIRTHDAY_TODAY`, `{character_type}_NAMES` | Favorite characters and other characters options get cached (see "[[Characters]] below) |  Lists |
+| `FAVORITE _CHARACTERS`, `OTHER _CHARACTERS_KEYS`, `FAVORITE _CHARACTERS _BIRTHDAYS`, `FAVORITE _CHARACTERS _BIRTHDAY_TODAY`, `FAVORITE _CHARACTERS _NAMES`, `{character_type}`, `{character_type} _BIRTHDAYS`, `{character_type} _BIRTHDAY_TODAY`, `{character_type}_NAMES` | Favorite characters and other characters options get cached (see "[[Characters]] below) |  Lists |
 | `HOMEPAGE_ARTS` | See [[Background illustrations]] | List of dicts |
 | `BACKGROUNDS` | See [[Background illustrations]] | List of dicts |
 | `TOTAL_DONATORS` | Number of donators this month (See `DonateCollection` in [[Default collections]]) | Int |
