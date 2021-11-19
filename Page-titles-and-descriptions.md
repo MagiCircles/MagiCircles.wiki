@@ -119,4 +119,4 @@ def some_view(request, context):
 
 If you're not using the `boilerplate` for your page, you'll probably want to call `getNavbarPrefix` in `utils` as well.
 
-# → Next: [[Seasons]]
+# → Next: [[Characters]]
