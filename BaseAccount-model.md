@@ -40,7 +40,11 @@ If you want to personalize the templates and behavior of the default accounts, y
 
 Note that you can't remove any model field in `BaseAccount`. If you don't want to use one, just delete it from the fields in the form so it never gets populated.
 
+Consider using `MobileGameAccount`, an abstract model that extends `BaseAccount` and adds fields that are extremely common when the site covers a mobile game. See [[Abstract models]].
+
 ##### Friend ID
+
+***ℹ️  Already available if you use `MobileGameAccount`, see [[Abstract models]].***
 
 ```python
 class Account(BaseAccount):
@@ -78,6 +82,8 @@ If you keep the default profile displayer:
 
 ##### Self-service verifications
 
+***ℹ️  Already available if you use `MobileGameAccount`, see [[Abstract models]].***
+
 ```python
 class Account(BaseAccount):
     ...
@@ -97,6 +103,8 @@ It will also ask them to re-upload a screenshot every [[MAX_LEVEL_UP_STEP_BEFORE
 
 ##### Playground
 
+***ℹ️  Already available if you use `MobileGameAccount`, see [[Abstract models]].***
+
 ```python
 class Account(BaseAccount):
     ...
@@ -104,5 +112,7 @@ class Account(BaseAccount):
 ```
 
 Allows users to create test accounts that will be hidden from the leaderboard. They can set their account as playground when editing their account details.
+
+# ℹ︎ See also: [[Abstract models]]
 
 # → Next: [[Save choices values as integer rather than strings]]
