@@ -1,6 +1,6 @@
 *↑ Parent: [[Advanced tutorials]]*
 
-*← Previous: [[Page titles and descriptions]]*
+*← Previous: [[Characters]]*
 
 to do
 
