@@ -6,6 +6,7 @@
     - [[Disable activities]]
 - [[Translations]]
 - [[Page titles and descriptions]]
+- [[Characters]]
 - [[Seasons]]
 - [[Roles and permissions]]
 - [[Allow your staff team to change configurations]]
