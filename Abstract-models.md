@@ -9,6 +9,7 @@ MagiCircles provides some abstract models for you:
 - [A `BaseAccount` class](#baseaccount), which can be used in inheritance when creating your `Account` model (required).
 - [`AccountAsOwnerModel`](#accountasownermodel), useful for models that are linked to an `Account` instead of a `User`
 - [`CacheOwner`](#cacheowner), for any other model that doesn't have a `User` as an owner.
+| [`MobileGameAccount`](#mobilegameaccount), an extension of BaseAccount that provides fields that are very common in the context of mobile games
 - [A bunch of tools around events](#events), a common model
 
 ### BaseAccount
@@ -72,6 +73,32 @@ No extra field is added besides caching fields.
     - i_status, status, t_status
     - twitter
     - color, localized_color, hex_color, rgb_color, css_color
+
+### MobileGameAccount
+
+`${PROJECT}/models.py`:
+```python
+from magi.abstract_models import MobileGameAccount
+
+class Account(MobileGameAccount):
+    ...
+```
+
+In addition to all the fields in [[BaseAccount model]], the following fields are also available:
+
+| Field name | Type | Description | Default |
+|------------|------|-------------|---------|
+| `friend_id` | CharField(100) | Most games provide a friend ID or friend code you can share with other players to follow them in-game. Only accepts Numbers | None |
+| `show_friend_id` | BooleanField | Show or hide that code to other players? | `True` |
+| `accept_friend_requests` | NullBooleanField | Indicates to other players wether you'll accept their friend request or not | `True` |
+| `i_play_with` | [[Save choices values as integer rather than strings]] | Choices are: Thumbs, Fingers, Index, Hand, Other | None |
+| `i_os` | [[Save choices values as integer rather than strings]] | Operating System. Choices are: iOs, Android | None |
+| `device` | CharField(150) | The model of your device. Example: Nexus 5, iPhone 4, iPad 2, ... |
+| `screenshot` | ImageField | See "Self-service verifications" in [[BaseAccount model]] | None |
+| `_thumbnail_screenshot` | ImageField | See "Self-service verifications" in [[BaseAccount model]] and [[MagiModel images]] | None |
+| `level_on_screenshot_upload` | PositiveIntegerField | See "Self-service verifications" in [[BaseAccount model]] | None |
+| `is_hidden_from_leaderboard` | BooleanField | See "Self-service verifications" in [[BaseAccount model]] | `False` |
+| `is_playground` | BooleanField | See "Self-service verifications" in [[BaseAccount model]] | `False` |
 
 ### Events
 
