@@ -21,6 +21,7 @@ WIP script to generate all translations
         ('tr', _('Turkish')),
     )
     ```
+    If the language is at 100%, it should also be added to the MagiCircles repo, in `sample_project/sample_project/settings.py`.
 
 3. Check that the short code is the same for [Google Translate](https://translate.google.com/) by changing the source to the right language and looking at the URL value of `sl`. If it's different, update the function `googleTranslateFixLanguage` in `magi/utils.py`.
 
@@ -28,6 +29,7 @@ WIP script to generate all translations
 
 4. Upload the flag(s) image(s) to the static repository + S3
      In the static repository, the flag(s) should be in `static/img/language/tr.png` (create the folder if it doesn't exist).
+     If the language is at 100%, it should be added to the MagiCircles repo, in `magi/static/img/language/tr.png`
 
 5. Create and commit an empty file for the language(s):
 
