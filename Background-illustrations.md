@@ -12,9 +12,11 @@ Example of illustrations that can be used:
 
 Plain backgrounds (without any character) can be used:
 - [as profile backgrounds](#profiles)
-- [as homepage backgrounds (when foreground is specified)(#art)
+- [as homepage backgrounds (when foreground is specified)](#art)
 
 Set up backgrounds in settings, you can either use `BACKGROUNDS` or `GET_BACKGROUNDS`. See [[Website settings]].
+
+![](https://i.idol.st/u/user_images/UuC7CnOPPK9V5sHDMEF00Q1hXJoGY5.png)
 
 # Homepage
 
