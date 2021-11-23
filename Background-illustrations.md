@@ -8,6 +8,14 @@ Example of illustrations that can be used:
 
 ![Example of illustrations that can be used](https://i.imgur.com/X3QoKnL.png)
 
+# Backgrounds
+
+Plain backgrounds (without any character) can be used:
+- [as profile backgrounds](#profiles)
+- [as homepage backgrounds (when foreground is specified)(#art)
+
+Set up backgrounds in settings, you can either use `BACKGROUNDS` or `GET_BACKGROUNDS`. See [[Website settings]].
+
 # Homepage
 
 ## Background
