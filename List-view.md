@@ -1,0 +1,1 @@
+# **See [[MagiCollection settings in List view]]**
