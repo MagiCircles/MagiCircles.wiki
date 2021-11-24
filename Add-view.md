@@ -1,0 +1,1 @@
+# **See [[MagiCollection settings in Add view]]**
