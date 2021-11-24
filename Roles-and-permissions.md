@@ -100,10 +100,10 @@ ENABLED_PAGES['mini_game'] = {
 
 - The following methods can also be overriden or provided at collection level, view level or per page:
 
-| Only available for | Name | Description | Parameters | Return value | Default |
-|--------------------|------|-------------|------------|--------------|---------|
-| | `check_permissions` | Check if the current user has permissions to load this view. For collections and views, it should call its super. For pages, no need to call anything else. | request, context | For collections and views: None, should raise exceptions when the user doesn't have permissions<br>For pages: Bool | Will check permissions depending on the views settings (such as `staff_required`, etc.), and either raise `PermissionDenied` or `HttpRedirectException` |
-| [[Item view]], [[Edit view]] | `check_owner_permissions` | Will be called after getting the item and check if the current user has permissions to load this view | request, context, item | None, should raise exceptions when the user doesn't have permissions | Will check permissions depending on the view settings (`owner_only`) and either raise `PermissionDenied` or `HttpRedirectException`. |
+| Only available for | Name | Description | Parameters | Return value |
+|--------------------|------|-------------|------------|--------------|
+| | `check_permissions` | Check if the current user has permissions to load this view.<br>For collections and views, it should call its super. For pages, no need to call anything else.<br>By default, will check permissions depending on the views settings (such as `staff_required`, etc.), and either raise `PermissionDenied` or `HttpRedirectException` | request, context | For collections and views: None, should raise exceptions when the user doesn't have permissions<br>For pages: Bool |
+| [[Item view]], [[Edit view]] | `check_owner_permissions` | Will be called after getting the item and check if the current user has permissions to load this view<br>By default, will check permissions depending on the view settings (`owner_only`) and either raise `PermissionDenied` or `HttpRedirectException`. | request, context, item | None, should raise exceptions when the user doesn't have permissions |
 
 `${PROJECT}/magicollections.py`:
 ```python
