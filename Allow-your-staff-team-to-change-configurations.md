@@ -8,7 +8,8 @@ For this reason, MagiCircles provides "Staff configurations" which are stored in
 
 ![](https://i.imgur.com/kFanWs3.png)
 
-The staff configurations are then cached and updated every 24 hours via the [[generated settings|Use generated settings]].
+ℹ️ Staff configurations are then cached and updated every 24 hours via [[generated settings|Use generated settings]].
+
 
 1. Enable StaffConfiguration collection in `${PROJECT}/magicollections.py`:
 
@@ -19,35 +20,7 @@ The staff configurations are then cached and updated every 24 hours via the [[ge
         enabled = True
     ```
 
-2. If you don't have already, create a script to [[use generated settings]] and add it to your crontab (See [[Production Environment]]).
-
-3. Add to your generated settings `${PROJECT}/management/commands/generate_settings.py`:
-
-    ```python
-    from magi.tools import totalDonators, getStaffConfigurations
-
-    ...
-            print 'Get staff configurations'
-            staff_configurations, latest_news = getStaffConfigurations()
-
-    ...
-            generateSettings({
-                'STAFF_CONFIGURATIONS': staff_configurations,
-                ...
-            })
-    ```
-
-    If your generate settings script generates latest_news, make sure it concatenates them to the `latest_news` given by `getStaffConfigurations`.
-
-4. Add to your `${PROJECT}/settings.py`:
-
-```python
-from django.conf import settings as django_settings
-
-STAFF_CONFIGURATIONS = django_settings.STAFF_CONFIGURATIONS
-```
-
-5. The first time you enable staff configurations, on your local or in production, as well as whenever a new language gets added to the website, the database can be populated using:
+2. The first time you enable staff configurations, on your local or in production, as well as whenever a new language gets added to the website, the database can be populated using:
 
 ```shell
 python manage.py populate_staffconfigurations
