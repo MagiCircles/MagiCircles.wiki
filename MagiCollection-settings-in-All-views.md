@@ -30,14 +30,14 @@
 | share_image | Image displayed when sharing this view on social media (Facebook, Twitter, etc). Full URL. Can be specified in collection. | context, item=None | String URL | `share_image` in MagiCollection |
 | extra_context | Allows you to add extra context, typically for your templates. Called after most of the logic for the view has been executed already. [Example](https://gist.github.com/db0company/819ec1900fb207f865be69b92ce62c8e#file-magicirclesexamples-py-L20)  | context | dictionary | Just returns the context |
 | get_queryset | Queryset used to retrieve the item(s). Can be specified in collection. | queryset, parameters, request | Django queryset | `get_queryset` in MagiCollection |
-| check_permissions | Check if the current user has permissions to load this view | request, context | None, should raise exceptions when the user doesn't have permissions. | Will check permissions depending on the views settings (such as `staff_required`, etc.), and either raise `PermissionDenied` or `HttpRedirectException` |
-| check_owner_permissions | Only for ItemView and EditView, will be called after getting the item and check if the current user has permissions to load this view | request, context, item | None, should raise exceptions when the user doesn't have permissions | Will check permissions depending on the view settings (`owner_only`) and either raise `PermissionDenied` or `HttpRedirectException`.
+| check_permissions | See [[Roles and permissions]] | | | |
+| check_owner_permissions | See [[Roles and permissions]] | | | |
 
 - All views provide the following methods (not meant to be overriden):
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
-| has_permissions | Calls `check_permissions` and `check_owner_permissions`, catches exceptions and returns True or False | request, context, item=None | True or False |
+| has_permissions |  See [[Roles and permissions]] | | |
 | get_page_title | Get the title of the page | None | localized string |
 
 # ℹ︎ See also: [[Views]]
