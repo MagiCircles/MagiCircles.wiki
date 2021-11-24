@@ -6,7 +6,7 @@ Users can be in groups. These groups correspond to roles in the teams who make t
 
 You can learn more about the standard list of roles/groups in [the Circles user doc](https://github.com/MagiCircles/Circles/wiki/Roles).
 
-## Default groups
+# Default groups
 
 By default, MagiCircles already has a list of groups that are fully configures for you.
 
@@ -18,7 +18,7 @@ from pprint import pprint
 pprint(DEFAULT_GROUPS)
 ```
 
-## Add your own group
+# Add your own group
 
 You can add your own group or customize existing groups by copying and modifying the default list of groups in your website settings.
 
@@ -56,11 +56,13 @@ pprint(DEFAULT_GLOBAL_OUTSIDE_PERMISSIONS)
 
 Just like GROUPS, you can extend GLOBAL_OUTSIDE_PERMISSIONS in `${PROJECT}/settings.py`.
 
-## Permissions
+# Permissions
 
 A permission is represented by its name as a string. For example, Database maintainers have a permission called `manage_main_items`.
 
 Permissions to access certain parts of the site can be set per collection, per collection view, per page, or checked manually.
+
+## Permissions properties
 
 - The following properties are available to set at collection level, view level or per page:
 
@@ -94,6 +96,8 @@ ENABLED_PAGES['mini_game'] = {
 }
 ```
 
+## Permissions methods
+
 - The following methods can also be overriden or provided at collection level, view level or per page:
 
 | Only available for | Name | Description | Parameters | Return value | Default |
@@ -121,13 +125,15 @@ ENABLED_PAGES['taco_game'] = {
 }
 ```
 
+## Permissions tools
+
 - Views provide the following methods (not meant to be overriden):
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
 | has_permissions | Calls `check_permissions` and `check_owner_permissions`, catches exceptions and returns True or False | request, context, item=None | True or False |
 
-#### Check permissions manually
+## Check permissions manually
 
 The following utility functions are available in `magi.utils` to check permissions.
 
