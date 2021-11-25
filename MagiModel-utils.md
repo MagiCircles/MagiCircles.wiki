@@ -2,7 +2,7 @@
 
 # Within the model itself
 
-### Class methods
+## Class methods
 
 All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following **class methods**:
 
@@ -13,7 +13,7 @@ All your models that inherit from `MagiModel` or `BaseMagiModel` provide the fol
 | owner_collection | For example for account would return AccountCollection. | None | An instance of a MagiCollection or None |
 | owners_queryset | Get the queryset that could get you the fk_as_owner (see owner_ids) | user | queryset |
 
-### Methods
+## Methods
 
 All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following **methods**:
 
@@ -30,7 +30,7 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 | `get_item_url` | Set your own URL. Can be used to add parameters to an existing URL, for example, or to link to an external website. Will not work if item view is disabled. Use [`display_item_url`](https://github.com/MagiCircles/MagiCircles/wiki/Customize-views-with-MagiModel-properties/) for that. | ```property(lambda _s: u'/other_url?id={}'.format(_s.id))``` |
 | `get_ajax_item_url` | Same as `get_item_url` but for Ajax URL (opened in modal for example) | |
 
-### Tools
+## Tools
 
 All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the following **properties** (not meant to be overriden):
 
@@ -56,7 +56,7 @@ These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
 By defaults, unicode for `MagiModel` (not `BaseMagiModel`) will try to return `t_name`, then the value of `collection_title`, then the value of `collection_name`.
 
-### Optional properties
+## Optional properties
 
 In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may provide** the following optional **properties**:
 
@@ -97,6 +97,7 @@ from magi.utils import modelHasField
 - [[Store Markdown texts]]
 - [[Translate fields values in multiple languages]]
 - [[Store JSON]]
+- [[More model field types]]
 - [[Transform images before saving them]]
 - [[Check choices at form level instead of model level]]
 - [[Use an internal cache for foreign keys in models]]
