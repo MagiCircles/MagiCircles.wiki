@@ -66,7 +66,7 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 | `tinypng_settings` | See [[Optimize or resize images]] and [[MagiModel images]] | |
 | `icon_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
 | `image_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
-| `template_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
+| `template_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | `include/mini_card.html` |
 | `image_for_favorite_character` | If this model is used for favorite characters (see [[Characters]]), this can be used to specify which image to use | `property(lambda _s: _s.icon_image_url)` |
 | `display_item_url` | See [[Customize views with MagiModel properties]] | |
 | `display_ajax_item_url` | See [[Customize views with MagiModel properties]] | |
