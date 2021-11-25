@@ -14,7 +14,7 @@ Within your model, you may set the following properties in order to customize th
 | `share_image` | When someone shares the page on social media, an image preview shows up. It can be changed with this. | ```property(lambda _s: _s.idolized_image or _s.normal_image)``` | `share_image_in_list` |
 | `display_item_url` | URL to link to item (mostly used in list view). It will only replace it in this context of displaying it. To change the URL everywhere, use `get_item_url` (see [[MagiModel utils]]) | ```property(lambda _s: u'/other_url?id={}'.format(_s.id))``` | |
 | `display_ajax _item_url` | Same as `display_item_url` but for Ajax URL (opened in modal for example) | |
-| `{field_name}_HIDE_WHEN_DEFAULT` | 
+| `{field_name} _HIDE_WHEN _DEFAULT` | 
 
 ***
 
