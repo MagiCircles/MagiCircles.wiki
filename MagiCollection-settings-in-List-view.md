@@ -22,7 +22,7 @@ If the default template is used, it will show either the `image` in the instance
 | display_style | Choice between `rows` and `table`. Some features are not available in `table`, so you should prefer `rows` when possible. | `rows` | |
 | display_style_table_fields | When `display_style` is `table`, provide the list of fields displayed in the table | ['image', 'name'] | |
 | item_buttons_classes | Classes used for the buttons under items. Can be specified in collection. | Value from collection | |
-| item_template | Path of the HTML template in `${PROJECT}/templates/items/` to display the item (without `.html`). If you don't want to use the default one, it's highly recommended to use the standard name for custom templates. To do so, use `custom_item_template` in `magi.utils`. | "default_item_in_list" | "cardDetails" |
+| item_template | Path of the HTML template in `${PROJECT}/templates/items/` to display the item (without `.html`). If you don't want to use the default one, it's highly recommended to use the standard name for custom templates. To do so, use `custom_item_template` in `magi.utils`. | "default_item _in_list" | "cardDetails" |
 | item_padding | Padding (in px) around the item, only applied when using the default template. You can specify 1 number (same padding all around), a tuple of 2 numbers (vertical and horizontal padding) or 4 numbers (top, right, bottom, left). | 20 | |
 | before_template | Name of a template to include between the title (if shown) and the add buttons (if any) and results (without `.html`) | None | "include/beforeCards" |
 | after_template | Name of a template to include at the end of the list, when the last page loads (without `.html`), if you provide something in `extra_context` for this template, first check `if context['is_last_page']: ...` | None | "include/afterCards" |
@@ -50,6 +50,7 @@ If the default template is used, it will show either the `image` in the instance
 | show_item_buttons_in_one_line | Show butons under each item in one line? False = displays buttons each under the other. Can be specified in collection. | Value from collection | |
 | show_report_button | Should the report button be displayed under each item? Note: Will not be displayed regardless of this setting if the item is not reportable or reports are disabled globally. Can be specified in collection. If you're searching for a way to disable reports, use `reportable` in [[MagiCollection settings]]. | Value from collection | |
 | top_buttons_classes | Classes used for the top buttons. | `['btn', 'btn-lg', 'btn-block', 'btn-main']` | |
+| show_section_header_on_change | The list will be divided by section using this field name as the section headers. For example, idols can be divided by "unit", and the unit name will be displayed as the section header. It's important to make sure the default ordering matches that field | None (no sections) | 't_unit_name' |
 
 See also: [[MagiCollection settings in All views]].
 
