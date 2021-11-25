@@ -15,6 +15,6 @@ To set per view, when available, add `_in_list` for List view and `_item` for It
 | `html_attributes` | Dict of HTML attributes to add to the HTML element of an item in a list | `{ 'width': '500px' }` | `html_attributes_in_list`<br>`html_attributes_item` |
 | `share_image` | When someone shares the page on social media, an image preview shows up. It can be changed with this. | ```property(lambda _s: _s.idolized_image or _s.normal_image)``` | `share_image_in_list` |
 | `display_item_url` | URL to link to item (mostly used in list view). It will only replace it in this context of displaying it. To change the URL everywhere, use [`get_item_url`](https://github.com/MagiCircles/MagiCircles/wiki/MagiModel-utils/) | ```property(lambda _s: u'/other_url?id={}'.format(_s.id))``` | |
-| `display_ajax_item_url` | Same as `display_item_url` but for Ajax URL (opened in modal for example) | |
+| `display_ajax _item_url` | Same as `display_item_url` but for Ajax URL (opened in modal for example) | |
 
 # → Next: [[Events]]
