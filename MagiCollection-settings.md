@@ -56,12 +56,21 @@ See details of MainItemCollection and SubItemCollection at the end of this page.
 | add_sentence | Localized sentence you can use for a button to the AddView | 'Add card' | |
 | edit_sentence | Localized sentence you can use for a button to the EditView | 'Edit card' | |
 
+- All collections provide the following properties (not meant to be overridden):
+
+| Name | Description |
+|------|-------------|
+| model_name | Name of the model, in lowercarse. For example: Card → card |
+| all_views | A list that contains the list view, item view, add view and edit view |
+| is_first_collection | Is this the first collection users get redirect to after creating their account? |
+
 - All collections provide the following tools (not meant to be overridden):
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
 | get_add_url | Get the URL of the AddView for this collection | ajax=False, type=None | URL (string), example: `/cards/add/` or `/cards/add/rare/` (with type = `rare`) |
 | get_list_url | Get the URL of the ListView for this collection | ajax=False | URL (string), example: `/cards/` |
+| get_buttons_classes | Get classes to use for buttons | buttons_classes, request, context, item=None, size=None, block=None, color=None | List of strings |
 
 - Available methods (can be overridden):
 
