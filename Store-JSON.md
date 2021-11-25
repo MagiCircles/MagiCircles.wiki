@@ -35,4 +35,4 @@ This example features a dictionary, but any JSON serializable value would work a
 There is no specific support for form or item details for JSON fields, so they're mostly meant to be used internally and not be visible to users - though of course it's possible to configure your forms and views to use them anyway.
 
 # ℹ︎ See also: [[Store dictionaries]]
-# → Next: [[Transform images before saving them]]
+# → Next: [[More model field types]]
