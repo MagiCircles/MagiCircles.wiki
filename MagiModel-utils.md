@@ -1,8 +1,10 @@
 *↑ Parent: [[Utils]]*
 
-## Within the model itself
+# Within the model itself
 
-All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following class methods:
+### Class methods
+
+All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following **class methods**:
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
@@ -11,13 +13,26 @@ All your models that inherit from `MagiModel` or `BaseMagiModel` provide the fol
 | owner_collection | For example for account would return AccountCollection. | None | An instance of a MagiCollection or None |
 | owners_queryset | Get the queryset that could get you the fk_as_owner (see owner_ids) | user | queryset |
 
-All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following methods:
+### Methods
+
+All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following **methods**:
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
 | is_owner | Is the user in parameters the owner of this instance? | user | True or False |
 
-All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the following properties (not meant to be overriden):
+## Optional methods
+
+In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may provide** the following optional **methods**:
+
+| Key | Value | Example |
+|-----|-------|---------|
+| `get_item_url` | Set your own URL. Can be used to add parameters to an existing URL, for example, or to link to an external website. Will not work if item view is disabled. Use [`display_item_url`](https://github.com/MagiCircles/MagiCircles/wiki/Customize-views-with-MagiModel-properties/) for that. | ```property(lambda _s: u'/other_url?id={}'.format(_s.id))``` |
+| `get_ajax_item_url` | Same as `get_item_url` but for Ajax URL (opened in modal for example) | |
+
+### Tools
+
+All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the following **properties** (not meant to be overriden):
 
 | Key | Value | Example |
 |-----|-------|---------|
@@ -41,6 +56,22 @@ These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
 By defaults, unicode for `MagiModel` (not `BaseMagiModel`) will try to return `t_name`, then the value of `collection_title`, then the value of `collection_name`.
 
+### Optional properties
+
+In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may provide** the following optional **properties**:
+
+| Key | Value | Example |
+|-----|-------|---------|
+| `thumbnail_size` | See [[Optimize or resize images]] and [[MagiModel images]] | |
+| `tinypng_settings` | See [[Optimize or resize images]] and [[MagiModel images]] | |
+| `icon_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
+| `image_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
+| `template_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
+| `image_for_favorite_character` | If this model is used for favorite characters (see [[Characters]]), this can be used to specify which image to use | `property(lambda _s: _s.icon_image_url)` |
+| `display_item_url` | See [[Customize views with MagiModel properties]] | |
+| `display_ajax_item_url` | See [[Customize views with MagiModel properties]] | |
+| `selector_to_collected_item` | Example: Card has OwnedCard set as collectible. In OwnedCard, there's a foreign key to a card. This setting (in OwnedCardCollection) is the name of the foreign key. Defaults to `model_name` in card collection. See [[Collectible]]. | 'main_card' |
+
 ## Utils functions
 
 ```python
@@ -54,7 +85,6 @@ from magi.utils import modelHasField
 | modelGetField | Fail-safe way to get a field from a model by its name | model, field_name | field or None |
 | modelFieldVerbose | Get the verbose name specified in the model for that field. Ex: `_('Idol')` | model, field_name | Translated string |
 | modelFieldHelpText | Get the help text specified in the model for that field. | model, field_name | Translated string |
-
 
 # ↓ Content
 
