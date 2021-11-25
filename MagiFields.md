@@ -34,12 +34,12 @@ If you'd like, you can customize fields using some simple variables in your view
 | `fields_icons` | {} | In collection or view | Icons to be displayed on the left side of your fields, next to the fields names. See [[Flaticon]]. Dict values can be callables that take the item. | `{ 'name': 'id', 'height': 'measurements' }` |
 | `fields_images` | {} | In collection or view | Image to be displayed on the left side of your fields, next to the fields names. Can be full URLs or relative names. Dict values can be callables that take the item. | `{ 'cards': 'cards.png' }` |
 | `fields_order` | [] | In view | The order of the fields, how they'll be displayed. | `['name', 'birthday']` |
+| `get_fields_order` | None | In view | Same as `fields_order` but a method that takes `item` as a parameter | |
 | `fields_preselected` | [] | In view | Will automatically preselect foreign keys in your model (ex: `idol` in `card`) and display a field with its image (if any) and link to see full details. | `['idol']` |
 | `fields_prefetched` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them, one field for each. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
 | `fields_prefetched_together` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them in a mini gallery. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
 | `fields_extra` | [] | In view | If you need to display more fields that are not automatically retrieved from the model, you can specify them as a list of dictionaries. The details of the dictionary can be found below, under "Advanced fields customization" / "Return value" | |
-| `get_extra_fields` | Returns [] | Same as `fields_extra` but a method that takes `item` as a parameter. | |
-
+| `get_extra_fields` | Returns [] | In view | Same as `fields_extra` but a method that takes `item` as a parameter. | |
 
 Example:
 
