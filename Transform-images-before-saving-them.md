@@ -1,6 +1,6 @@
 *↑ Parent: [[MagiModel utils]]*
 
-*← Previous: [[Store JSON]]*
+*← Previous: [[More model field types]]*
 
 It's generally recommended to compress/resize images asynchronously and by keeping the original image.
 
