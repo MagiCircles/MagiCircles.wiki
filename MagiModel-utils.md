@@ -71,6 +71,9 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 | `display_item_url` | See [[Customize views with MagiModel properties]] | |
 | `display_ajax_item_url` | See [[Customize views with MagiModel properties]] | |
 | `selector_to_collected_item` | Example: Card has OwnedCard set as collectible. In OwnedCard, there's a foreign key to a card. This setting (in OwnedCardCollection) is the name of the foreign key. Defaults to `model_name` in card collection. See [[Collectible]]. | 'main_card' |
+| `birthday_banner` | See [[Characters]] | |
+| `birthday_banner_hide_title` | See [[Characters]] | |
+| `birthday_banner_css_class` | See [[Characters]] | |
 
 ## Utils functions
 
