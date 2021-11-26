@@ -22,4 +22,6 @@ To set that up, a bunch of settings are available:
 | OTHER _CHARACTERS_MODELS |  |  |
 | RANDOM_ART _FOR_CHARACTER | See ⎡[[Background illustrations]]⎦ | |
 
+TODO lookup "[[Characters]]" to check where this is referenced and what needs to be documented
+
 # → Next: [[Seasons]]
