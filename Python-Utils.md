@@ -20,6 +20,7 @@ print ordinalNumber(1) # 1st
 | emailContext | Lighter than globalContext, with just what's needed for an ajax view | request | dict |
 | failSafe | Allows to create one-liner for functions that may require to catch exceptions for error-handling. | f, exceptions=None, default=None | value returned by the function or default |
 | getAccountIdsFromSession | Get the list of account ids of the currently logged in user | request | list of ids |
+| getAccountVersionsFromSession | Get the list of versions of the current logged in user | request | list of version names |
 | getAge | Return the age of someone/something from a birth date. When using formatted, will return a translated string "5 years old" | birthdate, formatted=False | int or string |
 | getCurrentEvents | For models that have a start and end date, will return current events | queryset, prefix='', ends_within=0, starts_within=0, start_field_name='start_date', end_field_name='end_date' | queryset |
 | getEventStatus | Can be useful for anything that has a start date and end date (If ends_within and starts_within are not specified, `starts_soon` and `ended_recently` will never be returned) | start_date, end_date, ends_within=0, starts_within=0) | String: invalid / future / starts_soon / current / ended_recently / ended |
