@@ -11,46 +11,73 @@ WIP script to generate all translations
 
 # Add a new language
 
-1. Find the language(s) code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
+1. Where should the language be added?
+    - If he language is at 100%:
+        - The language should be added to the **MagiCircles** repo
+    - Otherwise:
+        - The language should be added to the **site** only
 
-2. Update `${PROJECT}_project/settings.py` to add the language(s), example:
+2. Find the language(s) code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
 
+3. Add the language to the list of available languages:
     ```python
     LANGUAGES = (
         ...
         ('tr', _('Turkish')),
     )
     ```
-    If the language is at 100%, it should also be added to the MagiCircles repo, in `sample_project/sample_project/settings.py`.
 
-3. Check that the short code is the same for [Google Translate](https://translate.google.com/) by changing the source to the right language and looking at the URL value of `sl`. If it's different, update the function `googleTranslateFixLanguage` in `magi/utils.py`.
+    - MagiCircles:
+        1. `sample_project/sample_project/settings.py`
+        2. For all the projects that use the latest version of MagiCircles:  `${PROJECT}_project/settings.py`
+    - Single site:
+        1. `${PROJECT}_project/settings.py`
 
-3. Download the flag(s) image(s) from [this list](https://github.com/MagiCircles/MagiCircles/tree/80d4b61c8acec97f3e25c568e1602605871420e1/magi/static/img/language)
+4. If the language uses a non-latin charset (example: Russian, Chinese, ...), it should be added to the list of non-latin languages (can only be done at MagiCircles level):
 
-4. Upload the flag(s) image(s) to the static repository + S3
-     In the static repository, the flag(s) should be in `static/img/language/tr.png` (create the folder if it doesn't exist).
-     If the language is at 100%, it should be added to the MagiCircles repo, in `magi/static/img/language/tr.png`
+    `magi/item_model.py`:
+    ```python
+    NON_LATIN_LANGUAGES = [... in [... , 'el']]
+    ```
 
-5. Create and commit an empty file for the language(s):
+5. If people who speak this language are more likely to not be able to speak English, it should be added to the default list of languages that cant speak English.
+
+    - MagiCircles:
+        - `magi/default_settings.py`, `DEFAULT_LANGUAGES_CANT_SPEAK_ENGLISH`
+    - Single site:
+        - `${PROJECT}/settings.py`, extend `LANGUAGES_CANT_SPEAK_ENGLISH`
+
+6. Check that the short code is the same for [Google Translate](https://translate.google.com/) by changing the source to the right language and looking at the URL value of `sl`. If it's different, update the function `googleTranslateFixLanguage` in `magi/utils.py`.
+
+7. Download the flag(s) image(s) from [this list](https://github.com/MagiCircles/MagiCircles/tree/80d4b61c8acec97f3e25c568e1602605871420e1/magi/static/img/language)
+
+8. Upload the flag(s) image(s) to the static repository + S3
+
+    - MagiCircles:
+        - Add to repo `magi/static/img/language/tr.png`
+        - Upload to all s3 of all sites in `static/img/language/`
+    - Single site:
+        - Add to repo `${PROJECT}/static/img/language/tr.png` (create the folder if it doesn't exist)
+        - Upload to s3 site `static/img/language/tr.png`
+
+9. Create and commit an empty file for the language(s):
 
     ```shell
     NEWLANGS='tr' # for multiple languages: 'ru fr zh_Hans de tr it id kr pt_BR pl zh_Hant ja es vi pt'
     for lang in $NEWLANGS; do mkdir -p $PROJECT/locale/$lang/LC_MESSAGES/ && touch $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
     for lang in $NEWLANGS; do git add $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
     git commit -m "Add new language(s) $NEWLANGS"
-    git push
     ```
 
-
-6. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
+10. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
 
    ![](https://i.imgur.com/Aygu6se.png)
 
     Make sure you check the box `Also get a .mo file with the same filename on export.`
 
-7. Export the translation from POEditor to GitHub.
+11. Export the translation from POEditor to GitHub.
 
-8. Pull on your local and test.
+12. Pull on your local and test.
 
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[Coding style]]
