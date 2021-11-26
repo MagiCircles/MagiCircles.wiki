@@ -38,6 +38,8 @@ class Idol(MagiModel):
     d_introduction_videos = YouTubeVideoTranslationsField(_('Introduction'), null=True)
 ```
 
+It also needs to be added to `translated_fields` in your collection, see [[Translate fields values in multiple languages]].
+
 #### Class methods
 
 | Name | Description | Parameters | Return value |
