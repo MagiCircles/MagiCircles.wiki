@@ -17,13 +17,12 @@ To provide translations of a field:
 `${PROJECT}/models.py`:
 ```python
 from django.conf import settings as django_settings
-
-TRANSLATION_LANGUAGES = [ l for l in django_settings.LANGUAGES if l[0] != 'en' ]
+from magi.item_model import ALL_ALT_LANGUAGES
 
 class Character(MagiModel):
     ...
     liked_food = models.CharField(_('Liked food'), max_length=100, null=True)
-    LIKED_FOODS_CHOICES = TRANSLATION_LANGUAGES
+    LIKED_FOODS_CHOICES = ALL_ALT_LANGUAGES
     d_liked_foods = models.TextField(_('Liked food'), null=True)
 ```
 
