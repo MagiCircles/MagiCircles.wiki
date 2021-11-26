@@ -278,15 +278,16 @@ If you need to add more logic to your fields, you can use the `to_fields` method
         - text
         - title_text (needs 'title', optional 'image')
         - text_annotation (needs 'annotation', which corresponds to a small, grey text under the main text)
-        - image (needs images with 'value', 'ajax_link')
-        - images
+        - image (needs 'value', 'ajax_link', optional 'not_new_window')
+        - images (needs images as list of images, same options as image + 'attributes', dict of key-value for HTML customization)
         - bool
         - list ('value' becomes a lit of values, optional `inline` to True  to have the items in a cluster instead of one under the other)
-        - list_links (needs 'links' with ['link', 'value' and optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
-        - link (needs 'link_text')
-        - image_link (needs 'link', 'link_text')
-        - images_links (needs images with ['value', 'link', 'link_text', optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
-        - button (needs 'link_text')
+        - list_links (needs 'links' with { 'link', 'value' and optional 'ajax_link', 'not_new_window'}, optional 'and_more' with { 'link', 'verbose_name' })
+        - link (needs 'link_text', optional 'not_new_window')
+        - image_link (needs 'link', 'link_text', optional 'not_new_window')
+        - images_links (needs images with { 'value', 'link', 'link_text', optional 'ajax_link', optional 'not_new_window' }, optional 'and_more' with 'link' and 'verbose_name')
+        - image_with_multiple_links (needs 'value', 'popover_title', 'links' with { 'value', 'verbose', optional 'not_new_window' }, optional 'background-size', )
+        - button (needs 'link_text', optional 'not_new_window')
         - text_with_link (needs 'link' and 'link_text', will show a 'View all' button, optional 'not_new_window')
         - timezone_datetime (needs 'ago' and 'timezones' list. can be 'local')
         - long_text
