@@ -27,6 +27,7 @@ print ordinalNumber(1) # 1st
 | getIndex | A fail-safe way to retrieve an item from a list at a given index | list, index, default=None | The item, or default |
 | getTranslatedName | Retrieve a t_ from a dict when thing and d_things exist in the dict | d, field_name='name', language=None | unicode |
 | globalContext | Default context required by MagiCircles | request | dict |
+| isAscii | Is a string only composed of valid ASCII characters? | string | Bool |
 | jsv | Transform any python value into a dumpable Javascript variable. The returned value should then be added to the `js_variables` dict in context. | value | string |
 | justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
 | localizeTimeOnly | Returns a string with formatted time.  Will not change the time but will display it differently based on localization. Ex: ‘en’ will show ‘3 p.m’, ‘it’ will show ’15:00:00`, `ko` will show `오후 3:00:00` | time (format: hh:mm:ss or hh:mm) | string |
