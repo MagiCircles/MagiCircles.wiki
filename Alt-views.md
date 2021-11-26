@@ -23,7 +23,7 @@ You can provide (which will override the value provided in [[MagiCollection sett
 - `item_padding`
 - `full_width`
 - `col_break`
-
+- `show_view_title`
 
 ```python
 class CardCollection(MagiCollection):
