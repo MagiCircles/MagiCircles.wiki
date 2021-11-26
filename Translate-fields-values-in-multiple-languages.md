@@ -30,7 +30,7 @@ class Character(MagiModel):
 ```python
 class CharacterCollection(MagiCollection):
     ...
-    translated_fields = ('liked_food',)
+    translated_fields = ['liked_food']
 ```
 
 If you want to be able to order by the value of the translated fields or need to access them directly from MySQL queries, you can also save the translations in separate fields:
@@ -60,7 +60,7 @@ The utilities of [[dictionary fields|Store dictionaries]] are also available (wh
 
 ```python
 character.liked_foods # { 'es': 'Macarrones con queso', 'ru': 'Макароны с сыром' }
-character.add_d('liked_foods', 'ja', u'チーズマカロニ')
+character.add_d('liked_foods', 'ja', u'マカロニ・アンド・チーズ')
 ```
 
 If you follow these steps, your form will look like this:
@@ -111,12 +111,12 @@ In that case, you can limit the languages like so:
 
 `${PROJECT}/models.py`:
 ```python
-from magi.item_model import ALL_ALT_LANGUAGES # Also available: NON_LATIN_LANGUAGES
+from magi.item_model import NON_LATIN_LANGUAGES
 
 class Character(MagiModel):
     ...
     name = models.CharField(_('Name'), max_length=100, null=True)
-    NAMES_CHOICES = ALL_ALT_LANGUAGES
+    NAMES_CHOICES = NON_LATIN_LANGUAGES
     d_names = models.TextField(_('Name'), null=True)
 ```
 
