@@ -287,7 +287,7 @@ If you need to add more logic to your fields, you can use the `to_fields` method
         - image_link (needs 'link', 'link_text')
         - images_links (needs images with ['value', 'link', 'link_text', optional 'ajax_link'], optional 'and_more' with 'link' and 'verbose_name')
         - button (needs 'link_text')
-        - text_with_link (needs 'link' and 'link_text', will show a 'View all' button)
+        - text_with_link (needs 'link' and 'link_text', will show a 'View all' button, optional 'not_new_window')
         - timezone_datetime (needs 'ago' and 'timezones' list. can be 'local')
         - long_text
        - alert (optional `alert_type`, `alert_flaticon`, `alert_button_link`, `alert_button_string`)
