@@ -24,4 +24,6 @@ To set that up, a bunch of settings are available:
 
 TODO lookup "[[Characters]]" to check where this is referenced and what needs to be documented
 
+presetsFromCharacters
+
 # → Next: [[Seasons]]
