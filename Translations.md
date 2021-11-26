@@ -71,7 +71,7 @@ WIP script to generate all translations
 
 10. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
 
-   ![](https://i.imgur.com/Aygu6se.png) Make sure you check the box `Also get a .mo file with the same filename on export.`
+   ![](https://i.imgur.com/Aygu6se.png) Make sure you check the box "Also get a .mo file with the same filename on export."
 
 11. Export the translation from POEditor to GitHub.
 
