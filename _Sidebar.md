@@ -55,6 +55,7 @@ IV. **[[Utils]]**
     - [[Store Markdown texts]]
     - [[Translate fields values in multiple languages]]
     - [[Store JSON]]
+    - [[More model field types]]
     - [[Transform images before saving them]]
     - [[Check choices at form level instead of model level]]
     - [[Use an internal cache for foreign keys in models]]
