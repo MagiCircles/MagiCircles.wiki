@@ -117,7 +117,7 @@ These are also very useful for SEO purpose, so it's recommended to set up a few 
 
 `presetsFromChoices` can be used to create presets based on [[i_ choices|Save choices values as integer rather than strings]].
 
-`presetsFromCharacters` can be used to create preset based on what's in [[FAVORITE_CHARACTERS|Website settings]].
+`presetsFromCharacters` can be used to create preset based on what's in `FAVORITE_CHARACTERS`. See [[Characters]].
 
 Example:
 
