@@ -45,6 +45,7 @@ print ordinalNumber(1) # 1st
 | templateVariables | Extract the list of variable keys of a given formattable string. Example: `templateVariables('hello {name}, do you like {thing}?')` will return `['name', 'thing']` | string | list of strings |
 | torfc2822 | Date format frequently used in Javascript | date | string |
 | tourldash | Takes any string and returns a URL-friendly string. Example: "Hi! You're awesome." becomes "Hi-You-re-awesome" | string | string |
+| updatedDict | Takes a dict and updates it then returns it, allowing one liner updates. Ex: `updatedDict(d, { 'fruit': 'banana', 'quantity': 2 }, {'a': 'b'}). Can take `copy=True` to make a copy of the dict instead of updating it. | d, *args, **kwargs | dict |
 
 # ↓ Content
 
