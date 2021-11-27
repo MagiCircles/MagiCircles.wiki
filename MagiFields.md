@@ -24,7 +24,7 @@ Here's the list of supported types and how they'll look like automatically:
 
 ![Preview of all kinds of to_field](https://i.imgur.com/SVPuiHC.png)
 
-## Customize the fields
+# Customize the fields
 
 If you'd like, you can customize fields using some simple variables in your views:
 
@@ -74,7 +74,7 @@ class Idol(MagiModel):
     display_birthday = property(lambda _s: date_format(_s.birthday, format='MONTH_DAY_FORMAT', use_l10n=True))
 ```
 
-## Reverse relations and many to many
+# Reverse relations and many to many
 
 An item can be linked with multiple items in 2 ways:
 - If other items have a foreign key to this item. Ex: Cards have an idol foreign key. So an idol is linked to multiple cards.
@@ -239,7 +239,34 @@ class Idol(MagiModel):
     ...
 ```
 
-## Advanced fields customization
+# Navigation
+
+If your items are ordered, you can add links to the next and previous items to ease navigation without having to go back to the list.
+
+| Name | Parameters | Return value |
+|------|------------|--------------|
+| `extraFieldsNavigation` | item, extra_fields, to_order_field_value=None, field_name='order', starts_at=1, to_queryset=None, to_image=None, allow_more_than_1=True | None, updates extra_fields in place |
+
+`to_queryset` takes `item`, `order_field_value` and `number_operation` (lambda that transforms the number, +1 or -1).
+
+![Navigation example](https://i.imgur.com/vqub3hw.png)
+
+`${PROJECT}/magicollections.py`:
+```python
+from magi.utils import extraFieldsNavigation
+
+class EpisodeCollection(MainItemCollection):
+    ...
+    class ItemView(EpisodeCollection.ItemView):
+        ...
+
+        def get_extra_fields(self, item):
+            extra_fields = super(EpisodeCollection.ItemView, self).get_extra_fields(item)
+            extraFieldsNavigation(item, extra_fields)
+            return extra_fields
+```
+
+# Advanced fields customization
 
 If you need to add more logic to your fields, you can use the `to_fields` method.
 
