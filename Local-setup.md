@@ -29,6 +29,15 @@ You will need to follow these steps only the first time you install your local d
       - [Install Bower](https://ruleoftech.com/2015/setting-up-bower-and-gulp-in-windows)
       - From this point on if you installed Git for Windows you can switch to using the Git BASH shell instead of the normal command line, there will be a few steps that are different for that, but mostly follow windows steps except that all `python manage.py` commands should be `winpty python manage.py` instead
 
+    - OS X
+
+        - [Install XCode Command line tools](https://developer.apple.com/download/all/)
+        - [Install Brew](https://brew.sh/)
+      ```shell
+      brew install python
+      pip3 install virtualenv
+      ```
+
 2. Setup the project's variables
 
     Depending on the project you're working on, set up these variables to make sure the rest of the tutorial runs smoothly:
@@ -55,7 +64,7 @@ You will need to follow these steps only the first time you install your local d
 
 4. Create a virtual environment to isolate the package dependencies locally
 
-    - Any unix / linux system:
+    - Any unix / linux system, including OS X:
 
       ```shell
       virtualenv --python=`which python2` env
