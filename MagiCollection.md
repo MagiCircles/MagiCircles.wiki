@@ -48,6 +48,6 @@ When you're creating a collection, make sure you make full use of all the featur
     - [ ] If the model contains caches, make sure the `save` function of the form is overrided to call `update_cache` on the instance before saving it. If it relies on `ManyToMany` fields, that logic should be in `after_save` method of view.
 
 If it's one of the main items such as characters, cards, etc:
-- [ ] Has a `share_image`
+- [ ] Has a `share_image` (or `auto_share_image` set to True)
 
 # → Next: [[MagiForm]]
