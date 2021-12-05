@@ -51,7 +51,7 @@ cd ${GITFOLDER}/
 5. Setup your local python working environment, install the dependencies and run your first website:
 
    ```shell
-   virtualenv env
+   virtualenv --python=`which python2` env
    source env/bin/activate
    pip install pip==9.0.1
    pip install -r requirements.txt
