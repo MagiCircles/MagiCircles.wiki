@@ -7,27 +7,7 @@
 Requirements
 ------------
 
-- Debian, Ubuntu, and variants:
-
-  ```shell
-  apt-get install libpython-dev libffi-dev python-virtualenv libmysqlclient-dev libssl-dev nodejs npm
-  npm install lessc bower
-  ```
-
-- Arch:
-
-  ```shell
-  pacman -S libffi python-virtualenv libmysqlclient libssl nodejs npm
-  npm install lessc bower
-  ```
-
-- OS X (install [brew](https://brew.sh/) if you don't have it):
-
-  ```shell
-  brew install python node
-  sudo pip install virtualenv
-  npm install lessc bower
-  ```
+See step 1 "Install pre-requirements" in [[Local setup]].
 
 Quick start
 -----------
