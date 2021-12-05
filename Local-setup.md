@@ -36,6 +36,9 @@ You will need to follow these steps only the first time you install your local d
       ```shell
       brew install python
       pip3 install virtualenv
+      brew install node
+      npm install -g bower
+      npm install -g less
       ```
 
 2. Setup the project's variables
