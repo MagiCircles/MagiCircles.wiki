@@ -79,7 +79,7 @@ To do so, just provide an attribute `{name}_filter` where `{name}` is the corres
 ```python
 from django import forms
 from django.db.models.fields import BLANK_CHOICE_DASH
-from magi.forms import MagiFiltersForm
+from magi.forms import MagiFiltersForm, MagiFilter
 from bang import models
 
 class CardFilterForm(MagiFiltersForm):
