@@ -23,7 +23,7 @@ This section allows you to get a website up and running in a few minutes. If you
 2. Pick a shortname for your website.
 
    ```shell
-   PROJECTNAME='hello'
+   PROJECT='hello'
    ```
 
 3. Copy the content of the folder called `sample_project` to your project:
@@ -42,10 +42,10 @@ cd ${GITFOLDER}/
 4. Rename the files and recursively replace the string `sample` with your shortname:
 
    ```shell
-   mv sample ${PROJECTNAME}
-   mv sample_project ${PROJECTNAME}_project
-   mv ${PROJECTNAME}/static/img/sample.png ${PROJECTNAME}/static/img/${PROJECTNAME}.png
-   for f in `grep -rl sample . | \grep -v '.git/' | \grep -E '.py$|.json$|.bowerrc$|.gitignore$'`; do echo $f; sed -i '' -e "s/sample/${PROJECTNAME}/g" $f; done
+   mv sample ${PROJECT}
+   mv sample_project ${PROJECT}_project
+   mv ${PROJECT}/static/img/sample.png ${PROJECT}/static/img/${PROJECT}.png
+   for f in `grep -rl sample . | \grep -v '.git/' | \grep -E '.py$|.json$|.bowerrc$|.gitignore$'`; do echo $f; sed -i '' -e "s/sample/${PROJECT}/g" $f; done
    ```
 
 5. Setup your local python working environment, install the dependencies and run your first website:
@@ -55,7 +55,7 @@ cd ${GITFOLDER}/
    source env/bin/activate
    pip install pip==9.0.1
    pip install -r requirements.txt
-   python manage.py makemigrations ${PROJECTNAME}
+   python manage.py makemigrations ${PROJECT}
    python manage.py migrate
    bower install
    python manage.py generate_css
@@ -70,11 +70,31 @@ Start coding!
 
 1. Initial commit
 
-```
-git add .gitignore .bowerrc bower.json manage.py requirements.txt ${PROJECTNAME} ${PROJECTNAME}_project
-git commit -m "Getting started with MagiCircles"
-git push
-```
+    1. If you want to have a separate repository for assets (recommended), create a static repo and push static files:
+        ```shell
+        echo -en "\n\n${PROJECT}/static/\n" >> .gitignore
+        git clone `echo ${GITHUB} | sed s/\\.git/-Static.git/` _tmp_static
+        mv ${PROJECT}/static/* _tmp_static/
+        rmdir ${PROJECT}/static
+        mv _tmp_static ${PROJECT}/static
+        echo -en "bower/\nuploaded/\n*.css\nlocal.less\nprod.less\nchristmas_theme.less\nchristmas_theme_prod.less\npride_theme.less\npride_theme_prod.less\n" > ${PROJECT}/static/.gitignore
+        cd ${PROJECT}/static/
+        git add .gitignore img/avatar.png img/game.png img/sample.png js/main.js less/style.less
+        git commit -m "Getting started with MagiCircles"
+        git push
+        ```
+        If you don't want to use a separate repo:
+        ```shell
+        git add ${PROJECT}/static/img/avatar.png ${PROJECT}/static/img/game.png ${PROJECT}/static/img/sample.png ${PROJECT}/static/js/main.js ${PROJECT}/static/less/style.less
+        ```
+
+    2. Push initial files:
+
+        ```shell
+        git add .gitignore .bowerrc bower.json manage.py requirements.txt ${PROJECT}/*.py ${PROJECT}/locale ${PROJECT}/migrations ${PROJECT}/templates ${PROJECT}_project
+        git commit -m "Getting started with MagiCircles"
+        git push
+        ```
 
 2. Create an admin or staff
 
