@@ -107,7 +107,7 @@
     virtualenv --python=`which python2` env
     source env/bin/activate
     pip install pip==9.0.1
-    pip install -r requirements.txt
+    pip install -r requirements.txt && pip install --no-deps django-ses==1.0.2 && pip install boto3
     ```
 
 1. Configure NGINX:
