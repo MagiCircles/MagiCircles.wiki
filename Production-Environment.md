@@ -9,7 +9,7 @@
     - [ ] `SITE_URL`
     - [ ] `SITE_STATIC_URL`
     - [ ] `DISQUS_SHORTNAME` (create it [here](https://disqus.com/admin/create/))
-    - [ ] `GOOGLE_ANALYTICS` (create it [here](https://analytics.google.com/analytics/web/#/a59453399w210758754p202537448/admin/property/create))
+    - [ ] `GOOGLE_ANALYTICS` (create it [here](https://analytics.google.com/analytics/web/#/a59453399w210758754p202537448/admin/property/create), be sure to click Show advanced options, then turn on the switch for Create a Universal Analytics property)
 - [ ] The following [[Website settings]] are not required, but highly recommended:
     - [ ] `CORNER_POPUP_IMAGE`
     - [ ] `DONATE_IMAGE`
