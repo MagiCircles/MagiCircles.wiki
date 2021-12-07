@@ -377,6 +377,28 @@
             </CORSRule>
             </CORSConfiguration>
             ```
+            If it asks for JSON:
+            ```json
+                       [
+               {
+                   "AllowedHeaders": [
+                       "Authorization"
+                   ],
+                   "AllowedMethods": [
+                       "GET",
+                       "HEAD",
+                       "POST"
+                   ],
+                   "AllowedOrigins": [
+                       "*"
+                   ],
+                   "ExposeHeaders": [
+                       "Content-Length"
+                   ],
+                   "MaxAgeSeconds": 3000
+               }
+           ]
+           ```
 
     1. Generate the static files and upload them to the newly created S3 instance. This needs to be done on your local instance on your own computer. If you don't have one, follow [[Local setup]].
 
