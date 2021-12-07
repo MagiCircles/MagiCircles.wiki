@@ -408,6 +408,7 @@
         # ↑ add: STATIC_ROOT = 'collected'
         python manage.py collectstatic
         find . -name '.DS_Store' -type f -delete # Delete files created by OS X
+        rm -r collected/uploaded # Delete uploaded files meant for tests
         ```
 
         Upload the content of the `collected` folder to the new S3 bucket in a folder called `static`.
