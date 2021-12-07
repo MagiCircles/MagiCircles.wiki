@@ -17,7 +17,7 @@
     - [ ] `ABOUT_PHOTO`
     - [ ] `HASHTAGS`
 - [ ] Check that you don't have any polluting file in your static files folder
-- [ ] Generate your flaticons [here](https://realfavicongenerator.net/) and upload the following:
+- [ ] Generate your flaticons [here](https://realfavicongenerator.net/) and add the following to the root of the static folder:
     - [ ] `apple-touch-icon.png`
     - [ ] `favicon-16x16.png`
     - [ ] `favicon-32x32.png`
