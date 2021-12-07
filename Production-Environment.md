@@ -415,15 +415,9 @@
 
         *All further commands will be once again on the production server, unless specified.
 
-    1. Configure the static domain on Cloudflare to point to the URL of the S3 bucket.
+1. Configure the static domain on Cloudflare to point to the URL of the S3 bucket.
 
         Add a new record with type "CNAME", name "i" and target the full URL of the S3 bucket (`i.your.domain.s3.amazonaws.com`). 
-
-    1. If [[Staff configurations|Allow your staff team to change configurations]] are enabled, populate the staff configurations:
-
-        ```python
-        pm populate_staffconfigurations
-        ```
 
 1. Perform some website commands to create some required local files:
 
@@ -437,6 +431,12 @@
     ```shell
     pm runserver
     ```
+
+1. If [[Staff configurations|Allow your staff team to change configurations]] are enabled, populate the staff configurations:
+
+        ```python
+        pm populate_staffconfigurations
+        ```
 
 1. Load the configurations:
 
