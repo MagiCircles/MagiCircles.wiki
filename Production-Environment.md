@@ -104,7 +104,7 @@
 1. Create a virtual environment to isolate the package dependencies locally and install packages:
 
     ```shell
-    virtualenv env
+    virtualenv --python=`which python2` env
     source env/bin/activate
     pip install pip==9.0.1
     pip install -r requirements.txt
