@@ -89,6 +89,7 @@ How to represent values for specific form field types:
 - Checkbox: `{ True: [...], False: [...] }`
 - Null boolean: `{ None: [...], True: [...], False: [...] }`
 - Multi choices: `{ 'a,b,c': [...] }` *(note: exact match only, including order of fields)*
+- [[c choices|Store comma separated values]]: `{ 'cloud': [...], 'sun': [...] }`
 
 ## Dynamic changes on initialization
 
