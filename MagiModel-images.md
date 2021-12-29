@@ -59,6 +59,8 @@ It's also recommended to resize the images in the list to the max width they can
 
 Because each compressed image costs $0.009, and $0.018 when compressed + resized, it is not recommended to compress images that are created by users (activities, collectibles, etc) or not viewed often.
 
+![pricing](https://i.imgur.com/MjdQdmD.png)
+
 `${PROJECT}/models.py`:
 ```python
 from magi.models import uploadItem, uploadTiny
