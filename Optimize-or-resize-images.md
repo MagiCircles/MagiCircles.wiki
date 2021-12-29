@@ -19,6 +19,8 @@ Settings can be either:
 - `{ 'resize': 'cover' }` or `{ 'resize': 'thumb' }`, with default values `{ 'width': 200, 'height': 200 }`
 - `{ 'resize': 'fit' }`, with default values `{ 'max_width': MAX_WIDTH, 'max_height': MAX_HEIGHT, 'min_width': MIN_WIDTH, 'min_height': MIN_HEIGHT }` (default values in your django settings)
 
+![TinyPNG resize settings](https://i.imgur.com/0Gd96od.png)
+
 See [TinyPNG's documentation](https://tinypng.com/developers/reference) for more details about how images get resized.
 
 ## Without TinyPNG
