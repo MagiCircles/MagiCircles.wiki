@@ -16,7 +16,7 @@ Dictionary of:
 - Key = field name
 - Value = dictionary of:
     - `type`: CuteFormType.Images, .HTML, .YesNo or .OnlyNone, will be images if not specified
-    - `to_cuteform`: 'key' or 'value' or lambda that takes key and value, will be 'key' if not specified
+    - `to_cuteform`: 'key' or 'value' or lambda that takes key and value, will be 'key' if not specified. Can also take i, key, value if i_choice
     - `choices`: list of pair, if not specified will use form
     - `selector`: will be #id_{field_name} if not specified
     - `transform`: when to_cuteform is a lambda: CuteFormTransform.No, .ImagePath, .Flaticon, .FlaticonWithText, .ImageWithText
@@ -29,51 +29,53 @@ Example:
 `${PROJECT}/magicollections.py`:
 ```python
 from magi.magicollections import MagiCollection
-
-CARDS_SKILLS_ICONS = { _i: _c['icon'] for _i, _c in models.Card.SKILL_TYPES.items() }
-CARD_CUTEFORM = {
-    'member_id': {
-        'to_cuteform': lambda k, v: FAVORITE_CHARACTERS_IMAGES[k],
-        'title': _('Member'),
-        'extra_settings': {
-            'modal': 'true',
-            'modal-text': 'true',
-        },
-    },
-    'i_rarity': {
-        'type': CuteFormType.HTML,
-        'to_cuteform': lambda k, v: rarity_to_stars_images(k),
-    },
-    'is_promo': {
-        'type': CuteFormType.OnlyNone,
-    },
-    'i_attribute': {},
-    'trainable': {
-        'type': CuteFormType.OnlyNone,
-    },
-    'i_skill_type': {
-        'to_cuteform': lambda k, v: CARDS_SKILLS_ICONS[k],
-        'transform': CuteFormTransform.Flaticon,
-    },
-    'member_band': {
-        'image_folder': 'band',
-        'to_cuteform': 'value',
-        'title': _('Band'),
-        'extra_settings': {
-            'modal': 'true',
-            'modal-text': 'true',
-        },
-    },
-}
+from magi.utils import getCharacterImageFromPk
 
 class CardCollection(MagiCollection):
     ...
-    filter_cuteform = CARD_CUTEFORM
+    filter_cuteform = {
+        'member_id': {
+            'to_cuteform': lambda k, v: getCharacterImageFromPk(k),
+            'title': _('Member'),
+            'extra_settings': {
+                'modal': 'true',
+                'modal-text': 'true',
+            },
+        },
+        'i_rarity': {
+            'type': CuteFormType.HTML,
+        },
+        'is_promo': {
+            'type': CuteFormType.OnlyNone,
+        },
+        'i_attribute': {},
+        'trainable': {
+            'type': CuteFormType.OnlyNone,
+        },
+        'member_band': {
+            'image_folder': 'band',
+            'to_cuteform': 'value',
+            'title': _('Band'),
+            'extra_settings': {
+                'modal': 'true',
+                'modal-text': 'true',
+            },
+        },
+    }
 ```
 
 ### Merged fields in [[MagiFiltersForm]]
 
-To configure the CuteForm settings of a merged filter, you can use `mergedFieldCuteForm`:
+See ["Merge fields" section in MagiFiltersForm](https://github.com/MagiCircles/MagiCircles/wiki/MagiFiltersForm#merge-fields) to learn more about merged fields.
+
+To configure the CuteForm settings of a merged filter, you can use `mergedFieldCuteForm`.
+
+It takes as a parameters:
+- the current cuteform details (usually `filter_cuteform`)
+- any extra settings you'd want to pass to the resulting field made from merged fields
+- the list of merged fields as an ordered dict
+- optional: `merged_field_name` if you specified a field name when you created your merged field
+- optional: `model`, required if your `to_cuteform` functions expect `i, key, value` for your i choices
 
 `${PROJECT}/magicollections.py`:
 ```python
@@ -81,20 +83,23 @@ from collections import OrderedDict
 from magi.utils import mergedFieldCuteForm, staticImageURL
 from magi.settings import FAVORITE_CHARACTERS
 
-CHARACTERS_IMAGES = { unicode(_id): _image for (_id, _name, _image) in FAVORITE_CHARACTERS }
+class CardCollection(MagiCollection):
+    ...
 
-CARD_CUTEFORM = { ... }
-mergedFieldCuteForm(CARD_CUTEFORM, {
-    'title': string_concat(_('Character'), '/', _('Group'), ' / ', _('Team')),
-    'extra_settings': {
-        'modal': 'true',
-        'modal-text': 'true',
-    },
-}, OrderedDict ([
-    ('character', lambda k, v: CHARACTERS_IMAGES[k]),
-    ('i_group', lambda k, v: staticImageURL(k, folder='i_group', extension='png')),
-    ('i_team', lambda k, v: staticImageURL(k, folder='i_team', extension='png')),
-]))
+    filter_cuteform = ...
+    mergedFieldCuteForm(filter_cuteform, {
+        'title': string_concat(_('Character'), '/', _('Group'), ' / ', _('Team')),
+        'extra_settings': {
+            'modal': 'true',
+            'modal-text': 'true',
+        },
+    }, OrderedDict ([
+        ('character', lambda k, v: getCharacterImageFromPk(k)),
+        ('i_group', lambda k, v: staticImageURL(k, folder='i_group')),
+        ('i_team', None),
+    ]))
 ```
+
+You can use `None` instead of a lambda if you want to use the same `to_cuteform` as in the original `filter_cuteform` or fallback to default behavior.
 
 # → Next: [[Alt views]]
