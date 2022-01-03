@@ -81,7 +81,6 @@ It takes as a parameters:
 ```python
 from collections import OrderedDict
 from magi.utils import mergedFieldCuteForm, staticImageURL
-from magi.settings import FAVORITE_CHARACTERS
 
 class CardCollection(MagiCollection):
     ...
