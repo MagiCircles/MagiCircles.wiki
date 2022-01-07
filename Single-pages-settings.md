@@ -38,6 +38,7 @@ The following settings can be specified:
 | `share_image` | Image used in share | None | 'screenshots/cards.png' |
 | `page_description` | Description of the content of the page | None | 'List of all the cards with their descriptions.' |
 | `js_files` | Javascript files to load. Without `.js` extension. | `[]` | `['something']` |
+| `ajax_callback` | String name of a Javascript function to call when the view loaded. | None | `'loadStatistics'` |
 
 ### When boilerplate is disabled:
 
