@@ -15,9 +15,9 @@ ENABLED_PAGES['statistics'] = {
 }
 ```
 
-The key corresponds to both the URL and the name of the function.
+The key corresponds to both the URL and the name of the view function, if any.
 
-The function must be in `${PROJECT}/views.py`. The function must take the current request and context, and URL variables as kwargs (if any).
+The view function allows you to add data in the context, or perform any logic in Python. It must be in `${PROJECT}/views.py` and take the current request and context, and URL variables as kwargs (if any) as parameters.
 
 In `${PROJECT}/views.py`:
 
@@ -25,6 +25,8 @@ In `${PROJECT}/views.py`:
 def statistics(request, context):
     context['statistics_data'] = ...
 ```
+
+If there's no view function provided, the template will simply be loaded without performing any more code. This can be useful for plain HTML pages.
 
 The templates for your pages must be in `${PROJECT}/templates/pages/` and called the same name of your view (here, `statistics`).
 
