@@ -17,7 +17,7 @@ ENABLED_PAGES['statistics'] = {
 
 The key corresponds to both the URL and the name of the function.
 
-The function must be in `${PROJECT}/views.py`. The function must take a request and the url_variables (if any) and return a rendered HTML page.
+The function must be in `${PROJECT}/views.py`. The function must take the current request and context, and URL variables as kwargs (if any).
 
 In `${PROJECT}/views.py`:
 
