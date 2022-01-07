@@ -434,9 +434,9 @@
 
 1. If [[Staff configurations|Allow your staff team to change configurations]] are enabled, populate the staff configurations:
 
-        ```python
-        pm populate_staffconfigurations
-        ```
+    ```python
+    pm populate_staffconfigurations
+    ```
 
 1. Load the configurations:
 
