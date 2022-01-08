@@ -32,7 +32,7 @@ print ordinalNumber(1) # 1st
 | justReturn | Returns a lambda that takes whatever and returns the same value. May be useful in MagiCollections when you want to override a method but ignore its parameters and return the same constant value. | value | lambda |
 | localizeTimeOnly | Returns a string with formatted time.  Will not change the time but will display it differently based on localization. Ex: ‘en’ will show ‘3 p.m’, ‘it’ will show ’15:00:00`, `ko` will show `오후 3:00:00` | time (format: hh:mm:ss or hh:mm) | string |
 | matchesTemplate | Tells you if a string matches a template and returns the matches. Templates can use `{}` variables or `{named}` variables. | template, string | list or dict of matches |
-| newOrder | Takes a list of string and inserts new strings or replaces strings based on position. | current_order, insert_after=None, insert_before=None, insert_instead=None, insert_at=None, insert_at_instead=None | Returns the new list |
+| newOrder | Takes a list of string and inserts new strings or replaces strings based on position. | current_order, insert_after=None, insert_before=None, insert_instead=None, insert_at=None, insert_at_instead=None, insert_at_from_last=None, insert_at_from_last_instead=None | Returns the new list |
 | ordinalNumber | Returns 1st, 2nd, 3rd, 4th, etc. Not localized. | n | string |
 | propertyFromCollection | To be used in a view, will set the value to the value in the parent collection | property_name | any |
 | randomString | Generates a random string | length, choice=(string.ascii_letters + string.digits) | string |
