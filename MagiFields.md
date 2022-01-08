@@ -35,6 +35,7 @@ If you'd like, you can customize fields using some simple variables in your view
 | `fields_images` | {} | In collection or view | Image to be displayed on the left side of your fields, next to the fields names. Can be full URLs or relative names. Dict values can be callables that take the item. | `{ 'cards': 'cards.png' }` |
 | `fields_order` | [] | In view | The order of the fields, how they'll be displayed. | `['name', 'birthday']` |
 | `get_fields_order` | None | In view | Same as `fields_order` but a method that takes `item` as a parameter | |
+| `fields_order_settings` | {} | In view | A bunch of options to re-order fields easily. See "newOrder" in [[Python Utils]]. | `{ 'insert_after': { 'first_name': ['last_name'] }` |
 | `fields_preselected` | [] | In view | Will automatically preselect foreign keys in your model (ex: `idol` in `card`) and display a field with its image (if any) and link to see full details. | `['idol']` |
 | `fields_prefetched` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them, one field for each. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
 | `fields_prefetched_together` | [] | In view | Will prefetch reverse relations (ManyToMany or foreign key to item in other item) and display them in a mini gallery. Requires some setup, see [Reverse relations](#reverse-relations). | `['cards']` |
