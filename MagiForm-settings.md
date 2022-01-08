@@ -86,7 +86,7 @@ The following methods are available:
 
 | Name | Description | Parameters | Return value |
 |------|-------------|------------|--------------|
-| `reorder_fields` | Can be called in `__init__` after dynamically adding fields to re-order the fields. | order=[] (list of field names), insert_after=None, insert_before=None, insert_instead=None, insert_at=None, insert_at_instead=None | None |
+| `reorder_fields` | Can be called in `__init__` after dynamically adding fields to re-order the fields. | order=[] (list of field names), insert_after=None, insert_before=None, insert_instead=None, insert_at=None, insert_at_instead=None, insert_at_from_last=None, insert_at_from_last_instead=None | None |
 
 # ℹ︎ See also: [[MagiForm]]
 
