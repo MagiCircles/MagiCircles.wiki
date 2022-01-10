@@ -44,6 +44,10 @@
             magi_models.StaffConfiguration.objects.filter(key='about_us', i_language='en').update(value="""
     """)
     ```
+- [ ] Link translations POEditor → GitHub
+    - [ ] Find list of currently supported languages in `${PROJECT}_project/settings.py`
+    - [ ] Go to [POEditor setup page](https://poeditor.com/github/projects)
+    - [ ] For each language, link with POEditor:<br> ![](https://camo.githubusercontent.com/f6785f83027607c427effbab3d0a2feb1ce6bcb7fd557654a31017b301e0ff42/68747470733a2f2f692e696d6775722e636f6d2f417967753673652e706e67) <br>*Make sure you check the box "Also get a .mo file with the same filename on export."*
 - [ ] Set up `contact@` email address:
     - [ ] Go to [Gandi domains](https://admin.gandi.net/) and add a forwarding address to all the managers + users who do "support"
     - [ ] Go to [SES](https://console.aws.amazon.com/ses/home?region=us-east-1#verified-senders-email:) and verify the email address
