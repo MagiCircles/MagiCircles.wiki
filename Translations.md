@@ -71,13 +71,15 @@ WIP script to generate all translations
 
     ⚠️ Some languages have a different folder name from their code. Find the right folder name [here](https://github.com/django/django/tree/main/django/conf/locale).
 
-10. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
+10. Update the [[production guide|Production Environment]] to include the right folder name in section "Link translations POEditor → GitHub".
+
+11. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
 
    ![](https://i.imgur.com/Aygu6se.png) Make sure you check the box "Also get a .mo file with the same filename on export."
 
-11. Export the translation from POEditor to GitHub.
+12. Export the translation from POEditor to GitHub.
 
-12. Pull on your local and test.
+13. Pull on your local and test.
 
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[Coding style]]
