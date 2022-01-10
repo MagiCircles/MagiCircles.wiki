@@ -69,6 +69,8 @@ WIP script to generate all translations
     git commit -m "Add new language(s) $NEWLANGS"
     ```
 
+    ⚠️ Some languages have a different folder name from their code. Find the right folder name [here](https://github.com/django/django/tree/main/django/conf/locale).
+
 10. Link the file(s) [with POEditor](https://poeditor.com/github/projects?id=67357&language=):
 
    ![](https://i.imgur.com/Aygu6se.png) Make sure you check the box "Also get a .mo file with the same filename on export."
