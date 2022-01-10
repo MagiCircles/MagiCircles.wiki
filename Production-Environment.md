@@ -45,7 +45,13 @@
     """)
     ```
 - [ ] Link translations POEditor → GitHub
-    - [ ] Find list of currently supported languages in `${PROJECT}_project/settings.py`
+    - [ ] Commit empty files for all languages:
+          ```shell
+NEWLANGS='es zh_Hans ru it fr de pl ja kr id vi zh_Hant pt pt_BR tr'
+for lang in $NEWLANGS; do mkdir -p $PROJECT/locale/$lang/LC_MESSAGES/ && touch $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
+for lang in $NEWLANGS; do git add $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
+git commit -m "Add new language(s) $NEWLANGS"
+```
     - [ ] Go to [POEditor setup page](https://poeditor.com/github/projects)
     - [ ] For each language, link with POEditor:<br> ![](https://camo.githubusercontent.com/f6785f83027607c427effbab3d0a2feb1ce6bcb7fd557654a31017b301e0ff42/68747470733a2f2f692e696d6775722e636f6d2f417967753673652e706e67) <br>*Make sure you check the box "Also get a .mo file with the same filename on export."*
 - [ ] Set up `contact@` email address:
