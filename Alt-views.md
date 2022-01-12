@@ -24,6 +24,13 @@ You can provide (which will override the value provided in [[MagiCollection sett
 - `full_width`
 - `col_break`
 - `show_view_title`
+- `navbar_link_title`
+- `show_title`
+- `show_small_title`
+
+
+Other settings:
+- `hide_in_navbar`
 
 ```python
 class CardCollection(MagiCollection):
