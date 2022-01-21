@@ -298,6 +298,28 @@ LOGGING = {
     }
 ```
 
+## Figure out why a property doesn't work
+
+```python
+class Foo:
+    @property
+    def bar(self):
+        return baz()
+```
+
+⇩
+
+```python
+class Foo:
+    @property
+    def bar(self):
+        try:
+            return baz()
+        except:
+            import traceback
+            traceback.print_exc()
+```
+
 ## Contribute to MagiCircles
 
 You may also want to contribute to MagiCircles while contributing to one of our projects. Here's the recommended way to do so:
