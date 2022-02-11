@@ -2,6 +2,7 @@
 
 # ↓ Content
 
+- [[List of common MagiCircles prefixes]]
 - [[Coding style]]
 - [[Contribute to MagiCircles]]
 - [[Migrate from MagiCircles1 to MagiCircles2]]
