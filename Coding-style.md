@@ -1,5 +1,7 @@
 *↑ Parent: [[More]]*
 
+*← Previous: [[List of common MagiCircles prefixes]]*
+
 1. [All languages](#all-languages)
     1. [Naming](#naming)
     2. [Spacing](#spacing)
