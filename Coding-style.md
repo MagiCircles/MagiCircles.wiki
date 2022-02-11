@@ -6,9 +6,21 @@
     1. [Naming](#naming)
     2. [Spacing](#spacing)
     3. [Commenting](#commenting)
+    4. [Lingo](#lingo)
 2. [Python](#python)
-    1. [Models](#models)
-3. [Commit messages](#commit-messages)
+    1. [Order of imports](#order-of-imports)
+    2. [Don't concatenate translated strings](#dont-concatenate-translated-strings)
+    3. [Avoid calling functions in templates](#avoid-calling-functions-in-templates)
+3. [Models](#models)
+    1. [Order of content within a model](#order-of-content-within-a-model)
+    2. [Optimize queries](#optimize-queries)
+    3. [Create utility functions in models](#create-utility-functions-in-models)
+    4. [Models string representation ("__unicode__")](#models-string-representation-unicode)
+4. [Collections](#collections)
+    1. [Order of content within a collection](#order-of-content-within-a-collection)
+5. [Forms](#forms)
+    1. [Order of content within a form](#order-of-content-within-a-form)
+6. [Commit messages](#commit-messages)
 
 # All languages
 
@@ -22,8 +34,8 @@
 
     Instead of:
     ```python
-     total_strawberries = 0
-     total_bananas = 0
+    total_strawberries = 0
+    total_bananas = 0
     for strawberry in strawberries:
         total_strawberries += 1
     for banana in bananas:
@@ -73,8 +85,12 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
     }
     ```
     *Note the trailing comma on the last element.*
-- One-line dictionary / objects:
-    `a = { 'b': c, 'd': 'e' }`
+- One-line dictionary / objects / lists:
+    ```python
+    a = { 'b': c, 'd': 'e' }
+    a = [ a, b, c ]
+    ```
+    *Note the spaces surrounding elements.*
 
 ## **Commenting**
 
@@ -115,27 +131,12 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 
     ```
 
-## **MagiCollection comments**
+## **Lingo**
 
-For each model in `${PROJECT}/models.py`:
-- Title before the class
-- `collection_name` as the first line
-- `owner` as the 2nd line
-- followed by a new line
-- Fields (can be separated in sections with titles when relevant)
-- Fields order should match order in which they'll be displayed in the item view
-- Fields that come with options (example: `i_rarity` comes with option `RARITY_CHOICES`) should have their options right before or right after  the field, with no new line between.
-
-- Internal fields should show up at the end of all other fields)-After the fields:
-  - Cache fields, if any
-  - 
-
-```python
-############################################################
-# Idol
-
-class Idol(MagiModel):
-    
+- `_('Name')` should only refer to the name of a person. For anything else, use `_('Title')`.
+- We generally use `_('Origin')` instead of `_('Source')`
+- We use the term `_('Version')` to refer to game versions, instead of `_('Server')`.
+- Using columns to separate messages is not a standard practice in some languages. For this reason, to keep our formatted messages international-friendly, instead of doing: `'{foo}: {bar}'.format(...)`, we do: `{foo} - {bar}.format(...)`
 
 # Python
 
@@ -149,24 +150,47 @@ class Idol(MagiModel):
 
 Within each section, sort alphabetically.
 
+## Types
+
+Prefer using `list` to `tuple` when listing stuff:
+- Don't: ❌
+    ```python
+    translated_fields = ('name', 'description')
+    ```
+- Do: ✅
+    ```python
+    translated_fields = ['name', 'description']
+    ```
+
+When creating a dict, if you need to include elements using a forloop:
+- Don't: ❌
+    ```python
+    translated_fields = ('name', 'description')
+    ```
+- Do: ✅
+    ```python
+    translated_fields = ['name', 'description']
+    ```
+
+
 ## Don't concatenate translated strings
 
 In some languages, the order of the words in a sentence might not be what you expect. If you force the order of words with concatenation, you make the translators' job very hard, if not impossible.
 
-Example in python:
+Example in python: ❌
 ```python
 context['greetings'] = _('Hello') + request.user.username + '!'
 ```
-should be:
+should be: ✅
 ```python
 context['greetings'] = _('Hello {name}!').format(name=request.user.username)
 ```
 
-Example in template:
+Example in template: ❌
 ```html
 {% trans 'Hello' %} {{ user.username }}!
 ```
-should be:
+should be: ✅
 ```html
 {% load tools %}
 {% trans_format string='Hello {name}!' name=user.username %}
@@ -181,12 +205,12 @@ While Django provides `templatetags`, it is recommended to avoid having too many
 Instead, try to provide as much as possible of the logic behind your template in your python code, and add variables inside your context.
 
 Example:
-- Instead of:
+- Instead of: ❌
   ```html
   {% load mytags %}
   <div>{% get_percent a b %}</div>
   ```
-- Do:
+- Do: ✅
   ```python
   context['percent'] = get_percent(a, b)
   ```
@@ -194,34 +218,99 @@ Example:
   <div>{{ percent }}</div>
   ```
 
-## Models
+# **Models**
 
-### Override unicode in models
+## Order of content within a model
 
-MagiModel already has a `__unicode__` method, but since it's used extensively, it's highly recommended to override it and not rely on its default value.
+For each model in `${PROJECT}/models.py`:
 
-For SEO purposes, try to localize it if you can. See [[Translate fields values in multiple languages]].
+- Title before the class
 
+- `collection_name` as the first line
+- `owner` as the 2nd line
+- followed by a new line
+- Fields (can be separated in sections with titles when relevant)
+- Fields order should match order in which they'll be displayed in the item view
+- Fields that come with options (example: `i_rarity` comes with option `RARITY_CHOICES`) should have their options right before or right after  the field, with no new line between.
+- If you provide utility function related to a specific field, it should be right after the field declaration. Unless it's related to how it's displayed, in that case, it should be under `Views utils` section.
+- Internal fields (not visible to users) should show up at the end of all other fields, with a title "Internals"
+-After the fields, the following sections, with their title:
+  - "Cache": cached fields, if any (see [[Use an internal cache for foreign keys in models]])
+  - "Reverse relations", dict `reverse_related` (see [Reverse relations and many to many](https://github.com/MagiCircles/MagiCircles/wiki/MagiFields#reverse-relations-and-many-to-many) in [[MagiFields]])
+  - "Image settings": see [[Optimize or resize images]]
+  - "Views utils": see [[Customize views with MagiModel properties]]
+  - "Unicode": see [Override unicode in models](#override-unicode-in-models)
+  - "Meta": generally used to set `ordering` and `unique_together`, if any
+
+`${PROJECT}/models.py`:
 ```python
-class Card(MagiModel):
-    name = models.CharField(_('Name'), max_length=100)
-    NAMES_CHOICES = TRANSLATION_LANGUAGES
+############################################################
+# Idol
+
+class Idol(MagiModel):
+    collection_name = 'idol'
+    owner = models.ForeignKey(User, related_name='added_idols')
+
+    ############################################################
+    # Main details
+
+    name = models.CharField(_('Name'), max_length=100, null=True)
+    NAMES_CHOICES = NON_LATIN_LANGUAGES
     d_names = models.TextField(_('Name'), null=True)
 
+    ...
+
+    ############################################################
+    # Statistics (example of other section to separate fields)
+
+    ...
+
+    ############################################################
+    # Internals
+
+    game_id = models.PositiveIntegerField(null=True)
+
+    ############################################################
+    # Cache
+
+    _cache_total_fans = models.PositiveIntegerField(null=True)
+    ...
+
+    ############################################################
+    # Reverse relations
+
+    reverse_related = [ ... ]
+
+    ############################################################
+    # Image settings
+
+    tinypng_settings = {
+	'front': {
+            'resize': 'scale',
+	    'height': 320,
+	}
+    }
+
+    ############################################################
+    # Views utils
+
+    display_price = property(lambda _s: u'${}'.format(_s.price))
+
+    ############################################################
+    # Unicode
+
     def __unicode__(self):
-      return self.t_name
+	return u'{} - {}'.format(self.display_name or _('Costume'), self.idol.t_name)
+
+    ############################################################
+    # Meta
+
+    class Meta:
+        ordering = ['name']
+
 ```
 
-  If you want to use an internal cache (see ⎡[[Use an internal cache for foreign keys in models]]⎦) in your unicode function, only do it when the object has actually been created, like so:
-
-```python
-def __unicode__(self):
-    if self.id:
-        return u'{name} - {rarity}'.format(name=self.cached_idol.name, rarity=self.rarity)
-    return u'{rarity}'.format(rarity=self.rarity)
-```
-
-### Optimize queries
+## Optimize queries
 
 ##### Add db indexes
 
@@ -297,17 +386,17 @@ To fix N+1 issues, we have 2 solutions:
   SELECT card.*, idol.* FROM card JOIN idol WHERE card.idol_id=idol.id
   ```
 
-  The query will then be significantly slower than the original query, but still way faster than the addition of all the queries.
+  The query will then be significantly slower than the original query, but still waaaaaay faster than the addition of all the queries.
 
-  This is recommended for pages that are less popular, such as list of idols or events.
+  This is recommended for most pages, such as list of idols or events.
 
 - 2nd solution: Add a cache within the model
 
-  This is recommended for pages that have a very high traffic such as cards page.
+  This is recommended for pages that have a very high traffic, such as cards page. It's recommended to use the 1st solution until we know for sure the page gets significantly more traffic.
 
   See [[Use an internal cache for foreign keys in models]].
 
-### Create utility functions in models
+## Create utility functions in models
 
 It's very likely that you'll need to do something to the fields of your models, and you won't be using most of them as they are stored in the database. In that case, it's recommended to add properties to your model classes.
 
@@ -320,6 +409,7 @@ Example:
       idol.age = today.year - idol.birthdate.year - ((today.month, today.day) < (idol.birthdate.month, idol.birthdate.day))
   ```
 - Do:
+  `${PROJECT}/models.py`:
   ```python
   class Idol(MagiModel):
       ...
@@ -334,6 +424,144 @@ Example:
   <div>{{ idol.age }}</div>
   {% endfor %}
   ```
+
+## Models string representation ("__unicode__")
+
+`__unicode__` is a method that's used to retrieve a string representation of any object, including models.
+
+In MagiCircles, this method is called all the time, all around the websites.
+
+For SEO purposes, and because we care about our international fans, it's important that you try to localize the name of your items whenever you can and whenever it's relevant. See [[Translate fields values in multiple languages]].
+
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    name = models.CharField(_('Title'), max_length=100)
+    NAMES_CHOICES = ALL_ALT_LANGUAGES
+    d_names = models.TextField(_('Title'), null=True)
+```
+
+When you have a translated `name` field in your model, `__unicode__` will call `t_name`, and you don't need to override it. This works in most cases.
+
+But there are cases where just a name won't do, and you may want to have a more complex `__unicode__` method. In this example, we want to display the rarity of a card before its name:
+
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    i_rarity = ...
+
+    def __unicode__(self):
+      return u'[{rarity}] {name}'.format(rarity=self.t_rarity, name=self.t_name)
+```
+
+In some cases, we may even want to use some details within a foreign key. In this example, the name of the idol linked to a card:
+
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    idol = models.ForeignKey(...)
+
+    def __unicode__(self):
+      return u'{idol} - {name}'.format(idol=self.idol.t_name, name=self.t_name)
+```
+
+In that case, it's extremely important to ensure that everywhere this model can be used, the `idol` instance is *always* preselected. To achieve that, make sure the `queryset` of its associated collection has the right `select_related`:
+
+`${PROJECT}/magicollections.py`:
+```python
+class CardCollection(MainItemCollection):
+    queryset = models.Card.objects.select_related('idol')
+```
+
+It's still recommended to test out extensively that there aren't any case where the query doesn't preselect it. To do so, log queries and errors (see [[Local setup]], "Log queries or errors" section) and browse your local website, then check the queries. There should be a `JOIN` in your card query, not a separate `SELECT` query to fetch the idol.
+
+Another solution if you want to use a detail from a foreign key within your `__unicode__` method is to use an internal cache (see ⎡[[Use an internal cache for foreign keys in models]]⎦).
+
+In that case, make sure you only do it when the object has actually been created, like so:
+
+`${PROJECT}/models.py`:
+```python
+def __unicode__(self):
+    if self.pk:
+        return u'{name} - {rarity}'.format(name=self.cached_idol.t_name, rarity=self.t_rarity)
+    return u'{rarity}'.format(rarity=self.t_rarity)
+```
+
+# **Collections**
+
+## Order of content within a collection
+
+- `queryset` should always be first.
+- Followed by `name`, `plural_name`, `title` and `plural_title`.
+- Then any other collection setting that just sets a variable
+- Then any method
+- Views should be in this order:
+    - List view
+    - Item view
+    - Add view
+    - Edit view
+
+If a setting is not changed from its default value, or if a method doesn't do anything, it shouldn't be specified. For example, `idol` is already the default name of this collection, so it doesn't need to be specified.
+
+Do: ❌
+`${PROJECT}/magicollections.py`:
+```
+class IdolCollection(...):
+    name = 'idol'
+    ...
+```
+Do: ✅
+```
+class IdolCollection(...):
+    ...
+```
+
+Same for views, if none of the views default settings are overrided, the view class shouldn't show up at all:
+
+Do: ❌
+`${PROJECT}/magicollections.py`:
+```
+class IdolCollection(...):
+    ...
+    class AddView(...):
+        pass
+```
+Do: ✅
+```
+class IdolCollection(...):
+    ...
+```
+
+# **Forms**
+
+## Order of content within a form
+
+- Any form setting that's not a form field, such as:
+    - `search_fields`
+    - `search_fields_exact`
+    - `search_fields_labels`
+    - `ordering_fields`
+    - `merge_fields`
+    - `presets`
+    - `show_more`
+    - `modal_cuteform_separators`
+    - `on_change_value_show`
+    - `on_change_value_trigger`
+    - `cuteform`
+- Form fields
+    - *Note that most of the time, model fields don't need to be specified. Just having them in `Meta` `fields` should trigger their default behavior, widget, etc.*
+    - In `MagiFilterForm`, if you need to specify a `MagiFilter` in `{}_filter`, it should be right under the field.
+- `__init__`, if needed to be overrided
+    - For example, to update some details within the form fields
+- `clean_{}` for fields with custom clean logic (see Django doc)
+- `clean`, global clean (see Django doc)
+- `save`
+- class `Meta` to specify model and fields, and some settings, such as:
+    - `hidden_fields`
+    - `hidden_foreign_keys`
+    - `save_owner_on_creation`
+
+# Perform some logic when saving forms to add/edit
 
 # **Commit messages**
 
