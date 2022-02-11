@@ -9,8 +9,9 @@
     4. [Lingo](#lingo)
 2. [Python](#python)
     1. [Order of imports](#order-of-imports)
-    2. [Don't concatenate translated strings](#dont-concatenate-translated-strings)
-    3. [Avoid calling functions in templates](#avoid-calling-functions-in-templates)
+    2. [Types](#types)
+    3. [Don't concatenate translated strings](#dont-concatenate-translated-strings)
+    4. [Avoid calling functions in templates](#avoid-calling-functions-in-templates)
 3. [Models](#models)
     1. [Order of content within a model](#order-of-content-within-a-model)
     2. [Optimize queries](#optimize-queries)
@@ -165,11 +166,23 @@ Prefer using `list` to `tuple` when listing stuff:
 When creating a dict, if you need to include elements using a forloop:
 - Don't: ❌
     ```python
-    translated_fields = ('name', 'description')
+    fields_icon = {
+        'event': 'event',
+    }
+    fields_icons.update({
+        image_field_name: 'pictures'
+        for image_field_name in models.Card.IMAGES
+    })
     ```
 - Do: ✅
     ```python
-    translated_fields = ['name', 'description']
+    fields_icon = dict([
+        ('event', 'event'),
+    ] + [
+        ('image_field_name', 'pictures')
+        for image_field_name in models.Card.IMAGES
+    ])
+
     ```
 
 
