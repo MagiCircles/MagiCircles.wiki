@@ -14,4 +14,12 @@ from magi.utils import changeFormField
 | markdownHelpText | Returns a help text you can use to link to the documentation for Markdown. Will be automatically called if you use a `m_` field. | request=None | marked safe formatted string |
 | flaticonHelpText | Returns a help text you can use to link to the options available for flaticons.<pre>def __init__(self, *args, **kwargs):<br>    super(TheForm, self).__init__(*args, **kwargs)<br>    if 'flaticon' in self.fields:<br>    self.fields['flaticon'].help_text = flaticonHelpText(self.fields['flaticon'].help_text)</pre> | help_text=None | marked safe formatted string |
 
+## ManyToManyCSVField
+
+todo
+
+## ColorFormField
+
+To use with `ColorField`, see [[ManyToManyCSVField]].
+
 # → Next: [[Python utils]]
