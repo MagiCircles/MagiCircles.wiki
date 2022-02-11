@@ -20,6 +20,6 @@ todo
 
 ## ColorFormField
 
-To use with `ColorField`, see [[ManyToManyCSVField]].
+To use with `ColorField`, see [[More model field types]].
 
 # → Next: [[Python utils]]
