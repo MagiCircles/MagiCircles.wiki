@@ -115,6 +115,28 @@ For clarity as well, avoid abbreviations, single-letter names, and acronyms, in 
 
     ```
 
+## **MagiCollection comments**
+
+For each model in `${PROJECT}/models.py`:
+- Title before the class
+- `collection_name` as the first line
+- `owner` as the 2nd line
+- followed by a new line
+- Fields (can be separated in sections with titles when relevant)
+- Fields order should match order in which they'll be displayed in the item view
+- Fields that come with options (example: `i_rarity` comes with option `RARITY_CHOICES`) should have their options right before or right after  the field, with no new line between.
+
+- Internal fields should show up at the end of all other fields)-After the fields:
+  - Cache fields, if any
+  - 
+
+```python
+############################################################
+# Idol
+
+class Idol(MagiModel):
+    
+
 # Python
 
 ## Order of imports
