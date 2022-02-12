@@ -574,8 +574,6 @@ class IdolCollection(...):
     - `hidden_foreign_keys`
     - `save_owner_on_creation`
 
-# Perform some logic when saving forms to add/edit
-
 # **Commit messages**
 
 Use the following emojis at the beginning of your commit messages:
