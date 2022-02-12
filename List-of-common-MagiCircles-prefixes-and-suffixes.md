@@ -66,7 +66,7 @@
 
 # Model properties
 
-#### **`_t`**
+#### **`t_`**
 
 - Stands for: `Translated`, accessor for translated values
 - Documentation: [[Translate fields values in multiple languages]]
