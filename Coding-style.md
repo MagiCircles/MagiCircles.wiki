@@ -1,6 +1,6 @@
 *↑ Parent: [[More]]*
 
-*← Previous: [[List of common MagiCircles prefixes]]*
+*← Previous: [[List of common MagiCircles prefixes and suffixes]]*
 
 1. [All languages](#all-languages)
     1. [Naming](#naming)
