@@ -181,6 +181,15 @@ After the first install, you don't need to re-do all the steps every time. You j
     - `python manage.py runserver`
 4. If you copy commands from this documentation, make sure you set the environment variables again (see step 2).
 
+I like to change my `~/.bashrc` config to setup aliases to setup the project again, open my editor, and run the server:
+
+```shell
+alias pm='python manage.py'
+alias idolstory='cd ~/Documents/python/IdolStory/ && source env/bin/activate && export PROJECT=idolstory'
+alias idolstoryt='idolstory && emacs idolstory/magicollections.py'
+alias idolstoryr='ARR=(`ps aux | \grep python | \grep runserver | \grep IdolStory`); kill ${ARR[1]}; idolstory && pm runserver 0.0.0.0:4000'
+```
+
 # More
 
 - Compile localized messages
