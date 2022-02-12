@@ -90,25 +90,7 @@ Similarly, you may retrieve the integer value from the string value using `get_r
 print models.Card.get_reverse_i('cool') # will print 1
 ```
 
-Note: If you want to change your choices in the future, keep in mind that you might need to update your database manually to reflect the correct integer values.
-
-You can still call your field `i_something` if you would like to enjoy the handy shortcuts provided by i_ but still want to store your value as something else than an integer. You just need to specify that your choices don't use i_choices using `SOMETHING_WITHOUT_I_CHOICES` like so:
-
-```python
-class Article(BaseMagiModel):
-    LANGUAGE_CHOICES = (
-        ('en', _('English')),
-        ('es', _('Spanish')),
-        ('ru', _('Russian')),
-        ('it', _('Italian')),
-    )
-    LANGUAGE_WITHOUT_I_CHOICES = True
-    i_language = models.CharField(_('Language'), max_length=10, choices=LANGUAGE_CHOICES, default='en')
-
-print article.language # will print en
-print article.i_language # will print en
-print article.t_language # will print English
-```
+## Auto-properties based on `i_` choice
 
 If you want to provide more details for a specific choice, you can use a sub dictionary and create the choices from there, then use `getInfoFromChoices` to retrieve the details easily like so:
 
@@ -150,5 +132,93 @@ print article.language_image_url # 'https://example.com/static/img/language/us.p
 ```
 
 By default. when there is no value to return, it will return `None`. You can specify the default returned value as a parameter `default` when calling `getInfoFromChoices`. `default` parameter can be a simple value or a callable.
+
+## Choices with images
+
+![Example](https://i.imgur.com/207HAO9.png)
+
+To show an image for each of your choice, you'd usually want to look at [[CuteForm]]. In the context of `i_` choices, most of the work can be done for you using `{}_AUTO_IMAGES`:
+
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    RARITY_CHOICES = (
+        ('N', 'Normal'),
+        ('R', 'Rare'),
+        ('SR', 'Super rare'),
+        ('UR', 'Ultra rare'),
+    )
+    i_rarity = models.PositiveIntegerField(_('Rarity'), choices=i_choices(RARITY_CHOICES))
+    RARITY_AUTO_IMAGES = True
+```
+
+`${PROJECT}/static/img/i_rarity/`:
+![Rarities example images](https://i.imgur.com/dHcXFro.png)
+
+It will also show up within the item view:
+![item view i_ choices with images example](https://i.imgur.com/VnZ9lbl.png)
+
+and in the form to add/edit:
+![add/edit view i_ choices with images example](https://i.imgur.com/NVEuzcw.png)
+
+You can access the full HTTP image URL from an instance like so:
+```python
+card = models.Card.objects.get(id=1)
+print card.rarity_image # http://i.idol.st/static/img/i_rarity/N.png?version
+```
+or from the model class like so:
+```python
+print models.Card.get_auto_image('rarity', 'N') # http://i.idol.st/static/img/i_rarity/N.png?version
+```
+
+## Store strings anyway in `i_` choices
+
+You can still call your field `i_something` if you would like to enjoy the handy shortcuts provided by i_ but still want to store your value as something else than an integer. You just need to specify that your choices don't use i_choices using `SOMETHING_WITHOUT_I_CHOICES` like so:
+
+```python
+class Article(BaseMagiModel):
+    LANGUAGE_CHOICES = (
+        ('en', _('English')),
+        ('es', _('Spanish')),
+        ('ru', _('Russian')),
+        ('it', _('Italian')),
+    )
+    LANGUAGE_WITHOUT_I_CHOICES = True
+    i_language = models.CharField(_('Language'), max_length=10, choices=LANGUAGE_CHOICES, default='en')
+
+print article.language # will print en
+print article.i_language # will print en
+print article.t_language # will print English
+```
+
+## Adding more choices in the future
+
+If you want to add choices in the future, make sure you add it at the end.
+
+If you need to insert it in the middle of existing choices, keep in mind that you need to update your database manually to reflect the correct integer values.
+
+Here's how:
+
+```shell
+python manage.py shell
+```
+
+Manually enter your details like so:
+```python
+new_choice = 'sr'
+model_name = 'Card'
+field_name = 'rarity'
+```
+
+Then copy-paste the following code:
+```python
+import os
+project_module = __import__(os.environ.get('PROJECT'))
+model = getattr(project_module.models, model_name)
+i = model.get_i(field_name, new_choice)
+highest_i = len(getattr(model, u'{}_CHOICES'.format(field_name.upper())))
+for current_i in reversed(range(i, highest_i - 1)):
+  model.objects.filter(**{ u'i_{}'.format(field_name): current_i }).update(**{ u'i_{}'.format(field_name): current_i + 1 })
+```
 
 # → Next: [[Store comma separated values]]
