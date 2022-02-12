@@ -33,7 +33,7 @@
 
 - **Group** related logic together and separate with new lines:
 
-    Instead of:
+    Instead of: ❌
     ```python
     total_strawberries = 0
     total_bananas = 0
@@ -43,7 +43,7 @@
         total_bananas += 1
     ```
 
-    Do:
+    Do: ✅
     ```python
     total_strawberries = 0
     for strawberry in strawberries:
