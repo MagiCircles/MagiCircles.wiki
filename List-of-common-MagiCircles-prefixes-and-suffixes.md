@@ -130,7 +130,7 @@
 
 #### **`_image`**
 
-- Stands for: `Image`, shortcut to access the image of an [[`i_` choice|Save choices values as integer rather than strings]]
+- Stands for: `Image`, shortcut to access the image of an [[i_ choice|Save choices values as integer rather than strings]]
 - Documentation: [[Save choices values as integer rather than strings]]
 
 # → Next: [[Coding style]]
