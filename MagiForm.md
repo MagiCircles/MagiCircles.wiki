@@ -137,56 +137,11 @@ class CardForm(AutoForm):
     ...
 ```
 
-## Date and time fields
+## DateTime fields
 
-By default, if you have a DateTimeField in your model, the form will only allow to change the date and not the time. It will then default to midnight UTC.
+By default, if you have a DateTimeField in your model, the form will only allow to change the date and not the time. It will then default to midnight UTC. You can set a default time in the code, or allow users to enter time in the form.
 
-You have a couple options to specify the time:
-
-- Specified in the code, will be set automatically for all on save
-- Specified in the form itself
-
-###### In the code
-
-`date_times` in form's Meta allows to specify the default time (UTC):
-
-`${PROJECT}/forms.py`:
-```python
-class CardForm(AutoForm):
-    ...
-    class Meta(AutoForm.Meta):
-        date_times = {
-            'release_date': (15, 30),
-        }
-```
-
-###### In the form
-
-![](https://i.imgur.com/RiBHMLy.png)
-
-To show a field allowing to change the time, you can use `date_fields_with_time` in form's Meta.
-
-
-`${PROJECT}/forms.py`:
-```python
-class CardForm(AutoForm):
-    ...
-    class Meta(AutoForm.Meta):
-        date_fields_with_time = {
-            'release_date': {},
-        }
-```
-
-On creation, it will still default to the time specified in `date_times`, if any.
-
-Options that can be specified in date_fields_with_time:
-
-| Key | Description |
-|-----|-------------|
-| minutes_interval | Interval between available options. Example: `30` will show 1 pm, 1:30 pm, 2pm, 2:30pm, etc. |
-| default_timezone | Default selected timezone when filling the form. Can also be specified or saved in [[MagiModel]]. |
-
-On creation, timezone field is auto set based on user's local timezone (Javascript). It will not change the time, so if for example the default is 3pm, it will be 3pm in the user’s timezone.
+# ℹ︎ See: [[DateTime fields]]
 
 # ℹ︎ See also: [[MagiForm settings]]
 # → Next: [[MagiFiltersForm]]
