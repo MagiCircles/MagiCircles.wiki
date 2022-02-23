@@ -137,11 +137,15 @@ class CardForm(AutoForm):
     ...
 ```
 
+**⚠️  If some of the logic needs to be done *after* the instance has been saved, then you should use `after_save` in [[MagiCollection]] or within each view instead.**
+
+*Example: updating a cache*
+
 ## DateTime fields
 
 By default, if you have a DateTimeField in your model, the form will only allow to change the date and not the time. It will then default to midnight UTC. You can set a default time in the code, or allow users to enter time in the form.
 
-# ℹ︎ See: [[DateTime fields]]
+## ℹ︎ See: [[DateTime fields]]
 
 # ℹ︎ See also: [[MagiForm settings]]
 # → Next: [[MagiFiltersForm]]
