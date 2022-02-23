@@ -101,4 +101,42 @@ class CardCollection(MagiCollection):
 
 You can use `None` instead of a lambda if you want to use the same `to_cuteform` as in the original `filter_cuteform` or fallback to default behavior.
 
+### Separators in modals
+
+Especially useful for merged fields, you can show a separator between sections using `modal_cuteform_separators`:
+
+![Modal cuteform separator](https://user-images.githubusercontent.com/722281/155292503-abfb7306-8e48-4fc8-8cce-8b4252f36bf6.png)
+
+`${PROJECT}/forms.py`:
+```python
+    modal_cuteform_separators = {
+        'by_value_prefixes': [
+            ['is_main', ['main']],
+            ['i_unit', [3]],
+            ['i_subunit', [3, 6]],
+        ],
+        'hr': True,
+        'margin': True,
+    }
+```
+
+To detect where to insert the separators, there are various options:
+
+| Setting | Example| Resulting selector |
+|---------|--------|--------------------|
+| `by_name_prefix_nth`<br>with Name/Value | `['idol', [5]]` | `[data-cuteform-name^="idol"] .cuteform-elt:eq(5)` |
+| `by_name_prefix_value`<br>with Name/Value | `['idol', [5]]` | `[data-cuteform-name^="idol"] .cuteform-elt[data-cuteform-val="5"]` |
+| `by_name`<br>with Name| `['idol']]` | `[data-cuteform-name^="idol"]` |
+| `by_name`<br>with Name/Value | `['idol', [5]]` | `[data-cuteform-name^="idol"] :nth-child(5)` |
+| `by_value_prefixes`<br>with Name/Value | `['idol', [5]]` | `[data-cuteform-val="idol-5"]` |
+| `by_value_prefixes`<br>with Name | `['idol']` | `[data-cuteform-val^="idol"]` |
+
+Settings available:
+
+| Name | Description | Default |
+|------|-------------|---------|
+| `hr` | Display a `hr` visible separator (without it, it just adds a new line) | False |
+| `with_margin` | Adds a 5px margin around the separator (hr or not) | False |
+| `callback_before` | A callback to call before adding the separator(s) | None |
+
 # → Next: [[Alt views]]
