@@ -61,7 +61,7 @@ By default, date time fields will be displayed in user's local time (in Javascri
 
 Other timezone(s) can be specified and displayed below user's local time using `{FIELD_NAME}_DEFAULT_TIMEZONES`:
 
-${PROJECT}/models.py:
+`${PROJECT}/models.py`:
 ```python
 class Card(MagiModel):
     release_date = models.DateTimeField(_('Release date'), null=True, db_index=True)
@@ -72,7 +72,7 @@ class Card(MagiModel):
 
 It's also possible to save the timezone within the model itself, if it varies from instance to instance:
 
-${PROJECT}/models.py:
+`${PROJECT}/models.py`:
 ```python
 class Card(MagiModel):
     release_date = models.DateTimeField(_('Release date'), null=True, db_index=True)
