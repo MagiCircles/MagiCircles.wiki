@@ -11,7 +11,7 @@ You have a couple options to specify the time:
 - Specified in the code, will be set automatically for all on save
 - Specified in the form itself
 
-###### In the code
+### In the code
 
 `date_times` in form's Meta allows to specify the default time (UTC):
 
@@ -25,7 +25,7 @@ class CardForm(AutoForm):
         }
 ```
 
-###### In the form
+### In the form
 
 ![](https://i.imgur.com/RiBHMLy.png)
 
