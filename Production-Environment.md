@@ -85,7 +85,7 @@
 1. Use ssh to connect to your instance.
 
     ```shell
-    ssh -i your_key.pem ubuntu@ec2-123-45-67-890.compute-1.amazonaws.com
+    ssh -i your_key.pem ubuntu@ec2-somethingsomething.compute-1.amazonaws.com
     ```
 
 1. Set up your local environment variable corresponding to your project. See step 2 of [[Local setup]].
@@ -530,6 +530,12 @@ sudo tail -f /var/log/nginx/access.log
 
 # Check asynchronous log
 tail -n 2000 -f async_cronjob.log | \grep Info
+
+# Connect to prod MySQL server from local computer through a prod server tunnel
+# DB_HOST = your RDS host (example: something.abcdfefhr.us-east-1.rds.amazonaws.com)
+# SERVER_HOST = ec2-somethingsomething.compute-1.amazonaws.com
+ssh -i PEM_FILE_HERE -N -L 3306:DB_HOST:3306 ubuntu@SERVER_HOST
+mysql -u root -p -h 127.0.0.1
 ```
 
 # Current setup
