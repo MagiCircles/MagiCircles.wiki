@@ -366,6 +366,20 @@ You may also want to contribute to MagiCircles while contributing to one of our 
    mklink /d magi [full link from C: to Magicircles\magi]
    ```
 
+## Use MySQL
+
+OS X:
+
+```shell
+brew install mysql-client
+echo 'export PATH="/usr/local/opt/mysql-client/bin:$PATH"' >> ~/.bashrc
+cd /usr/local/opt/mysql-client/include/mysql/ && curl https://raw.githubusercontent.com/jacob5412/MySQL-Medium/main/my_config.h -o my_config.h
+cd -
+pip install mysql-python
+```
+
+Update `${PROJECT}_project/local_settings.py` to use MySQL database. See [[Production Environment]].
+
 # What next?
 
 → If you didn't already, read the introduction to MagiCircles to better understand how the framework works:     [[Getting started with MagiCircles|Home]]
