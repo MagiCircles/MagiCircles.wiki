@@ -156,7 +156,7 @@ class CardCollection(MagiCollection):
             for item in context['items']:
                 context['item'].cached_idol_unit
             return context
-    ```
+```
 
 # Types of cache
 
