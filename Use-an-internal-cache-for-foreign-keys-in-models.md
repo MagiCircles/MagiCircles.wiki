@@ -60,14 +60,15 @@ Internal caches are a way to store details from foreign keys, many to many items
 
 3. **How frequently should the cache be updated?**
 
-    You can specify how often, in days, your cache should be updated. Note that the cache is NOT refreshed at that frequency, but instead, is refreshed whenever it's accessed and has expired.
-
+    You can specify how often, in days, your cache should be updated.
     ```python
     _cache_XXX_days = 20
     _cache_XXX_last_update = models.DateTimeField(null=True)
     ```
 
-    If you want a cache that never expires and that you update yourself manually, you can omit these 2 fields.
+    Note that the cache is NOT refreshed at that frequency, but instead, is refreshed whenever it's accessed and has expired. If it's never accessed but is used in database queries, such as in ordering, you can make sure it's refreshed regularly by accessing it without doing anything with it. See ("Make sure caches get updated regularly")[#make-sure-caches-get-updated-regularly].
+
+    If you want a cache that never expires and that you update yourself manually, you can omit these 2 fields. See below (how to update it manually)[#how-to-update-a-cache-manually].
 
 4. **How should the data to store in the cache be retrieved?**
 
@@ -77,13 +78,18 @@ Internal caches are a way to store details from foreign keys, many to many items
 
     Your values can now be accessed from your code without having to perform extra queries.
 
-# How to force update the cache?
+# How to update a cache manually?
 
 In some cases, it can be a problem to wait for the cache to expire to update it, and you may want your cache to be force updated after something has been edited or added.
 
 In that case, you can call:
-- `item.update_cache('XXX')`: Will update the cache but not save the item. You will need to call `item.save()` later.
-- `item.force_update_cache('XXX')`: Will update the cache and save the item.
+
+| Name | Parameters | Description | Return value |
+|------|------------|-------------|--------------|
+| `update_cache` | cache name | Will update the cache but not save the item. You will need to call `item.save()` later. | None |
+| `force_update_cache` | cache name | Will update the cache and save the item. | None |
+| `update_cache_if_changed` | cache name, save=True | Will only update the cache if the value has changed. ⚠️ Still calls the `to_cache` method, call wisely. Preferably when you know everything you need as been preselected/prefetched. | Boolean (was it updated?) |
+| `update_caches_if_changed` | list of cache names, save=True | Will only update the given caches if values have changed. If multiple caches were updated, will only call save once. ⚠️ Still calls the `to_cache` methods, call wisely. Preferably when you know everything you need as been preselected/prefetched. | Boolean (was any cache updated?) |
 
 For example, let's say you cache the name of the idol in your cards. You will want to make sure that:
 
@@ -103,7 +109,7 @@ class CardForm(AutoForm):
         instance = super(CardForm, self).save(commit=False)
         if self.previous_idol_id != instance.idol_id:
             instance.update_cache('idol')
-        instance.save()
+        return instance
 
 class IdolForm(AutoForm):
     def __init__(self, *args, **kwargs):
@@ -123,6 +129,34 @@ class IdolCollection(MagiCollection):
             for card in instance.cards.all():
                 card.force_update_cache()
 ```
+
+# Make sure caches get updated regularly
+
+Caches with dates specified are NOT refreshed at that frequency, but instead, refreshed whenever they're accessed and have expired.
+
+Most of the time, you cache gets accessed whenever it's needed: when it's displayed, when it's used in calculation, etc. MagiCircles also accesses your caches when they're meant to be used by [[MagiFields]]'s reverse relations and many to many.
+
+But there are cases where they're never accessed directly. For example, when used in ordering:
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    ...
+    class Meta(MagiModel.Meta):
+        ordering = ['_cache_idol_unit']
+```
+
+In that case, you still want it to get updated, so just make sure you access it somewhere, even if it's not used.
+
+`${PROJECT}/magicollections.py`:
+```python
+class CardCollection(MagiCollection):
+    class ListView(MagiCollection.ListView):
+        def extra_context(self, context):
+            # Ensure idol unit cache gets updated
+            for item in context['items']:
+                context['item'].cached_idol_unit
+            return context
+    ```
 
 # Types of cache
 
