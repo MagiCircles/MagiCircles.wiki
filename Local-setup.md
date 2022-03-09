@@ -235,6 +235,7 @@ To do so, you'll need to ask the system administrator (see about page to see who
 | [Stardust Run](https://github.com/MagiCircles/StardustRun/) | n/a |
 | Maji Love | n/a |
 | Revue Starlight | ```python manage.py dump_model_data_for_local_import Staff VoiceActress VoiceActressLink School StageGirl Act Card Memoir StaffConfiguration DonationMonth Prize``` |
+| Idol Story | `python manage.py dump_model_data_for_local_import VoiceActress Idol Background Song ALLSTARSCardSkill ALLSTARSCard ALLSTARSCostume ALLSTARSChapter ALLSTARSEpisode ALLSTARSStill`
 
 Once you get the file, run the following command on your local:
 
