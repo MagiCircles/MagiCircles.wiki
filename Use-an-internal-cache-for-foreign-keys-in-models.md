@@ -310,6 +310,7 @@ Example:
 ```python
     _cache_unit_days = 10
     _cache_unit_last_update = models.DateTimeField(null=True)
+    UNIT_CHOICES = Idol.UNIT_CHOICES
     _cache_i_unit = models.PositiveIntegerField(null=True)
 
     def to_cache_unit(self):
