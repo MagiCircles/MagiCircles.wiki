@@ -128,6 +128,7 @@ class IdolCollection(MagiCollection):
         if previous_name and previous_name != instance.name:
             for card in instance.cards.all():
                 card.force_update_cache()
+        return instance
 ```
 
 # Make sure caches get updated regularly
