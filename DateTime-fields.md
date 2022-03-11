@@ -2,20 +2,68 @@
 
 *← Previous: [[MagiModel images]]*
 
-# Specify time
+# Date fields
 
-*Note: Internally, date time fields are always saved in UTC, time, and only converted to other timezones on display.*
+Used to store a date, without time.
+
+`${PROJECT}/models.py`:
+```python
+class Idol(MagiModel):
+    birthday = models.DateField(_('Birthday'), null=True)
+```
+
+![](https://i.imgur.com/cRPVoPY.png)
+
+You can customize the way a date is displayed using `display_{field_name}`:
+
+`${PROJECT}/models.py`:
+```python
+from django.utils.formats import date_format
+from magi.utils import getAge
+
+class Idol(MagiModel):
+    birthday = models.DateField(_('Birthday'), null=True)
+
+    @property
+    def display_birthday(self):
+        return u'{} ({})'.format(
+            date_format(self.birthday, format='DATE_FORMAT', use_l10n=True),
+            getAge(self.birthday, formatted=True),
+        )
+```
+
+![](https://i.imgur.com/TAvIcgm.png)
+
+###### ℹ︎ See also: [[Python utils]]
+
+ℹ️ There's no way to store a date without a year. What you can do instead is make sure you always use the same arbitrary year and hide it when displaying it.
+
+***
+
+# DateTime fields
+
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    release_date = models.DateTimeField(_('Release date'), null=True)
+```
+
+![](https://i.imgur.com/S0fa3BK.png)
+
+ℹ️ The time will always be displayed in list / item views. If you only want to display a date without time, make sure you use a `DateField` and not a `DateTimeField`.
+
+## Specify time
 
 By default, if you have a DateTimeField in your model, the form will only allow to change the date and not the time. It will then default to midnight UTC.
 
 You have a couple options to specify the time:
 
-- Specified in the code, will be set automatically for all on save
-- Specified in the form itself
+- Have a default time in the code
+- Allow users to set the time in the form
 
-### In the code
+### Have a default time in the code
 
-`date_times` in form's Meta allows to specify the default time (UTC):
+`date_times` in form's Meta allows to specify the default time (always UTC):
 
 `${PROJECT}/forms.py`:
 ```python
@@ -27,7 +75,7 @@ class CardForm(AutoForm):
         }
 ```
 
-### In the form
+### Allow users to set the time in the form
 
 ![](https://i.imgur.com/RiBHMLy.png)
 
@@ -44,56 +92,159 @@ class CardForm(AutoForm):
         }
 ```
 
-On creation, it will still default to the time specified in `date_times`, or 3pm (default).
+On creation, it will still default to the time specified in `date_times`. If no default is specified, the default will be 3pm in user's local timezone.
 
-Options that can be specified in date_fields_with_time:
+Options that can be specified in `date_fields_with_time`:
 
 | Key | Description | Default |
 |-----|-------------|---------|
 | `minutes_interval` | Interval between available options. Example: `30` will show 1 pm, 1:30 pm, 2pm, 2:30pm, etc. | 60 |
 | `manual_time` | Allows to enter time manually (format enforced: "15:00:00") | False |
-| `default_timezone` | Default selected timezone when filling the form. Can also be specified or saved in [[MagiModel]]. If there's no default timezone specified or saved in model, it will be displayed in the user timezone, both on display and when adding/editing. | None (local) | 
-| `convert_default_to_timezone` | See below | False |
+| `default_timezone` | See (Specify timezones)(#specify-timezones) | None (local) |
+| `convert_default_to_timezone` | See (Specify timezones)(#specify-timezones) | False |
 
-###### `convert_default_to_timezone`
+Default: (minutes_interval = 60)
 
-On creation, timezone field is auto set based on user's local timezone (Javascript). It will not change the time, so if for example the default is 3pm, and the user lives in Tokyo, the default for that user will be 3pm Tokyo time (6am UTC).
+![](https://i.imgur.com/I952uYL.png)
 
-You can change that by setting `convert_default_to_timezone` to True. In that case, it will show our user midnight Tokyo time, which will correspond to 3pm UTC.
+Example with manual time:
 
-In other words: Is the default time in UTC? → change `convert_default_to_timezone` to True. Is the default time in the user's timezone? → Leave at false.
-
-# Timezones
-
-By default, date time fields will be displayed in user's local time (in Javascript).
-
-Other timezone(s) can be specified and displayed below user's local time using `{FIELD_NAME}_DEFAULT_TIMEZONES`:
-
-`${PROJECT}/models.py`:
+`${PROJECT}/forms.py`:
 ```python
-class Card(MagiModel):
-    release_date = models.DateTimeField(_('Release date'), null=True, db_index=True)
-    RELEASE_DATE_DEFAULT_TIMEZONES = [ 'Asia/Tokyo' ]
+class CardForm(AutoForm):
+    ...
+    class Meta(AutoForm.Meta):
+        date_fields_with_time = {
+            'release_date': {
+                'manual_time': True,
+            },
+        }
 ```
+
+![](https://i.imgur.com/YaejutR.png)
+
+## Specify timezones
+
+By default, date time fields will be displayed in user's local time (in Javascript), alongside how long ago it was (or in how long it will be):
+
+![](https://i.imgur.com/S0fa3BK.png)
+
+When adding a new item, it will default to the user's local timezone too:
+
+![](https://i.imgur.com/zy2Y3uv.png)
+
+Once it's been added, anyone editing it will see the time in their own timezone.
+
+ℹ️ Internally, date time fields are always saved in UTC time, and only converted to other timezones on display.
+
+
+### Which timezone(s) get displayed/used?
+
+#### **Display (Item view / List view):**
+
+1. The user's **local** timezone always shows up first (Javascript)
+2. If a timezone is saved in **database**, it will show up right under
+3. Finally, all timezones in **model settings** will show up in the order they're listed
 
 ![](https://i.imgur.com/ozv8QaE.png)
 
-It's also possible to save the timezone within the model itself, if it varies from instance to instance:
+#### **Form (Add view / List view):**
+
+1. If there's a model field to save the timezone in the **database**:
+    - when adding: the field's default value will be used
+    - when editing: the timezone saved in the instance will be used
+2. If no timezone was found, then it will fallback to the timezone set in **form settings**
+3. If no timezone was found, it will fallback to the first timezone in the list of **model settings** timezones
+4. Finally, if no timezone was found, it will show up in the user's local timezone (Javascript)
+
+### How to setup default timezones?
+
+You can change the default timezone(s) 3 ways:
+
+| Where | Will be used in: | Display (Item view / List view) | Form (Add view / List view) | 
+|-------|------------------|---------------------------------|-----------------------------|
+| As **model setting** | | ✅2️⃣ | ✅3️⃣ |
+| Saved per instance, in a **database** model field | | ✅1️⃣ | ✅1️⃣ |
+| As a **form setting** | | ❌ | ✅2️⃣ |
+
+###### As model settings
+
+List all the timezones you'd like to display under the variable `{FIELD_NAME}_DEFAULT_TIMEZONES`:
 
 `${PROJECT}/models.py`:
 ```python
 class Card(MagiModel):
-    release_date = models.DateTimeField(_('Release date'), null=True, db_index=True)
-    _release_date_timezone = models.CharField(max_length=32, default='UTC')
+    release_date = models.DateTimeField(_('Release date'), null=True)
+    RELEASE_DATE_DEFAULT_TIMEZONES = [ 'Asia/Tokyo' ]
 ```
 
-#### Timezone utils
+###### Saved in database
 
-`display_{fieldname}_timezones` will return which timezones will be displayed. Also accessible via `get_displayed_timezones`, which takes field name.
+Add a `CharField` to store the timezone with field name `_{field_name}_timezone`:
+
+`${PROJECT}/models.py`:
+```python
+class Card(MagiModel):
+    release_date = models.DateTimeField(_('Release date'), null=True)
+    _release_date_timezone = models.CharField(max_length=100, null=True)
+```
+
+A default timezone can also be specified here:
+
+```python
+    ...
+    _release_date_timezone = models.CharField(max_length=100, default='Asia/Tokyo')
+```
+
+###### As form settings
+
+Use the `default_timezone` settings under your form's `Meta`:
+
+`${PROJECT}/forms.py`:
+```python
+class CardForm(AutoForm):
+    ...
+    class Meta(AutoForm.Meta):
+        date_fields_with_time = {
+            'release_date': {
+                'default_timezone': 'Asia/Tokyo',
+            },
+        }
+```
+
+### How to make the default time the same worldwide, regardless of the timezone of the user adding the item?
+
+When adding a new item, timezone field is auto set based on user's local timezone (Javascript).
+
+It will not change the time, so if for example the default is 1pm, and the user lives in Tokyo, the default for that user will be 1pm Tokyo time (4am UTC).
+
+You can change that by setting `convert_default_to_timezone` to True. In that case, it will show our user midnight Tokyo time, which corresponds to 3pm UTC.
+
+In other words:
+- Is the default time in UTC? → change `convert_default_to_timezone` to `True`.
+- Is the default time in the user's timezone? → Leave at `False`.
+
+### How to get the full list of timezones?
+
+```python
+import pytz
+
+print pytz.all_timezones
+```
+
+### Timezone utils
+
+On any instance, you can access `display_{fieldname}_timezones` which will return which timezones will be displayed (in item / list views). The list is also accessible via `get_displayed_timezones`, which takes field name.
 
 ```python
 card.display_release_date_timezones # ['Local time', 'Asia/Tokyo']
 card.get_displayed_timezones('release_date') # ['Local time', 'Asia/Tokyo']
 ```
+
+### Advanced
+
+#### Don't display local timezone
+
+You can override the `get_displayed_timezones` method on your instance to change which timezones get displayed, so you can remove `Local time` from that list there.
 
 # → Next: [[BaseAccount model]]
