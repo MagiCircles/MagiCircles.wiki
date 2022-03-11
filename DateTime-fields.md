@@ -102,8 +102,8 @@ Options that can be specified in `date_fields_with_time`:
 |-----|-------------|---------|
 | `minutes_interval` | Interval between available options. Example: `30` will show 1 pm, 1:30 pm, 2pm, 2:30pm, etc. | 60 |
 | `manual_time` | Allows to enter time manually (format enforced: "15:00:00") | False |
-| `default_timezone` | See (Specify timezones)(#specify-timezones) | None (local) |
-| `convert_default_to_timezone` | See (Specify timezones)(#specify-timezones) | False |
+| `default_timezone` | See [Specify timezones](#specify-timezones) | None (local) |
+| `convert_default_to_timezone` | See [Specify timezones](#specify-timezones) | False |
 
 Default: (minutes_interval = 60)
 
