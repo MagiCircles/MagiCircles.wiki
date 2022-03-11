@@ -56,6 +56,8 @@ class Card(MagiModel):
 
 By default, if you have a DateTimeField in your model, the form will only allow to change the date and not the time. It will then default to midnight UTC.
 
+![](https://i.imgur.com/aLCghmw.png)
+
 You have a couple options to specify the time:
 
 - Have a default time in the code
