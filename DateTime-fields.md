@@ -139,26 +139,6 @@ Once it's been added, anyone editing it will see the time in their own timezone.
 
 ℹ️ Internally, date time fields are always saved in UTC time, and only converted to other timezones on display.
 
-
-### Which timezone(s) get displayed/used?
-
-#### **Display (Item view / List view):**
-
-1. The user's **local** timezone always shows up first (Javascript)
-2. If a timezone is saved in **database**, it will show up right under
-3. Finally, all timezones in **model settings** will show up in the order they're listed
-
-![](https://i.imgur.com/ozv8QaE.png)
-
-#### **Form (Add view / List view):**
-
-1. If there's a model field to save the timezone in the **database**:
-    - when adding: the field's default value will be used
-    - when editing: the timezone saved in the instance will be used
-2. If no timezone was found, then it will fallback to the timezone set in **form settings**
-3. If no timezone was found, it will fallback to the first timezone in the list of **model settings** timezones
-4. Finally, if no timezone was found, it will show up in the user's local timezone (Javascript)
-
 ### How to setup default timezones?
 
 You can change the default timezone(s) 3 ways:
@@ -213,6 +193,26 @@ class CardForm(AutoForm):
             },
         }
 ```
+
+
+### Which timezone(s) get displayed/used?
+
+#### **Display (Item view / List view):**
+
+1. The user's **local** timezone always shows up first (Javascript)
+2. If a timezone is saved in **database**, it will show up right under
+3. Finally, all timezones in **model settings** will show up in the order they're listed
+
+![](https://i.imgur.com/ozv8QaE.png)
+
+#### **Form (Add view / List view):**
+
+1. If there's a model field to save the timezone in the **database**:
+    - when adding: the field's default value will be used
+    - when editing: the timezone saved in the instance will be used
+2. If no timezone was found, then it will fallback to the timezone set in **form settings**
+3. If no timezone was found, it will fallback to the first timezone in the list of **model settings** timezones
+4. Finally, if no timezone was found, it will show up in the user's local timezone (Javascript)
 
 ### How to make the default time the same worldwide, regardless of the timezone of the user adding the item?
 
