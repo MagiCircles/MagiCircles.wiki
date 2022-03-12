@@ -151,6 +151,8 @@ You can change the default timezone(s) 3 ways:
 
 ###### As model settings
 
+This should be used if specific timezones are relevant for specific things. For example: if you're listing the release date of a card in the Japanese version of a game, you may wan to display what time it was in Japan alongside the user's local time.
+
 List all the timezones you'd like to display under the variable `{FIELD_NAME}_DEFAULT_TIMEZONES`:
 
 `${PROJECT}/models.py`:
@@ -161,6 +163,8 @@ class Card(MagiModel):
 ```
 
 ###### Saved in database
+
+This should only be done when the timezone is different for each item, and relevant for users to see. One example would be: a page where users create their own community event in their own timezone.
 
 Add a `CharField` to store the timezone with field name `_{field_name}_timezone`:
 
@@ -179,6 +183,8 @@ A default timezone can also be specified here:
 ```
 
 ###### As form settings
+
+This should be used if the default timezone is key to enter the right time, but not necessarily when displaying it to users: for example, when an event is announced on Twitter with Japan times listed, then it's easier if you enter that time in the form in Japan time by default.
 
 Use the `default_timezone` settings under your form's `Meta`:
 
