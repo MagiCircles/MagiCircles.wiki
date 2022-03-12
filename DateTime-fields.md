@@ -226,7 +226,7 @@ When adding a new item, timezone field is auto set based on user's local timezon
 
 It will not change the time, so if for example the default is 1pm, and the user lives in Tokyo, the default for that user will be 1pm Tokyo time (4am UTC).
 
-You can change that by setting `convert_default_to_timezone` to True. In that case, it will show our user midnight Tokyo time, which corresponds to 3pm UTC.
+You can change that by setting `convert_default_to_timezone` to True. In that case, it will show our user 10pm Tokyo time, which corresponds to 1pm UTC.
 
 In other words:
 - Is the default time in UTC? → change `convert_default_to_timezone` to `True`.
