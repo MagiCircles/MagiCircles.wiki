@@ -40,6 +40,8 @@ card.save()
 
 ***
 
+### Restrict keys
+
 You can restrict the keys that can be saved in the dictionary by providing a list of choices:
 
 `${PROJECT}/models.py`:
@@ -52,6 +54,12 @@ class Card(MagiModel):
     ]
     d_tags_upvotes = models.TextField(null=True)
 ```
+
+The choices will not be checked when calling the utility methods introduced above, but providing a list of choices can be handy to automatically configure the form to add and edit items with this kind of fields:
+
+![Form with dict field](https://i.imgur.com/wxuXGAv.png)
+
+### Translated keys
 
 It's recommended to provide translated versions of the keys if they'll be visible to users:
 
@@ -81,9 +89,7 @@ You can access the translated keys using `t_`:
 }
 ```
 
-The choices will not be checked when calling the utility methods introduced above, but providing a list of choices can be handy to automatically configure the form to add and edit items with this kind of fields:
-
-![Form with dict field](https://i.imgur.com/wxuXGAv.png)
+### Use keys as labels
 
 If you want to use the keys as labels, you can use:
 
