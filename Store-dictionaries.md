@@ -66,6 +66,11 @@ class Card(MagiModel):
     d_tags_upvotes = models.TextField(_('Upvoted tags'), null=True)
 ```
 
+You can access the translated keys using `t_`:
+```python
+card.t_tags_upvotes # { 'stage': { 'verbose': _('Stage'), 'value': 5 }, 'colorful': { 'verbose': _('Colorful'), 'value': 2 } }
+```
+
 The choices will not be checked when calling the utility methods introduced above, but providing a list of choices can be handy to automatically configure the form to add and edit items with this kind of fields:
 
 ![Form with dict field](https://i.imgur.com/wxuXGAv.png)
