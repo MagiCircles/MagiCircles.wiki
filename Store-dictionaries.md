@@ -68,7 +68,17 @@ class Card(MagiModel):
 
 You can access the translated keys using `t_`:
 ```python
-card.t_tags_upvotes # { 'stage': { 'verbose': _('Stage'), 'value': 5 }, 'colorful': { 'verbose': _('Colorful'), 'value': 2 } }
+> print card.t_tags_upvotes
+{
+    'stage': {
+        'verbose': _('Stage'),
+        'value': 5,
+    },
+    'colorful': {
+        'verbose': _('Colorful'),
+        'value': 2,
+     },
+}
 ```
 
 The choices will not be checked when calling the utility methods introduced above, but providing a list of choices can be handy to automatically configure the form to add and edit items with this kind of fields:
