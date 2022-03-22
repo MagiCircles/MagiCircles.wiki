@@ -17,6 +17,10 @@ class Card(MagiModel):
     d_tags_upvotes = models.TextField(null=True)
 ```
 
+***
+
+### Access the dictionary
+
 You can then manipulate the dictionary like so:
 
 ```python
@@ -59,6 +63,8 @@ The choices will not be checked when calling the utility methods introduced abov
 
 ![Form with dict field](https://i.imgur.com/wxuXGAv.png)
 
+***
+
 ### Translated keys
 
 It's recommended to provide translated versions of the keys if they'll be visible to users:
@@ -88,6 +94,8 @@ You can access the translated keys using `t_`:
      },
 }
 ```
+
+***
 
 ### Use keys as labels
 
