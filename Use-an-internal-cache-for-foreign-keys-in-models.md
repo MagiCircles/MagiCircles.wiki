@@ -179,11 +179,11 @@ Your cache is stored as a JSON object or a list of JSON objects, which you can r
 - Value returned by `to_cache_XXX`: dictionary or list of dictionaries.
 
 - When accessing `cached_XXX`, you will get a dictionary or list of dictionaries that will contain the data you saved and some extra details automatically added for you:
-    - `unicode` (name or id or '?')
+    - You can call `unicode(item.cached_XXX)` (will give you the t_name, id or '?')
     - If the dictionary(ies) returned by `to_cache_XXX` contain an `id`: `pk`, `item_url`, `ajax_item_url`, `full_item_url`, `http_item_url`
-     - If the dictionary(ies) contain `image`: `image_url`, `http_image_url`
-     - If the dictionary(ies) contain `i_` fields, utilities will be available (`i_something`, `something`, `t_something`).
-     - If the dictionary(ies) contain a string field (ex: `name`) and the same field name with an s at the end containing a dictionary (ex: `names`), a `t_` field (ex: `t_name`) will be available and will contain what will be guessed to be the value for the current language. It doesn't know whether the field is a translatable field or not, so if it isn't, you can just ignore the `t_` field added for you.
+    - If the dictionary(ies) contain `image`: `image_url`, `http_image_url`
+    - If the dictionary(ies) contain `i_` fields, utilities will be available (`i_something`, `something`, `t_something`).
+    - If the dictionary(ies) contain a string field (ex: `name`) and the same field name with an s at the end containing a dictionary (ex: `names`), a `t_` field (ex: `t_name`) will be available and will contain what will be guessed to be the value for the current language. It doesn't know whether the field is a translatable field or not, so if it isn't, you can just ignore the `t_` field added for you.
 
 - Optional settings:
 
@@ -245,6 +245,10 @@ print card.cached_idol
 #  'http_item_url': u'http://schoolido.lu/idol/10/Ayase-Eli/',
 #  'unicode': u'Ayase Eli',
 # }
+
+print unicode(card.cached_idol)
+# Will print: Ayase Eli
+# If your language is set to Japanese, will print: 絢瀬 絵里
 ```
 
 For more examples, you can check [the unit tests](https://github.com/MagiCircles/MagiCircles/blob/master/tests/test/test_item_model_cache.py) (see also [models used for the unit tests](https://github.com/MagiCircles/MagiCircles/blob/master/tests/test/models.py#L149) (Idol, Card, Gacha)).
