@@ -153,6 +153,13 @@ class Character(MagiModel):
 
 ℹ️  English will **always** be considered one of the source languages, even if you provide other source languages.
 
+You can access the list of source languages using `get_field_translation_sources`:
+
+```python
+models.Idol.get_field_translation_sources('name')
+# [ 'ja', 'ru', 'zh-hans', 'zh-hant', 'kr', 'th']
+```
+
 ***
 
 ### Translate markdown fields
