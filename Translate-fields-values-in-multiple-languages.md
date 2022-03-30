@@ -2,6 +2,8 @@
 
 *← Previous: [[Store Markdown texts]]*
 
+### Make any field translatable
+
 Most fields that contain English text and are visible to users will need to be translated. MagiCircles has simple support for translatable fields.
 
 For example, this is the details of a character in English, German and Chinese (click to see more):
@@ -11,7 +13,7 @@ For example, this is the details of a character in English, German and Chinese (
 To provide translations of a field:
 
 1. Add a [[dictionary field|Store dictionaries]] to the model with the same name but with an `s` at the end.
-2. Provide the list of languages as choices.
+2. Provide the list of languages as choices using `{}S_CHOICES`.
 3. Specify the list of translated fields in the MagiCollection.
 
 `${PROJECT}/models.py`:
@@ -33,36 +35,6 @@ class CharacterCollection(MagiCollection):
     translated_fields = ['liked_food']
 ```
 
-If you want to be able to order by the value of the translated fields or need to access them directly from MySQL queries, you can also save the translations in separate fields:
-
-```python
-class Character(MagiModel):
-    ...
-    liked_food = models.CharField(_('Liked food'), max_length=100, null=True)
-    japanese_liked_food = models.CharField(string_concat(_('Liked food'), ' (', t['Japanese'], ')'), max_length=100, null=True)
-    taiwanese_liked_food = models.CharField(string_concat(_('Liked food'), ' (', t['Taiwanese'], ')'), max_length=100, null=True)
-
-```
-
-It's also possible to have both a dictionary for some languages and some languages in their own fields for the same field. The behavior will be the same.
-
-A handy shortcut allows to retrieve the right translation based on the user's language:
-
-```python
-character = models.Character(id=1)
-
-print character.liked_food # "Mac and cheese"
-
-print character.t_liked_food # "Macarrones con queso"
-```
-
-The utilities of [[dictionary fields|Store dictionaries]] are also available (when using translated values in dictionaries):
-
-```python
-character.liked_foods # { 'es': 'Macarrones con queso', 'ru': 'Макароны с сыром' }
-character.add_d('liked_foods', 'ja', u'マカロニ・アンド・チーズ')
-```
-
 If you follow these steps, your form will look like this:
 
 ![Form with translated field](https://i.imgur.com/xaPyqvE.png)
@@ -79,11 +51,11 @@ If no languages are specified or if the "See all languages" is clicked, fields f
 
 ![Translation form with all languages](https://i.imgur.com/ifFDwsN.png)
 
-***
-
 If a value is available in a language but not English and the user has that language in the list of languages they can speak, the form will show that value as a help text for English:
 
 ![Translation form with value in Spanish but not English](https://i.imgur.com/CXio8aE.png)
+
+ℹ️  It will also always show the values in all source languages.
 
 ***
 
@@ -104,6 +76,42 @@ For languages in [[LANGUAGES_CANT_SPEAK_ENGLISH|Website settings]], the field wi
 A translations page exists at `/translations/` to help translators know which terms still need to be translated. See the [user documentation](https://github.com/MagiCircles/Circles/wiki/Translators-guide) for more information.
 
 ***
+
+### Access the translations
+
+A handy shortcut allows to retrieve the right translation based on the user's language:
+
+```python
+character = models.Character(id=1)
+
+print character.liked_food # "Mac and cheese"
+
+print character.t_liked_food # "Macarrones con queso"
+```
+
+The utilities of [[dictionary fields|Store dictionaries]] are also available (when using translated values in dictionaries):
+
+```python
+character.liked_foods # { 'es': 'Macarrones con queso', 'ru': 'Макароны с сыром' }
+character.add_d('liked_foods', 'ja', u'マカロニ・アンド・チーズ')
+```
+
+***
+
+### List of language choices
+
+- `ALL_ALT_LANGUAGES` can be used to allow any language (other than English, which is stored in the main field).
+- `NON_LATIN_LANGUAGES` can be used to only allow languages that have a different charset. This is useful for characters names, for example.
+- Provide your own:
+
+```python
+from magi.item_model import ALL_LANGUAGES
+
+GAME_LANGUAGES = [
+    (_code, _verbose) for _code, _verbose in ALL_LANGUAGES
+    if _code in [ 'ja', 'zh-hant', 'kr' ]
+]
+```
 
 You should make sure you only list the languages that need a translation. For example, character names will need a translated version for languages that use a different charset such as Russian or Chinese, but not for other languages.
 
@@ -128,6 +136,26 @@ Example of character name in multiple languages:
 - Russian: Касуми Тояма
 
 ***
+
+### Source languages
+
+By default, the source language is assumed to be English. It's possible to specify other languages as sources using `{}_SOURCE_LANGUAGES`:
+
+`${PROJECT}/models.py`:
+```python
+class Character(MagiModel):
+    ...
+    liked_food = models.CharField(_('Liked food'), max_length=100, null=True)
+    LIKED_FOOD_SOURCE_LANGUAGES = [ 'ja', 'kr' ]
+    LIKED_FOODS_CHOICES = ALL_ALT_LANGUAGES
+    d_liked_foods = models.TextField(_('Liked food'), null=True)
+```
+
+ℹ️  English will **always** be considered one of the source languages, even if you provide other source languages.
+
+***
+
+### Translate markdown fields
 
 If the field that needs to be translated can be formatted in Markdown, it's possible to combine both [[dictionary fields|Store dictionaries]] and [[Markdown fields|Store Markdown texts]] like so:
 
@@ -163,6 +191,24 @@ def to_translate_character_form_class(cls):
             fields = ['extra_field'] + cls.Meta.fields
     return _TranslateCharacterForm
 ```
+
+***
+
+### Sort by a language's value
+
+If you want to be able to order by the value of the translated fields or need to access them directly from MySQL queries, you can also save the translations in separate fields:
+
+```python
+class Character(MagiModel):
+    ...
+    liked_food = models.CharField(_('Liked food'), max_length=100, null=True)
+    japanese_liked_food = models.CharField(string_concat(_('Liked food'), ' (', t['Japanese'], ')'), max_length=100, null=True)
+    taiwanese_liked_food = models.CharField(string_concat(_('Liked food'), ' (', t['Taiwanese'], ')'), max_length=100, null=True)
+
+```
+
+It's also possible to have both a dictionary for some languages and some languages in their own fields for the same field. The behavior will be the same.
+
 
 # ℹ︎ See also: [[Translations]]
 
