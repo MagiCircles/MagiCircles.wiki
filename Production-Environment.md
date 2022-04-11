@@ -540,6 +540,8 @@ mysql -u root -p -h 127.0.0.1
 
 # Current setup
 
+###### *Updated: April 11th, 2022*
+
 ## EC2 instances
 
 | Domain | Server code name | Size | Region | MagiCircles version |
@@ -555,36 +557,39 @@ mysql -u root -p -h 127.0.0.1
 | maji.love | layla | t2.small | us-east-1b | 2 |
 | shiny.schoolido.lu | layla | t2.small | us-east-1b | 2 |
 | ac.db0.company | layla | t2.small | us-east-1b | 2 |
+| starlet.db0.company | layla | t2.small | us-east-1b | 2 |
 
 ## S3 buckets
 
 All buckets are in US East (N. Virginia).
 
-| Domain | Storage used |
-|--------|--------------|
-| i-frgl.db0.company | 700M |
-| i.bandori.party | 69.3G |
-| i.cinderella.pro | 3.6G |
-| i.maji.love | 25M |
-| i.schoolido.lu | 32G |
-| i.stardust.run | 51M |
-| i.starlight.academy | 3.3G |
-| i.idol.st | 12.7G |
-| i-ac.db0.company | 53M |
+| Domain                  | Storage used |
+|-------------------------|--------------|
+| i.bandori.party         |       131.7G |
+| i.idol.st               |        89.2G |
+| i.schoolido.lu          |        32.4G |
+| i.cinderella.pro        |         5.0G |
+| i.starlight.academy     |         4.6G |
+| i-frgl.db0.company      |         1.2G |
+| i-starlet.db0.company   |       922.7M |
+| i-ac.db0.company        |       406.2M |
+| i.stardust.run          |        52.1M |
+| i.maji.love             |        29.5M |
 
 ## DBS databases
 
 | DB name            | DB Size |
 |--------------------|---------|
-| ac                 |      1M |
-| bang               |    1.3G |
-| cpro               |    260M |
-| frgl               |     10M |
-| idolstory          |     87M |
+| schoolidolapi      |    4.6G |
+| bang               |    1.7G |
+| cpro               |    280M |
+| idolstory          |    257M |
+| stardustrun        |    120M |
+| starlight          |     52M |
+| starlet            |     24M |
+| frgl               |     11M |
+| ac                 |      3M |
 | majilove           |      3M |
-| schoolidolapi      |    4.3G |
-| stardustrun        |    110M |
-| starlight          |     41M |
 | sukutomo           |      1M |
 
 # → Next: [[Flaticon]]
