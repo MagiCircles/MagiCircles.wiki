@@ -64,7 +64,7 @@ WIP script to generate all translations
     ```shell
     PROJECT='bang' # see Local setup guide to find each project short name
     NEWLANGS='tr' # for multiple languages: 'ru fr zh_Hans de tr it id kr pt_BR pl zh_Hant ja es vi pt'
-    git add -p $PROJECT_project/settings.py
+    git add -p ${PROJECT}_project/settings.py
     for lang in $NEWLANGS; do mkdir -p $PROJECT/locale/$lang/LC_MESSAGES/ && touch $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
     for lang in $NEWLANGS; do git add $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
     git commit -m "Add new language(s) $NEWLANGS"
