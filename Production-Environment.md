@@ -47,7 +47,7 @@
 - [ ] Link translations POEditor → GitHub
     - [ ] Commit empty files for all languages:
         ```shell
-        NEWLANGS='es zh_Hans ru it fr de pl ja kr id vi zh_Hant pt pt_BR tr'
+        NEWLANGS='es zh_Hans ru it fr de pl ja kr id vi zh_Hant pt pt_BR tr uk'
         for lang in $NEWLANGS; do mkdir -p $PROJECT/locale/$lang/LC_MESSAGES/ && touch $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
         for lang in $NEWLANGS; do git add $PROJECT/locale/$lang/LC_MESSAGES/django.po; done
         git commit -m "Add new language(s) $NEWLANGS"
