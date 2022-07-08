@@ -17,13 +17,20 @@ WIP script to generate all translations
     - Otherwise:
         - The language should be added to the **site** only
 
-2. Find the language(s) code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
+2. Find:
+    - the language(s) code from [the list of languages](https://github.com/django/django/blob/master/django/conf/global_settings.py#L52-L140)
+    - the language name in its native language (replace language in URL) `https://github.com/django/django/blob/master/django/conf/locale/tr/LC_MESSAGES/django.po`
 
 3. Add the language to the list of available languages:
     ```python
     LANGUAGES = (
         ...
         ('tr', _('Turkish')),
+    )
+    ...
+    NATIVE_LANGUAGES = (
+        ...
+        ('tr', u'Türkçe'),
     )
     ```
 
