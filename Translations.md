@@ -60,7 +60,7 @@ WIP script to generate all translations
         - Add to repo `${PROJECT}/static/img/language/tr.png` (create the folder if it doesn't exist)
         - Upload to s3 site `static/img/language/tr.png`
 
-9. Create and commit an empty file for the language(s):
+9. Create and commit an empty file for the language(s) (MagiCircles: for all sites):
 
     ```shell
     NEWLANGS='tr' # for multiple languages: 'ru fr zh_Hans de tr it id kr pt_BR pl zh_Hant ja es vi pt'
