@@ -81,6 +81,9 @@ WIP script to generate all translations
 12. Export the translation from POEditor to GitHub.
 
 13. Pull on your local and test.
+    - Go to `/translations_check/` to see the list of formatting errors. If any in the new language, reach out to the translation team on Discord to ask them to fix the errors, then export translations to GitHub again.
+
+14. Deploy to production.
 
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[Coding style]]
