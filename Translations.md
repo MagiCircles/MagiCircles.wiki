@@ -92,6 +92,10 @@ WIP script to generate all translations
 
 14. Deploy to production.
 
+15. Bonus: It's always good to announce it 😊 
+    Here are some example tweets and graphics:
+    [![Example of new language announcements](https://i.imgur.com/GEpjiVwb.png)](https://i.imgur.com/GEpjiVw.png) [![Example of new language announcements](https://i.imgur.com/WangQIrb.png)](https://i.imgur.com/WangQIr.png) [![Example of new language announcements](https://i.imgur.com/MWvV0u5b.png)](https://i.imgur.com/MWvV0u5.png) [![Example of new language announcements](https://i.imgur.com/frZpRgob.png)](https://i.imgur.com/frZpRgo.png)
+
 # ℹ︎ See also: [[Translate fields values in multiple languages]]
 # ℹ︎ See also: [[Coding style]]
 
