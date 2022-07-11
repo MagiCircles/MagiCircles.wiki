@@ -59,9 +59,25 @@ class Card(MagiModel):
     d_tags_upvotes = models.TextField(null=True)
 ```
 
-The choices will not be checked when calling the utility methods introduced above, but providing a list of choices can be handy to automatically configure the form to add and edit items with this kind of fields:
+Providing a list of choices can be handy to automatically configure the form to add and edit items with this kind of fields:
 
 ![Form with dict field](https://i.imgur.com/wxuXGAv.png)
+
+The choices will ***not*** be checked when calling the utility methods introduced above, which means you can still use other keys by adding them manually:
+
+```python
+card.add_d('tags_upvote', 'unknown_tag', 1)
+```
+
+However, when you edit your item from a form, it will check if each key is a valid choice and if it's not, it will delete it. If you want to make sure they don't get deleted, you can specify it in your form class with `keep_unknwon_keys_for_d`:
+
+`${PROJECT}/forms.py`:
+```python
+class CardForm(AutoForm):
+    ...
+    class Meta(AutoForm.Meta):
+        keep_unknwon_keys_for_d = [ 'tags_upvote' ]
+```
 
 ***
 
