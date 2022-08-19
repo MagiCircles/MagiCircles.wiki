@@ -223,12 +223,12 @@ There are 2 ways you can do it:
     class Migration(migrations.Migration):
         ...
 
-    operations = [
-        ...
-        migrations.AlterField(...),
-        #  ←-- PASTE HERE
-        ...
-    ]
+        operations = [
+            ...
+            migrations.AlterField(...),
+            #  ←-- PASTE HERE
+            ...
+        ]
     ```
 
     Finally, replace all the following strings in your file:
