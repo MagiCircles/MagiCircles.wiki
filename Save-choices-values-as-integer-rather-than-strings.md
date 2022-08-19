@@ -197,28 +197,71 @@ If you want to add choices in the future, make sure you add it at the end.
 
 If you need to insert it in the middle of existing choices, keep in mind that you need to update your database manually to reflect the correct integer values.
 
-Here's how:
+There are 2 ways you can do it:
 
-```shell
-python manage.py shell
-```
+- Update your migration file to include the changes:
 
-Manually enter your details like so:
-```python
-new_choice = 'sr'
-model_name = 'Card'
-field_name = 'rarity'
-```
+    At the beginning of your migration file (`${PROJECT}/migrations/00XX_XX.py`), add the following:
 
-Then copy-paste the following code:
-```python
-import os
-project_module = __import__(os.environ.get('PROJECT'))
-model = getattr(project_module.models, model_name)
-i = model.get_i(field_name, new_choice)
-highest_i = len(getattr(model, u'{}_CHOICES'.format(field_name.upper())))
-for current_i in reversed(range(i, highest_i - 1)):
-  model.objects.filter(**{ u'i_{}'.format(field_name): current_i }).update(**{ u'i_{}'.format(field_name): current_i + 1 })
-```
+    ```python
+    from magi.migration_tools import shift_i_choices
+
+    def add_NEW_CHOICE_choice_to_MODEL_NAME_FIELD_NAME(apps, schema_editor):
+        from PROJECT_SHORTNAME.models import MODEL_NAME
+        shift_i_choices(MODEL_NAME, FIELD_NAME, NEW_CHOICE)
+    ```
+
+    Copy the following line:
+
+    ```python
+    migrations.RunPython(add_NEW_CHOICE_choice_to_MODEL_NAME_FIELD_NAME),
+    ```
+
+    In `operations`, look for where the choice gets added and **paste** the line **after** the `AlterField` instruction:
+
+    ```python
+    class Migration(migrations.Migration):
+        ...
+
+    operations = [
+        ...
+        migrations.AlterField(...),
+        #  ←-- PASTE HERE
+        ...
+    ]
+    ```
+
+    Finally, replace all the following strings in your file:
+    - `PROJECT_SHORTNAME`: See [[Local setup]]
+    - `MODEL_NAME`: Example: `Card`
+    - `FIELD_NAME`: Example: `rarity`
+    - `NEW_CHOICE`: Example: `SSR`
+
+- Update manually (if you already published your code, for example):
+
+    ```shell
+    ssh production_server
+    cd path_to_site
+    source env/lib/activate # or screen -rd project_shortname
+    PROJECT='project_shortname' # see Local setup
+    python manage.py shell
+    ```
+
+    Manually enter your details like so:
+
+    ```python
+    model_name = 'Card'
+    new_choice = 'SSR'
+    field_name = 'rarity'
+    ```
+
+    Then copy-paste the following code:
+
+    ```python
+    from django.conf import settings as django_settings
+    from magi.migration_tools import shift_i_choices
+    model = getattr(__import__(django_settings.SITE + '.models', globals(), locals(), [model_name]), model_name)
+    shift_i_choices(model, field_name, new_choice)
+    ```
 
 # → Next: [[Store comma separated values]]
