@@ -14,9 +14,47 @@ Plain backgrounds (without any character) can be used:
 - [as profile backgrounds](#profiles)
 - [as homepage backgrounds (when foreground is specified)](#art)
 
-Set up backgrounds in settings, you can either use `BACKGROUNDS` or `GET_BACKGROUNDS`. See [[Website settings]].
-
 ![](https://i.idol.st/u/user_images/UuC7CnOPPK9V5sHDMEF00Q1hXJoGY5.png)
+
+## Set up backgrounds
+
+To set up backgrounds, you can use the following [[Website settings]]:
+
+| Setting | About | Default value |
+|---------|-------|---------------|
+| `BACKGROUNDS` | A static, fixed list of backgrounds | [] |
+| `BACKGROUNDS_MODEL` | The model class where backgrounds are stored | `None` |
+| `BACKGROUNDS_FILTER` | When `BACKGROUNDS_MODEL` is specified, this allows to limit which backgrounds are allowed or not | `lambda q: q` |
+| `ONLY _SET _BACKGROUND _FROM _COLLECTION` | When `BACKGROUNDS_MODEL` is specified, the settings page will show a link to the list view of the backgrounds collection instead of a modal. This is recommended if there are too many backgrounds to load in a modal. | False |
+| `GET_BACKGROUNDS` | Write your own logic entirely to retrieve backgrounds dynamically | None |
+
+ℹ️ Backgrounds are cached, see [[Use generated settings]].
+
+In all cases, backgrounds will be represented as a list of dicts. Each dict corresponds to a background and should include the following settings:
+
+| Key | Value | Default |
+|-----|-------|---------|
+| `id` | Unique identifier for this background | **Required** |
+| `image_url` | URL to the background image | **Required** |
+| `name` | Name of the background (translated if possible) | **Required** |
+| `thumbnail_url` | URL to a thumbnail version of the background image | value of `image` |
+| `hd_image` | URL to a higher quality version of the background image, loaded automatically for users with big screens | `None` |
+| `d_names` | Dict of background names in other languages | `{}` |
+| `homepage` | Should the background be displayed on the [Homepage](#homepage)? | `True` |
+| `profile` | Should the background be available as an option for users to select from to customize their [profile](#Profile)? | `True` |
+
+If you're using `BACKGROUNDS_MODEL` but you're not using `GET_BACKGROUNDS`, backgrounds will be retrieved like so:
+
+| Key | How it's retrieved |
+|-----|--------------------|
+| `id` | `item.pk` |
+| `image_url` | `item.background_image_url` or `item.image_url` |
+| `name` | `unicode(item)` |
+| `thumbnail_url` | `item.background_image_thumbnail_url` or `item.image_thumbnail_url` |
+| `hd_image` | `item.background_image_2x_url` or `item.image_2x_url` |
+| `d_names` | `item.d_unicodes` |
+| `homepage` | `item.show_background_on_homepage` or `item.show_image_on_homepage` |
+| `profile` | `item.show_background_on_profile` |
 
 # Homepage
 
