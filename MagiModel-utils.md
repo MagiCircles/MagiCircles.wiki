@@ -32,7 +32,18 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 
 ## Tools
 
-All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the following **properties** (not meant to be overriden):
+All your models that inherit from `MagiModel` or `BaseMagiModel` provide the following **properties or methods** (not meant to be overriden):
+
+| Key | Value | Example |
+|-----|-------|---------|
+| `get_owner_from_pk` | Class method that takes the owner's pk and performs a database query to retrieve the actual owner instance ⚠️ |
+| `owner_collection` | Class method that return the owner's collection |
+| `is_owner` | Method that takes a user and returns wether or not that user is the owner of the item |
+| `owner_unicode` | Unicode representation of the owner |
+| `real_owner` | Owner can be cached, this is a way to retrieve the actual owner instance. It performs a query ⚠️ |
+| `has_item_view_permissions` | Method that takes context (with request in it) and checks wether or not the current user is allowed to open the item view (since `BaseMagiModel` don't have linked collections, it will return`False`) |
+
+All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the following **properties or methods** (not meant to be overriden):
 
 | Key | Value | Example |
 |-----|-------|---------|
@@ -51,6 +62,7 @@ All your models that inherit from `MagiModel` (not `BaseMagiModel`) provide the 
 | `edit_sentence` | Localized sentence to edit this item, also used to open the page to edit this item (EditView)  | `Edit idol` |
 | `delete_sentence` | Localized sentence to delete this item | `Delete idol` |
 | `report_sentence` | Localized sentence to report this item, or open the page to report this item | `Report idol` |
+| `d_unicodes` | Dict of languages and their own version of the unicode representation of the item. Can be heavy to load as it changes the user's language to retrieve them | `{'ja': u'穂乃果'}` |
 
 These properties are only available for `MagiModel` and not `BaseMagiModel`.
 
@@ -62,6 +74,7 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 
 | Key | Value | Example |
 |-----|-------|---------|
+| `fk_as_owner` | See [[MagiModel]], section "Have an owner" | |
 | `thumbnail_size` | See [[Optimize or resize images]] and [[MagiModel images]] | |
 | `tinypng_settings` | See [[Optimize or resize images]] and [[MagiModel images]] | |
 | `icon_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
@@ -74,6 +87,7 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 | `birthday_banner` | See [[Characters]] | |
 | `birthday_banner_hide_title` | See [[Characters]] | |
 | `birthday_banner_css_class` | See [[Characters]] | |
+| `IS_PERSON` | Defaults to `False` | |
 
 ## Utils functions
 
