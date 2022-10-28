@@ -32,6 +32,7 @@ You can provide (which will override the value provided in [[MagiCollection sett
 Other settings:
 - `hide_in_navbar`
 - `hide_in_filter`
+- `filter_queryset`
 
 ```python
 class CardCollection(MagiCollection):
