@@ -23,7 +23,7 @@ You can provide (which will override the value provided in [[MagiCollection sett
 - `item_padding`
 - `full_width`
 - `col_break`
-- `show_view_title`
+- `show_view_title` (will show/hide the title of the view in h1 element)
 - `navbar_link_title`
 - `show_title`
 - `show_small_title`
