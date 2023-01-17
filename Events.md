@@ -70,6 +70,29 @@ VERSIONS = OrderedDict((
 | `icon` | Used in forms and filters when selecting a version | `jp` | None |
 | `timezone` | In which timezone should dates be displayed for this version? (In addition to local time) You can also set `timezones` (list) if you want to display multiple timezones. | `Asia/Tokyo` | Only local time gets displayed |
 
+Here's a more complete example:
+
+```python
+VERSIONS = OrderedDict((
+    ('JP', {
+        'translation': _('Japanese version'),
+        'prefix': 'jp_',
+        'language': 'ja',
+        'image': 'language/ja',
+        'icon': 'jp',
+        'timezone': 'Asia/Tokyo',
+    }),
+    ('WW', {
+        'translation': _('Worldwide version'),
+        'prefix': 'ww_',
+        'languages': [ 'en', 'fr' ],
+        'image': 'language/world',
+        'icon': 'world',
+        'timezone': 'UTC',
+    }),
+))
+```
+
 To create an Event model using `VERSIONS`, you'll need to call `getBaseEventWithVersions`:
 
 `${PROJECT}/models.py`:
