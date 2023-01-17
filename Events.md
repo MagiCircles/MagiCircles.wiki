@@ -187,6 +187,7 @@ All the fields per language per version will also have a shortcut property. For 
 
 ```python
 event = models.Event.objects.get(pk=1)
+print event.versions # [ "JP", "WW" ]
 print event.relevant_versions # [ "WW" ]
 print django.utils.translation.get_language() # "en"
 event.image # will return value of ww_en_image
