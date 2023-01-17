@@ -139,6 +139,8 @@ class Event(getBaseEventWithVersions(
     ...
 ```
 
+⚠️ Fields per version and language are generally recommended for images, but not for texts. For texts, you can simply use a regular [[translated field|Translate fields values in multiple languages]].
+
 Your Event model will also provide a few utility methods and properties for you:
 
 ##### Properties per version
