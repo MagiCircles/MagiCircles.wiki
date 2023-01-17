@@ -99,7 +99,8 @@ Otherwise, it will contain for each version:
 
 | Name | Description| Type  |
 |------|-------------|------|
-| `extra_fields` | Allows to add custom model fields per version.<ul><li>key must contain '{}' which will be replaced with the version prefix</li><li>value must be a lambda that takes version name and version details (dict) and return the model field (ex: lambda _vn, _v: models.CharField(...))</li></ul> | ordered dict of `field name` -> `lambda` |
+| `extra_fields` | Allows to add custom model fields per version.<ul><li>key must contain '{}' which will be replaced with the version prefix</li><li>value must be a lambda that takes version name and version details (dict) and returns the model field (ex: lambda _vn, _v: models.CharField(...))</li></ul> | ordered dict of `field name` -> `lambda` |
+| `extra_fields_per_language` | Allows to add custom model fields per language.<ul><li>key must contain '{}' which will be replaced with the version prefix followed by language prefix. Ex: `ww_en_help_text_image`</li><li>value must be a lambda that takes version name, version details (dict) and language, and returns the model field (ex: lambda _vn, _v, _l: models.CharField(...))</li></ul> | ordered dict of `field name` -> `lambda` |
 | `extra_utils` | Allows to specify your own utils per version, being properties, methods, or variables.<br><ul><li>key must contain '{}' which will be replaced with the version prefix</li><li>value must be a lambda that takes version name and version details (dict) and returns your utility.</li></ul>Ex: `{ '{}duration': lambda _version_name, _version: property(lambda _s: _s.getDuration(_version_name)) }` | ordered dict of `field name` -> `lambda` |
 | `fallbacks` | See `Properties per version` | dict of `field name` -> `bool`<br>Ex: { '{}image': False } |
 | `defaults` | See `Utils per version` and `Properties per version` | dict of field name -> default value<br>Ex: { '{}image': 'default.png' } |
