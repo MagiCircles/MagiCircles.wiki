@@ -74,7 +74,7 @@ Start coding!
         ```shell
         echo -en "\n\n${PROJECT}/static/\n" >> .gitignore
         git clone `echo ${GITHUB} | sed s/\\.git/-Static.git/` _tmp_static
-        mv ${PROJECT}/static/* _tmp_static/
+        rm -f ${PROJECT}/static/.DS_Store; mv ${PROJECT}/static/* _tmp_static/; mv ${PROJECT}/static/.gitignore _tmp_static/
         rmdir ${PROJECT}/static
         mv _tmp_static ${PROJECT}/static
         echo -en "bower/\nuploaded/\n*.css\nlocal.less\nprod.less\nchristmas_theme.less\nchristmas_theme_prod.less\npride_theme.less\npride_theme_prod.less\n" > ${PROJECT}/static/.gitignore
