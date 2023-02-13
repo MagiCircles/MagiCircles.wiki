@@ -79,7 +79,7 @@ Start coding!
         mv _tmp_static ${PROJECT}/static
         echo -en "bower/\nuploaded/\n*.css\nlocal.less\nprod.less\nchristmas_theme.less\nchristmas_theme_prod.less\npride_theme.less\npride_theme_prod.less\n" > ${PROJECT}/static/.gitignore
         cd ${PROJECT}/static/
-        git add .gitignore img/avatar.png img/game.png img/sample.png js/main.js less/style.less
+        git add .gitignore img/avatar.png img/game.png img/${PROJECT}.png js/main.js less/style.less
         git commit -m "Getting started with MagiCircles"
         git push
         ```
