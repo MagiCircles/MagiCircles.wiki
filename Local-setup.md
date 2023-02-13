@@ -56,6 +56,7 @@ You will need to follow these steps only the first time you install your local d
 | [Idol Story](https://github.com/db0company/IdolStory/) | ```ORG='db0company'; REPO='IdolStory'; PROJECT='idolstory'```<br>Please note that Idol Story is currently not public and requires permissions. |
 | [AC](https://github.com/db0company/ac/) | ```ORG='db0company'; REPO='ac'; PROJECT='ac'``` |
 | [Starlet](https://github.com/db0company/Starlet/) | ```ORG='db0company'; REPO='Starlet'; PROJECT='starlet'```<br>Please note that Starlet is currently not public and requires permissions. |
+| [EternalWish](https://github.com/db0company/EternalWish/) | ```ORG='db0company'; REPO='EternalWish'; PROJECT='eternalwish'```<br>Please note that Eternal Wish is currently not public and requires permissions. |
 
 3. Clone the repository
 
