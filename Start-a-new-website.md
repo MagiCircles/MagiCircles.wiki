@@ -82,6 +82,7 @@ Start coding!
         git add .gitignore img/avatar.png img/game.png img/${PROJECT}.png js/main.js less/style.less
         git commit -m "Getting started with MagiCircles"
         git push
+        cd ../..
         ```
         If you don't want to use a separate repo:
         ```shell
