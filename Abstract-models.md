@@ -95,7 +95,7 @@ In addition to all the fields in [[BaseAccount model]], the following fields are
 | `i_os` | [[Save choices values as integer rather than strings]] | Operating System. Choices are: iOs, Android | None |
 | `device` | CharField(150) | The model of your device. Example: Nexus 5, iPhone 4, iPad 2, ... |
 | `screenshot` | ImageField | See "Self-service verifications" in [[BaseAccount model]] | None |
-| `_thumbnail_screenshot` | ImageField | See "Self-service verifications" in [[BaseAccount model]] and [[MagiModel images]] | None |
+| `_thumbnail_screenshot` | ImageField | See "Self-service verifications" in [[BaseAccount model]] and [[MagiModel images and files]] | None |
 | `level_on_screenshot_upload` | PositiveIntegerField | See "Self-service verifications" in [[BaseAccount model]] | None |
 | `is_hidden_from_leaderboard` | BooleanField | See "Self-service verifications" in [[BaseAccount model]] | `False` |
 | `is_playground` | BooleanField | See "Self-service verifications" in [[BaseAccount model]] | `False` |
