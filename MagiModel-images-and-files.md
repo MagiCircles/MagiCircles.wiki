@@ -1,15 +1,43 @@
 *↑ Parent: [[MagiModel utils]]*
 
-*← Previous: [[Models upload]]*
+# Field classes
 
-# Image utils
+The field class you'll use to save images is called **`ImageField`**.
 
-If your model contains images, you may access the following properties for each of the images, where `image` is the name of the field:
+To save any other type of file (not images), the field class is called **`FileField`**.
+
+In both cases, you'll need to specify how you want your files to be uploaded. To do so, you have 2 options:
+
+- `uploadItem` will use the `__unicode__` function of the model to name the file, in addition to random characters (to make sure browsers load the latest uploaded images when re-written). It is useful for SEO purposes and recommended for the main collections (cards, characters, ...).
+- `uploadRandom` will just generate a random string as the file name. It's only recommended when the `__unicode__` of the model is meaningless or for user-submitted content (activities for example).
+
+Both take as a parameter the folder in which the image will be uploaded. It should preferably be a full, human readable word, for SEO purpose. The folder can contain but should never end with a `/`.
+
+`${PROJECT}/models.py`:
+```python
+from django.db import models
+from magi.item_model import MagiModel
+from magi.utils import uploadToRandom, uploadItem
+
+class Card(MagiModel):
+    ...
+    image = models.ImageField(_('Image'), upload_to=uploadItem('card'), null=True)
+    document = models.FileField(_('Document'), upload_to=uploadItem('card/document'), null=True)
+```
+
+- [Utils](#utils)
+- [Process images](#process-images)
+- [Multiple images fields](#multiple-images-fields)
+- [Files: only allow some extensions](#files-only-allow-some-extensions)
+
+## Utils
+
+For all your images and files, you may access the following properties, where `{}` is the name of the field:
 
 | Key | Value |
 |-----|-------|
-| `image_url` | The full url of the `image` field |
-| `http_image_url` | The full url of the `image` field with `http` (when `//` URLs are not supported, such as in emails or when sharing) |
+| `{}_url` | The full url of the image/file field |
+| `http_{}_url` | The full url of the image/file field with `http` (when `//` URLs are not supported, such as in emails or when sharing) |
 
 For example, this model contains 2 image fields: `image` and `art`.
 
@@ -41,7 +69,7 @@ print card.http_art_url
 # 'https://i.your.domain/u/card/art/501Kasumi-T93cfm.png'
 ```
 
-# Process images
+## Process images
 
 By creating fields with a specific name, MagiCircles can automatically process images for you.
 
@@ -201,7 +229,7 @@ Only users with the permission `upload_custom_2x` can upload the 2x versions. By
 
 Note: It is planned to automate the generation of 2x images in the future versions of MagiCircles, just like thumbnails and compressed images.
 
-# Multiple images fields
+## Multiple images fields
 
 It's possible to save multiple images in a model without having a field for each image.
 
@@ -232,6 +260,10 @@ It's possible to select images for deletion when editing the item.
 In the default Item view, they'll be displayed like so, with links to open them in a new window:
 
 ![](https://i.imgur.com/u9dnV66.png)
+
+## Files: only allow some extensions
+
+to do
 
 # ℹ︎ See also: [[Optimize or resize images]]
 # → Next: [[DateTime fields]]
