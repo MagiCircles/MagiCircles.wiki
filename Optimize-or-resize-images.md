@@ -7,7 +7,7 @@
 If you use [[MagiModel]] (or `BaseModel`), you can compress images 2 ways:
 
 - **Asynchronously and by keeping the original image** (recommended):
-    - ↳ See [[MagiModel images]]
+    - ↳ See [[MagiModel images and files]]
 - **On upload, and the original image is lost**:
     - ↳ See [[Transform images before saving them]]
 
