@@ -79,7 +79,7 @@ You may provide `data-format` to specify a sentence. For example: `data="Only {t
 
 #### Timezones
 
-- Add a class `.timezone` to an HTMl element, with an inner element with a class `.datetime` should
+- Add a class `.timezone` to an HTMl element, with an inner element with a class `.datetime`
 
 The date in the `.datetime` element must be specified in RFC2822 format. You may use the utility function `torfc2822` in python. See ⎡[[Python utils]]⎦.
 
@@ -91,7 +91,24 @@ You may also display how long ago that date was or is going to be in a human rea
 
 In that case, the user may put their mouse over this element to see the date in their local timezone in a booltstrap tooltip.
 
-It requires the [timeago javascript library](http://timeago.yarp.com/), which will be loaded asynchronosly only if at least one `.timezone` element with `data-timeago` set to `true` is present in the page.
+You can customize how the date gets displayed using `data-year`, `data-month`, `data-day`, `data-hour` and `data-minute`. They all default to `numeric` except month, which defaults to `long`.
+
+| Data | Default | Options |
+|------|---------|---------|
+| `data-year-format` | `numeric` | `numeric` (e.g., 2012), `2-digit` (e.g., 12) |
+| `data-month-format` | `long` | `numeric` (e.g., 3), `2-digit` (e.g., 03), `long` (e.g., March), `short` (e.g., Mar), `narrow` (e.g., M) ⚠️ Two months may have the same narrow style for some locales (e.g. May's narrow style is also M) |
+| `data-day-format` | `numeric` | `numeric` (e.g., 1), `2-digit` (e.g., 01) |
+| `data-hour-format` | `numeric` | `numeric` (e.g., 1), `2-digit` (e.g., 01) |
+| `data-minute-format` | `numeric` | `numeric` (e.g., 1), `2-digit` (e.g., 01) |
+
+ℹ️ It requires the [timeago javascript library](http://timeago.yarp.com/), which will be loaded asynchronosly only if at least one `.timezone` element with `data-timeago` set to `true` is present in the page.
+
+```html
+<span class="timezone" data-to-timezone="Asia/Tokyo" data-month-format="short">
+  <span class="datetime">{{ some_date|torfc2822 }}</span>
+  (<span class="current_timezone">UTC</span>)
+</span>
+```
 
 #### Markdown
 
