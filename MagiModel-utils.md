@@ -75,8 +75,8 @@ In all your models that inherit from `MagiModel` or `BaseMagiModel`, **you may p
 | Key | Value | Example |
 |-----|-------|---------|
 | `fk_as_owner` | See [[MagiModel]], section "Have an owner" | |
-| `thumbnail_size` | See [[Optimize or resize images]] and [[MagiModel images]] | |
-| `tinypng_settings` | See [[Optimize or resize images]] and [[MagiModel images]] | |
+| `thumbnail_size` | See [[Optimize or resize images]] and [[MagiModel images and files]] | |
+| `tinypng_settings` | See [[Optimize or resize images]] and [[MagiModel images and files]] | |
 | `icon_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
 | `image_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | |
 | `template_for_prefetched` | See [[MagiFields]] section "Reverse relations and many to many" and [[Customize views with MagiModel properties]] | `include/mini_card.html` |
@@ -105,7 +105,7 @@ from magi.utils import modelHasField
 
 # ↓ Content
 
-- [[MagiModel images]]
+- [[MagiModel images and files]]
 - [[BaseAccount model]]
 - [[Save choices values as integer rather than strings]]
 - [[Store comma separated values]]
