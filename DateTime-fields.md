@@ -14,29 +14,40 @@ class Idol(MagiModel):
 
 ![](https://i.imgur.com/cRPVoPY.png)
 
-You can customize the way a date is displayed using `display_{field_name}`:
+### Hide year
+
+Set `SHOW_{}_YEAR` to `False`:
 
 `${PROJECT}/models.py`:
 ```python
-from django.utils.formats import date_format
-from magi.utils import getAge
-
 class Idol(MagiModel):
     birthday = models.DateField(_('Birthday'), null=True)
-
-    @property
-    def display_birthday(self):
-        return u'{} ({})'.format(
-            date_format(self.birthday, format='DATE_FORMAT', use_l10n=True),
-            getAge(self.birthday, formatted=True),
-        )
+    SHOW_BIRTHDAY_YEAR = False
 ```
 
-![](https://i.imgur.com/TAvIcgm.png)
+ℹ️ There's no way to store a date without a year, so you will still have to enter one when adding/editing the item. If you want to allow to order by that date and ignore the year, just make sure you use the same year on all the items.
 
-###### ℹ︎ See also: [[Python utils]]
+### Format
 
-ℹ️ There's no way to store a date without a year. What you can do instead is make sure you always use the same arbitrary year and hide it when displaying it.
+You can customize the way a date is displayed using `{}_FORMAT`:
+
+`${PROJECT}/models.py`:
+```python
+class Test(MagiModel):
+    some_date = models.DateField(_('Some date'), null=True)
+    SOME_DATE_FORMAT = 'SHORT_DATE_FORMAT'
+```
+
+![](https://i.imgur.com/oRhKjKZ.png)
+
+Available formats:
+
+| Format | Example (English) |
+|--------|-------------------|
+| `DATE_FORMAT` | Feb. 14, 2023 |
+| `YEAR_MONTH_FORMAT` | February 2023 |
+| `MONTH_DAY_FORMAT` | February 14 |
+| `SHORT_DATE_FORMAT` | 02/14/2023 |
 
 ***
 
@@ -51,6 +62,29 @@ class Card(MagiModel):
 ![](https://i.imgur.com/S0fa3BK.png)
 
 ℹ️ The time will always be displayed in list / item views. If you only want to display a date without time, make sure you use a `DateField` and not a `DateTimeField`.
+
+### Format
+
+You can customize the way a date is displayed using `{}_FORMAT`:
+
+`${PROJECT}/models.py`:
+```python
+class Test(MagiModel):
+    some_date = models.DateTimeField(_('Some date'), null=True)
+    SOME_DATE_FORMAT = { 'month': 'short' }
+```
+
+Available formatting options:
+
+| Key | Default | Options |
+|------|---------|---------|
+| `year` | `numeric` | `numeric` (e.g., 2012), `2-digit` (e.g., 12) |
+| `month` | `long` | `numeric` (e.g., 3), `2-digit` (e.g., 03), `long` (e.g., March), `short` (e.g., Mar), `narrow` (e.g., M) ⚠️ Two months may have the same narrow style for some locales (e.g. May's narrow style is also M) |
+| `day` | `numeric` | `numeric` (e.g., 1), `2-digit` (e.g., 01) |
+| `hour` | `numeric` | `numeric` (e.g., 1), `2-digit` (e.g., 01) |
+| `minute` | `numeric` | `numeric` (e.g., 1), `2-digit` (e.g., 01) |
+
+ℹ️ Customizing the format is done differently when displaying dates with or without time. That's because dates with time are displayed using Javascript.
 
 ## Specify time
 
