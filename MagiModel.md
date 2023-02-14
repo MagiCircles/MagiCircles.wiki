@@ -1,5 +1,7 @@
 *↑ Parent: [[Collections]]*
 
+# Model
+
 A **model** is a python object *(read more about "objects" and "classes" in programming if you're not familiar with it)* that maps the content of a table in a database. Each kind of item (cards, events, etc) will have a model.
 
 A **MagiModel** is a class that you can configure to define what will be in the item (for example in a card you will have rarity, an attribute, an idol, etc). These details are called "model fields".
@@ -13,6 +15,8 @@ class Idol(MagiModel):
 Each **Model field** matches one piece of information about the item. Example: "Name". They all have a type, which is specified using a **field class**.
 
 MagiCircles will then perform **queries** for you to retrieve one or multiple model(s) **items** (sometimes called "instances"). These queries are performed thanks to **querysets**.
+
+
 
 # Model fields
 
@@ -61,7 +65,28 @@ Advanced:
 | **Validators**, a way to add constraints to what the value of this field should be. <br> Examples:<ul><li>Numbers: `MinValueValidator`, `MaxValueValidator`</li><li>Texts: `MinLengthValidator`, `MaxLengthValidator`, `RegexValidator`</li></ul>Note: for short texts, you can use `max_length` parameter instead | `validators=[ MinValueValidator(5) ]` |
 | **Index** so that it's faster to sort by this field (usually recommended for default ordering fields) | `db_index=True` |
 
-Example:
+# Model requirements and options
+
+All the model classes used in collections MUST:
+
+- **Inherit from MagiModel**
+
+    This is the base class for all model classes.
+
+- **Specify its collection name**
+
+    `collection_name` is used to get the MagiCollection associated with this item. While multiple MagiCollections can use the same model class, the item itself will only be aware of one associated MagiCollection.
+
+- **Have an owner**
+
+    A `ForeignKey` field that links to a `User` item that corresponds to the person who added this item. There are cases where the owner can be retrieved from another item, such as accounts. See [[MagiModel utils]], section "Owner" for more details.
+
+
+ℹ️ *A MagiCollection is always associated with a MagiModel class, but all your models aren't necessarily used in collections. For example, you can have models used only in pages (see ⎡[[Single pages]]⎦). For these, you can use `BaseMagiModel` instead of `MagiModel`, and `collection_name` does not need to be set. This is usually not recommended, as you won't get the necessary add/edit pages you'll need to populate the database!*
+
+See ⎡[[MagiModel utils]]⎦ to see all the methods and properties available on your model class and instantiated model (called "item" or sometimes "instance").
+
+# Example:
 
 ```python
 from magi.item_model import MagiModel
@@ -77,92 +102,6 @@ class Idol(MagiModel):
     NAME_CHOICES = ALL_ALT_LANGUAGES
     image = models.ImageField(_('Image'), upload_to=uploadItem('idol'))
 ```
-
-All the MagiModel classes used in collections MUST:
-
-- [Inherit from MagiModel](#inherit-from-magiModel)
-- [Have an owner](#have-an-owner)
-
-A MagiCollection is always associated with a MagiModel class, but all your models aren't necessarily used in collections. For example, you can have models used only in pages (see ⎡[[Single pages]]⎦) or within another MagiCollection that has its own model. For these, you can use `BaseMagiModel`.
-
-#### Inherit from MagiModel
-
-```python
-from magi.models import MagiModel
-
-class Idol(MagiModel):
-    collection_name = 'idol'
-    ...
-```
-
-`collection_name` is used to get the MagiCollection associated with this item. While multiple MagiCollections can use the same model class, the item itself will only be aware of one associated MagiCollection.
-
-Thanks to `MagiModel`, you'll have access to some properties on all your objects which can be useful. You can also name some of your fields a certain way to unlock some features, like interger choices and CSV.
-
-See ⎡[[MagiModel utils]]⎦ to see all the methods and properties available on your model class and instanciated model (called "item" or sometimes "instance").
-
-You may use `BaseMagiModel` if you'd like to enjoy MagiModel's features without tying it to a collection.
-
-#### Have an owner
-
-```python
-class Idol(MagiModel):
-    owner = models.ForeignKey(User, related_name='idols')
-```
-
-Because it's very common to associate an item to an `account` and not directly to an `owner`, since `account` already has an owner, you may make your model class inherit from `AccountAsOwnerModel` instead of `MagiModel`:
-
-```python
-from magi.models import AccountAsOwnerModel
-
-class OwnedCard(AccountAsOwnerModel):
-    """
-    Will automatically provide a cache for the account and provide `owner` and `owner_id` properties.
-    """
-    account = models.ForeignKey(Account, related_name='ownedcards')
-```
-
-If your model doesn't have a direct owner or account, you may fake it by providing properties for `owner` and `owner_id`, and specify `fk_as_owner` in your model:
-
-```python
-class Book(MagiModel):
-    owner = models.ForeignKey(User, related_name='books')
-
-class Chapter(MagiModel):
-    book = models.ForeignKey(Book, related_name='chapters')
-    fk_as_owner = 'book'
-
-    @property
-    def owner(self):
-        return self.book.owner
-
-    @property
-    def owner_id(self):
-        return self.book.owner_id
-```
-
-If you have multiple layers of foreign keys before finding the owner, you may specify `selector_to_owner`:
-
-```python
-class Paragraph(MagiModel):
-    chapter = models.ForeignKey(Chapter, related_name='paragraphs')
-    fk_as_owner = 'chapter'
-    selector_to_owner = classmethod(justReturn('chapter__book__owner'))
-    ...
-```
-
-Note: `Account` model MUST contain an actual model field `owner`.
-
-In our example above, book would be retrieved when the propety `owner` is accessed, resulting in extra database queries. To optimize this, you can:
-- Set your MagiCollection `queryset` to use `select_related` to get the book:
-  ```python
-  class ChapterCollection:
-      queryset = models.Chapter.objects.select_related('book')
-  ```
-- Use the provided `CacheOwner` - Or save a cache of the book in your model (recommended)
-    - See ⎡[[Use an internal cache for foreign keys in models]]⎦
-
-If `fk_as_owner` is provided, a property `real_owner` is available to force the access to the actual `User` object. It should be used scarcely because it will perform a SQL query every time it's accessed.
 
 # Checklist
 
