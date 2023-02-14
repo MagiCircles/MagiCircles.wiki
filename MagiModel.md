@@ -32,11 +32,11 @@ MagiCircles will then perform **queries** for you to retrieve one or multiple mo
 | **Number**, positive, round | `PositiveIntegerField` |
 | **Number**, positive or negative, round | `IntegerField` |
 | **Number**, with a decimal point | `FloatField`
-| **Date** | See [[Date fields]] |
-| **Date and time**, in UTC time | See [[Date fields]] |
-| **Image** | See [[MagiModel images]] |
+| **Date** | See [[DateTime fields]] |
+| **Date and time**, in UTC time | See [[DateTime fields]] |
+| **Image** | See [[MagiModel images and files]] |
 | **Multiple images** | See [[MagiModel images and files]], section "Multiple images fields" |
-| **File**, any format (except images) | See [[MagiModel images]], section "Files" |
+| **File**, any format (except images) | See [[MagiModel images and files]] |
 | **Link to a single other item** | `ForeignKeyField`<br>Required: `to=Idol, related_name='cards'`<br>Optional: `on_delete=SET_NULL` (default: `CASCADE`), `limit_choices_to={ 'i_rarity': 0 }` |
 | **Link to a single other item** that can't be linked to any other item | `OneToOneField`<br>same as `ForeignKey` |
 | **Link to multiple other items** | `ManyToManyField`<br>Required: `to=Idol, related_name='songs'`<br>Optional: `limit_choices_to={ 'i_rarity': 0 }` |
