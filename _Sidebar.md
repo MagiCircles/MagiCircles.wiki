@@ -45,7 +45,7 @@ III. **[[References]]**
 IV. **[[Utils]]**
 
 - [[MagiModel utils]]
-    - [[MagiModel images]]
+    - [[MagiModel images and files]]
     - [[DateTime fields]]
     - [[BaseAccount model]]
     - [[Save choices values as integer rather than strings]]
