@@ -57,7 +57,7 @@ When specifying the field type, you'll be able to configure a few things, such a
 | **Set a field as optional**, may contain `None` | `null=True`<br> For images and files: `blank=True` |
 | **Specify a default value**, can be used wether the field is required or not | `default=5` |
 | **Help text** which will be displayed when adding or editing the item | `help_text=_('The image should have a blue background')` |
-| **Unique**, each item must have its own value for this field, that no other item has. <br> That includes `None`, which means only 1 item can have `None`! | `unique=True` |
+| **Unique**, each item must have its own value for this field, that no other item has. <br> That includes `None`, which means only 1 item can have `None`!<br>Uniqueness can be determined by 2 fields: for that, you can use `unique_together` in `Meta` | `unique=True` |
 
 Advanced:
  Description | Key |
@@ -73,14 +73,41 @@ All the model classes used in collections MUST:
 
     This is the base class for all model classes.
 
+    ```python
+    from magi.models import MagiModel
+
+    class Idol(MagiModel):
+    ```
+
 - **Specify its collection name**
 
     `collection_name` is used to get the MagiCollection associated with this item. While multiple MagiCollections can use the same model class, the item itself will only be aware of one associated MagiCollection.
+
+    ```python
+    class Idol(MagiModel):
+        collection_name = 'idol'
+    ```
 
 - **Have an owner**
 
     A `ForeignKey` field that links to a `User` item that corresponds to the person who added this item. There are cases where the owner can be retrieved from another item, such as accounts. See [[MagiModel utils]], section "Owner" for more details.
 
+    ```python
+    class Idol(MagiModel):
+        owner = models.ForeignKey(User, related_name='added_idols')
+    ```
+
+- **Specify the default ordering**
+
+    By default, when retrieving items from the database using a query, how should the items be sorted? This is specified by using a `Meta` class which allows to specify more details about the model as well.
+
+    To reverse the order, you can use a dash `-` before the field name.
+
+    ```python
+    class Idol(MagiModel):
+        class Meta(MagiModel.Meta):
+            ordering = [ '-release_date', '-rarity', 'name' ]
+    ```
 
 ℹ️ *A MagiCollection is always associated with a MagiModel class, but all your models aren't necessarily used in collections. For example, you can have models used only in pages (see ⎡[[Single pages]]⎦). For these, you can use `BaseMagiModel` instead of `MagiModel`, and `collection_name` does not need to be set. This is usually not recommended, as you won't get the necessary add/edit pages you'll need to populate the database!*
 
@@ -96,7 +123,7 @@ from magi.item_model import ALL_ALT_LANGUAGES
 class Idol(MagiModel):
     collection_name = 'idol'
 
-    owner = models.ForeignKey(User, related_name='added_members')
+    owner = models.ForeignKey(User, related_name='added_idols')
 
     name = models.CharField(_('Name'), max_length=100, unique=True)
     NAME_CHOICES = ALL_ALT_LANGUAGES
