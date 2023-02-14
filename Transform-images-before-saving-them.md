@@ -4,7 +4,7 @@
 
 It's generally recommended to compress/resize images asynchronously and by keeping the original image.
 
-# ℹ︎ See: [[MagiModel images]]
+# ℹ︎ See: [[MagiModel images and files]]
 
 If for some reason, you would like to save the images directly compressed and resized when the form is being submitted, and not keep the original, you can do it like so:
 
