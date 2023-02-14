@@ -45,7 +45,6 @@ III. **[[References]]**
 IV. **[[Utils]]**
 
 - [[MagiModel utils]]
-    - [[Models upload]]
     - [[MagiModel images]]
     - [[DateTime fields]]
     - [[BaseAccount model]]
