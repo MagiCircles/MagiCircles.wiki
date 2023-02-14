@@ -91,7 +91,7 @@ You may also display how long ago that date was or is going to be in a human rea
 
 In that case, the user may put their mouse over this element to see the date in their local timezone in a booltstrap tooltip.
 
-You can customize how the date gets displayed using `data-year`, `data-month`, `data-day`, `data-hour` and `data-minute`. They all default to `numeric` except month, which defaults to `long`.
+You can customize how the date gets displayed using the following attributes:
 
 | Data | Default | Options |
 |------|---------|---------|
