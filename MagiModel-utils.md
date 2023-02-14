@@ -103,6 +103,70 @@ from magi.utils import modelHasField
 | modelFieldVerbose | Get the verbose name specified in the model for that field. Ex: `_('Idol')` | model, field_name | Translated string |
 | modelFieldHelpText | Get the help text specified in the model for that field. | model, field_name | Translated string |
 
+# Owner
+
+All models must have an owner:
+
+`${PROJECT}/models.py`:
+```python
+class Idol(MagiModel):
+    owner = models.ForeignKey(User, related_name='idols')
+```
+
+Because it's very common to associate an item to an `account` and not directly to an `owner`, since `account` already has an owner, you may make your model class inherit from `AccountAsOwnerModel` instead of `MagiModel`:
+
+```python
+from magi.models import AccountAsOwnerModel
+
+class OwnedCard(AccountAsOwnerModel):
+    """
+    Will automatically provide a cache for the account and provide `owner` and `owner_id` properties.
+    """
+    account = models.ForeignKey(Account, related_name='ownedcards')
+```
+
+If your model doesn't have a direct owner or account, you may fake it by providing properties for `owner` and `owner_id`, and specify `fk_as_owner` in your model:
+
+```python
+class Book(MagiModel):
+    owner = models.ForeignKey(User, related_name='books')
+
+class Chapter(MagiModel):
+    book = models.ForeignKey(Book, related_name='chapters')
+    fk_as_owner = 'book'
+
+    @property
+    def owner(self):
+        return self.book.owner
+
+    @property
+    def owner_id(self):
+        return self.book.owner_id
+```
+
+If you have multiple layers of foreign keys before finding the owner, you may specify `selector_to_owner`:
+
+```python
+class Paragraph(MagiModel):
+    chapter = models.ForeignKey(Chapter, related_name='paragraphs')
+    fk_as_owner = 'chapter'
+    selector_to_owner = classmethod(justReturn('chapter__book__owner'))
+    ...
+```
+
+Note: `Account` model MUST contain an actual model field `owner`.
+
+In our example above, book would be retrieved when the property `owner` is accessed, resulting in extra database queries. To optimize this, you can:
+- Set your MagiCollection `queryset` to use `select_related` to get the book:
+  ```python
+  class ChapterCollection:
+      queryset = models.Chapter.objects.select_related('book')
+  ```
+- Use the provided `CacheOwner` - Or save a cache of the book in your model (recommended)
+    - See ⎡[[Use an internal cache for foreign keys in models]]⎦
+
+If `fk_as_owner` is provided, a property `real_owner` is available to force the access to the actual `User` object. It should be used scarcely because it will perform a SQL query every time it's accessed.
+
 # ↓ Content
 
 - [[MagiModel images and files]]
