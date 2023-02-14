@@ -32,7 +32,7 @@ In Meta, you may provide the following settings:
 | `allow_initial_in_get` | Allows the initial value to be specified in `GET` |
 | `date_times` | A dictionary of times to set by default for date time fields. |
 | `d_save_falsy_values_for_key` | By default, if a value of a dict is falsy, it doesn't get saved in the dictionary. This can be overridden by specifying a dictionary of field name -> list of values for which a falsy value can be saved. |
-| `tinypng_on_save` | By default, images are not processed when the form is saved. See [[MagiModel images]]. In some cases, you may want to compress images as the form is saved, and only save the compressed version (the original version will be lost). This is a list of field name. This feature is generally not recommended. |
+| `tinypng_on_save` | By default, images are not processed when the form is saved. See [[MagiModel images and files]]. In some cases, you may want to compress images as the form is saved, and only save the compressed version (the original version will be lost). This is a list of field name. This feature is generally not recommended. |
 
 ### Settings in MagiForm
 
