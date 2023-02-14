@@ -1,6 +1,6 @@
 *↑ Parent: [[MagiModel utils]]*
 
-*← Previous: [[MagiModel images]]*
+*← Previous: [[MagiModel images and files]]*
 
 # Date fields
 
