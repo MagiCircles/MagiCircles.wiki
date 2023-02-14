@@ -105,7 +105,6 @@ from magi.utils import modelHasField
 
 # ↓ Content
 
-- [[Models upload]]
 - [[MagiModel images]]
 - [[BaseAccount model]]
 - [[Save choices values as integer rather than strings]]
