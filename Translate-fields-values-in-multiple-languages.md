@@ -28,6 +28,8 @@ class Character(MagiModel):
     d_liked_foods = models.TextField(_('Liked food'), null=True)
 ```
 
+ℹ️  If your text is longer, use `TextField` instead of `CharField` in the first line.
+
 `${PROJECT}/magicollections.py`:
 ```python
 class CharacterCollection(MagiCollection):
