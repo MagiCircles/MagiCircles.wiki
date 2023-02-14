@@ -28,7 +28,7 @@ class Character(MagiModel):
     d_liked_foods = models.TextField(_('Liked food'), null=True)
 ```
 
-ℹ️  If your text is longer, use `TextField` instead of `CharField` in the first line.
+ℹ️  If your text is longer, use `TextField` instead of `CharField` in the first line. In that case, you may also want to allow Markdown. See below ["Translate markdown fields"](#translate-markdown-fields).
 
 `${PROJECT}/magicollections.py`:
 ```python
