@@ -31,8 +31,8 @@ Utils with "🔥" will return the transformed string right away, which means the
 
 Utils with "🆗" are fine to call at global level and won't return a "lazy" string.
 
-| | Name / Parameters | Description | Parameters |
-|-|-------------------|-------------|------------|
+| | Name / Parameters | Description | Example |
+|-|-------------------|-------------|---------|
 |🔥| `markSafeFormat`<br><br>string, *args, **kwargs | Allows to format a string that contains HTML safely. | `markSafeFormat('<b>{}</b>', _('Idol'))`<br>→ `<b>{}</b>` |
 |🔥| `getVerboseLanguage`<br><br>language | Gets translation of language name from language code | `getVerboseLanguage('es')`<br>→ `_('Spanish')` |
 |😴| `lowerTranslation`<br><br>string | Will lowercase a translated term. | `_('Idol')`<br>→`idol` |
