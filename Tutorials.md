@@ -58,6 +58,10 @@ Here are a few things you need to know before you get started:
 
     You'll likely be working with other developers, so make sure that before you submit your first pull request, you read the [[Coding style]]!
 
+Ready? 💪 Let's dive in! 🚀
+
+ℹ️ To use this tutorial, make sure you always read what's in **"Content"** before moving on to the "Next" section.
+
 # ↓ Content
 
 1. [[Collections]]
