@@ -29,6 +29,8 @@ Utils with "😴" will return what's called a "lazy" string, which means it will
 
 Utils with "🔥" will return the transformed string right away, which means they should only be called at dynamic level, ie in a function that will be called while the page is being loaded, and not at global level.
 
+Utils with "🆗" are fine to call at global level and won't return a "lazy" string.
+
 | | Name / Parameters | Description | Parameters |
 |-|-------------------|-------------|------------|
 |🔥| `markSafeFormat`<br><br>string, *args, **kwargs | Allows to format a string that contains HTML safely. | `markSafeFormat('<b>{}</b>', _('Idol'))`<br>→ `<b>{}</b>` |
@@ -38,9 +40,11 @@ Utils with "🔥" will return the transformed string right away, which means the
 |😴| `andJoinTranslation`<br><br>strings, mark_safe=False, language=None, or_=False | Joins a list of translated terms and separates them with a comma, except for the last 2 which will be separated by "and" (translated). `_or` allows to use `or` instead of `and` for the last 2. | `andJoinTranslation([ _('Cards'), _('Idols') ])`<br>→ `Cards and Idols` |
 |🔥 | `getTranslatedName`<br><br>d, field_name='name', language=None | Takes an item or a dict/object that contains a field + its translations and returns the right value based on the current language | `getTranslatedName({ 'name': 'Maria', 'names': { 'ja': u'マリア' } }, language='ja')`<br>→ `マリア` |
 |😴| `getTranslatedNameLazy` |  Same as `getTranslatedName` but lazy | |
-|🔥| `translationURL`<br><br>value, from_language='en', to_language=None, with_wrapper=True, markdown=False, one_line=False, show_value=True, sentence=None | A URL to Google Translate to show the translation of a string | `translationURL( 'Some untranslated text', with_wrapper=False)`<br>→ [URL](https://translate.google.com/?sl=en&tl=ja&text=Some%20untranslated%20text&op=translate) |
-|🔥| `openGoogleTranslateURL`<br><br>url, from_language='en', to_language=None | A URL to Google Translate that will translate an entire page from its URL | `openGoogleTranslateURL( 'https://idol.st/')` |
-|🔥| `getLanguageImage`<br><br>language | Image URL of the flag that matches a given language | `getLanguageImage('it')`<br>![Italian](https://i.idol.st/static/img/language/it.png) |
+|🆗| `translationURL`<br><br>value, from_language='en', to_language=None, with_wrapper=True, markdown=False, one_line=False, show_value=True, sentence=None | A URL to Google Translate to show the translation of a string | `translationURL( 'Some untranslated text', with_wrapper=False)`<br>→ [URL](https://translate.google.com/?sl=en&tl=ja&text=Some%20untranslated%20text&op=translate) |
+|🆗| `openGoogleTranslateURL`<br><br>url, from_language='en', to_language=None | A URL to Google Translate that will translate an entire page from its URL | `openGoogleTranslateURL( 'https://idol.st/')` |
+|🆗| `getLanguageImage`<br><br>language | Image URL of the flag that matches a given language | `getLanguageImage('it')`<br>![Italian](https://i.idol.st/static/img/language/it.png) |
 |🔥| `getRomajiWithFallback`<br><br>item, romaji_field_name= 'romaji_name', fallback_field_name= 'name', language=None, return_language=False | In Japanese, messages can have a "romaji" representation, which is often stored separately in [[MagiModel]]. This function allows to display the romaji value, but fallback to the right value if it's not there. For languages that are unlikely to understand latin characters, it will just return the value in that language. See `LANGUAGES_CANT_SPEAK_ENGLISH` in [[Website settings]] | `getRomajiWithFallback(song)`<br>→ `Suisai Sekai` |
+|🆗| `notTranslatedWarning`<br><br>string | Takes a string and checks if it's translated. If it's not, shows a warning in DEBUG mode. | `noTranslatedWarning( 'Some untranslated text')`<br>→ `❌🌏 Some untranslated text` |
+|🔥| `toHumanReadable`<br><br>string, capitalize=True, warning=False | Takes an untranslated string and transforms it into something that looks decent to display in English. Should usually only be used in pages that are not user-facing (staff-only, internal, debug). If it HAS to be user-facing, make sure you set warning=True | `toHumanReadable( 'a_cute_cat')`<br>→ `A cute cat` |
 
 # → Next: [[Avoid generating translation terms for terms already available in Django framework]]
