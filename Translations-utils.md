@@ -33,6 +33,9 @@ Utils with "🆗" are fine to call at global level and won't return a "lazy" str
 
 | | Name / Parameters | Description | Example |
 |-|-------------------|-------------|---------|
+|🔥| `getTranslation`<br><br>string, language | Gets a unicode translation in a given language | `getTranslation(_('Idol'), 'ja')`<br>→ `アイドル` |
+|🔥| `getEnglish`<br><br>string | Gets the English unicode translation, which is useful if you have a variable and you don't know what's in it so you can't just write the string as is | `getEnglish( collection.title)`<br>→ `Idol` |
+|🔥| `getAllTranslations`<br><br>string, unique=False, include_en=False | Returns a dict with all the unicode translations of a string. When unique=True, if in one language, the translation is the same as English, it won't get returned | `getAllTranslations(_('Idol'))`<br>→ `{ 'ja': 'アイドル', 'kr': '아이돌' }` |
 |🔥| `markSafeFormat`<br><br>string, *args, **kwargs | Allows to format a string that contains HTML safely. | `markSafeFormat('<b>{}</b>', _('Idol'))`<br>→ `<b>{}</b>` |
 |🔥| `getVerboseLanguage`<br><br>language | Gets translation of language name from language code | `getVerboseLanguage('es')`<br>→ `_('Spanish')` |
 |😴| `lowerTranslation`<br><br>string | Will lowercase a translated term. | `_('Idol')`<br>→`idol` |
