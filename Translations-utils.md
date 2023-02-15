@@ -2,9 +2,44 @@
 
 *← Previous: [[Validators]]*
 
-| Name | Description | Parameters | Return value |
-|------|-------------|------------|--------------|
-| `markSafeFormat` | Allows to format a string that contains HTML safely. | string, *args, **kwargs | The formatted string, marked safe |
-| `getVerboseLanguage` | Gets translation of language name from language code. Example: 'es' → _('Spanish') | language | Translated string |
+⚠️ This page is only relevant for translations of the site's interface elements (Ⓐ). For translations of data stored in the database, see [[Translate fields values in multiple languages]].
+
+# Translations basics
+
+To make a string translatable:
+
+```python
+from django.utils.translation import ugettext_lazy as _
+
+title = _('Idol')
+```
+
+To format a translatable string:
+
+```python
+from magi.utils import __
+message = __(_('I ate {total} apples'), total=5)
+```
+
+## ℹ️ See also [[Tutorials]] introduction, section "Ⓐ Translations of all the websites' interfaces".
+
+# Translations utils
+
+Utils with "😴" will return what's called a "lazy" string, which means it will only perform transformation when it's displayed to users. This is necessary in order to declare strings at global level, but display them in the right language based on the current user's language.
+
+Utils with "🔥" will return the transformed string right away, which means they should only be called at dynamic level, ie in a function that will be called while the page is being loaded, and not at global level.
+
+| | Name | Description | Parameters | Example |
+|-|------|-------------|------------|---------|
+|🔥| `markSafeFormat` | Allows to format a string that contains HTML safely. | string, *args, **kwargs | `markSafeFormat('<b>{}</b>', _('Idol'))`<br>→ `<b>{}</b>` |
+|🔥| `getVerboseLanguage` | Gets translation of language name from language code | language | `getVerboseLanguage('es')`<br>→ `_('Spanish')` |
+|😴| `lowerTranslation` | Will lowercase a translated term. | string | `_('Idol')`<br>→`idol` |
+|😴| `joinTranslation` | Joins a list of translated terms by putting a separator between each | strings, separator=u'', mark_safe=False | `joinTranslation([ _('Idols'), _('Cards') ], separator=' / ')`<br>→ `Idols / Cards` |
+|😴| `andJoinTranslation` | Joins a list of translated terms and separates them with a comma, except for the last 2 which will be separated by "and" (translated). `_or` allows to use `or` instead of `and` for the last 2. | strings, mark_safe=False, language=None, or_=False | `andJoinTranslation([ _('Cards'), _('Idols') ])`<br>→ `Cards and Idols` |
+|🔥 | `getTranslatedName` | Takes an item or a dict/object that contains a field + its translations and returns the right value based on the current language | d, field_name='name', language=None | `getTranslatedName({ 'name': 'Maria', 'names': { 'ja': u'マリア' } }, language='ja')`<br>→ `マリア` |
+|😴| `getTranslatedNameLazy` |  Same as `getTranslatedName` but lazy | |
+|🔥| `translationURL` | A URL to Google Translate to show the translation of a string | value, from_language='en', to_language=None, with_wrapper=True, markdown=False, one_line=False, show_value=True, sentence=None | `translationURL('Some untranslated text', with_wrapper=False)`<br>→ [URL](https://translate.google.com/?sl=en&tl=ja&text=Some%20untranslated%20text&op=translate) |
+|🔥| `openGoogleTranslateURL` | A URL to Google Translate that will translate an entire page from its URL | url, from_language='en', to_language=None | `openGoogleTranslateURL('https://idol.st/')` |
+
 
 # → Next: [[Avoid generating translation terms for terms already available in Django framework]]
