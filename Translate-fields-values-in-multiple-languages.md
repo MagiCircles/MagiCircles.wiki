@@ -2,6 +2,15 @@
 
 *← Previous: [[Store Markdown texts]]*
 
+- [Make any field translatable](#make-any-field-translatable)
+- [Access the translations](#access-the-translations)
+- [List of language choices](#list-of-language-choices)
+- [Source languages](#source-languages)
+- [Translate markdown fields](#translate-markdown-fields)
+- [Customize the translation form](#customize-the-translation-form)
+- [Sort by language's value](#sort-by-languages-value)
+- [Translations utils](#translations-utils)
+
 ### Make any field translatable
 
 Most fields that contain English text and are visible to users will need to be translated. MagiCircles has simple support for translatable fields.
@@ -217,6 +226,15 @@ class Character(MagiModel):
 ```
 
 It's also possible to have both a dictionary for some languages and some languages in their own fields for the same field. The behavior will be the same.
+
+# Translations utils
+
+| Name / Parameters | Description | Example |
+|-------------------|-------------|---------|
+| `getAllTranslationsOfModelField`<br><br>item, field_name='name', unique=False | Returns a dict with all the translations of a field. When unique=True, if in one language, the translation is the same as English, it won't get returned | `getAllTranslationsOfModelField( item)`<br>→ `{ 'ja': 'アイドル', 'kr': '아이돌' }` |
+| `filterByTranslatedValue`<br><br>queryset, field_name, language=None, value=None, mode=FilterByMode.Exact, case_insensitive=False, as_condition=False,<br><br>*only for Contains and EndsWith:*<br>strict=False, force_queryset=False,<br><br>*only when language is not specified:*<br>include_english=True | Filter a queryset by a given value.<br>When value is not specified, will filter by wether or not there's a value (any) for that language.<br>When `language` is not specified, will look in all languages for the given value.<br>Available modes: FilterByMode.Exact, Contains, StartsWith, EndsWith<br>as_condition allows to get a condition (`Q`) instead of modifying the queryset, you can then use it with filter: `queryset.filter(condition)`<br><br>*When mode is Contains or EndsWith:*<br>*If strict = False, you'll always get a queryset, but if another language contains or ends with the same value, they'll be returned as well.*<br>*You can set strict to True to avoid that, but the query will run and you'll get a list and not a queryset as the returned value.*<br>*Only in that specific case, you can use force_queryset to return a queryset, but it will be rebuilt from the result, which means the extra query can't be avoided.* | `filterByTranslatedValue( models.Idol.objects.all(), 'skill', language='ja', value='読書')`<br>→ `[ <Idol: Honoka>, ... ]` |
+| `getRomajiWithFallback`<br><br>item, romaji_field_name= 'romaji_name', fallback_field_name= 'name', language=None, return_language=False | In Japanese, messages can have a "romaji" representation, which is often stored separately in [[MagiModel]]. This function allows to display the romaji value, but fallback to the right value if it's not there. For languages that are unlikely to understand latin characters, it will just return the value in that language. See `LANGUAGES_CANT_SPEAK_ENGLISH` in [[Website settings]] | `getRomajiWithFallback(song)`<br>→ `Suisai Sekai` |
+
 
 
 # ℹ︎ See also: [[Translations]]
