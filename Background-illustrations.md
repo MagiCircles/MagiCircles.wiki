@@ -16,6 +16,9 @@ On profile pages:
 - As [Backgrounds](#profile-backgrounds) (no character)
 - or art as [Account headers](#account-headers) (with character)
 
+Staff can test them out:
+- [Staff tools](#staff-tools)
+
 ***
 
 # Backgrounds
@@ -124,6 +127,7 @@ In all cases, arts will be represented as a list of dicts. Each dict corresponds
 | `side` | See guide below | Value of `HOMEPAGE_ART_SIDE` |
 | `position` | See guide below | Value of `HOMEPAGE_ART_POSITION` |
 | `gradient` | See guide below | Value of `HOMEPAGE_ART_GRADIENT` |
+| `ribbon` | See [Ribbon](#ribbon) | Value of `HOMEPAGE_RIBBON` |
 
 `${PROJECT}/settings.py`:
 ```python
@@ -139,8 +143,6 @@ HOMEPAGE_ARTS = [
 ```
 
 A random value within the list will be used every time the homepage is loaded.
-
-Staff members are allowed to test backgrounds using the `GET` parameter `preview` which takes the full URL of an image.
 
 ***
 
@@ -342,5 +344,33 @@ TBD
 ## Account headers
 
 TBD
+
+***
+
+# Staff tools
+
+Staff members with permission `list_homepage_arts` (default: Manager, Database maintainer, Database maintainer (API) and Developer) are allowed to:
+
+- **See all the arts**
+
+    by going to `/homepage_arts/` page
+
+    They will also see the current seasons arts and current birthday arts.
+
+- **Test out backgrounds/arts**
+
+    by manually adding `GET` parameters to the homepage URL `/`:
+
+    | Key | Description |
+    |-----|-------------|
+    | `preview` | URL of the art main image |
+    | `hd_url_preview` | URL of the HD version of the main art |
+    | `foreground_preview` | URL of foreground image |
+    | `position_x_preview` | Change x in art position |
+    | `position_y_preview` | Change y in art position |
+    | `position_size_preview` | Change size in art position |
+    | `side_preview` | Change which side |
+    | `ribbon_preview` | Shows/hide ribbon (`true` or `false`) |
+    | `gradient_preview` | Shows/hide gradient (`true` or `false`) |
 
 # → Next: [[More]]
