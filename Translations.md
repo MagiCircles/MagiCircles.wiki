@@ -54,7 +54,7 @@ WIP script to generate all translations
     - Single site:
         - `${PROJECT}/settings.py`, extend `LANGUAGES_CANT_SPEAK_ENGLISH`
 
-6. Check that the short code is the same for [Google Translate](https://translate.google.com/) by changing the source to the right language and looking at the URL value of `sl`. If it's different, update the function `googleTranslateFixLanguage` in `magi/utils.py`.
+6. Check that the short code is the same for [Google Translate](https://translate.google.com/) by changing the source to the right language and looking at the URL value of `sl`. You can also look for it in [ISO639-2](https://www.loc.gov/standards/iso639-2/php/code_list.php) documentation. If it's different, update the dict `RFC3066_TO_ISO6392` in `magi/raw.py`.
 
 7. Download the flag(s) image(s) from [this list](https://github.com/MagiCircles/MagiCircles/tree/80d4b61c8acec97f3e25c568e1602605871420e1/magi/static/img/language)
 
