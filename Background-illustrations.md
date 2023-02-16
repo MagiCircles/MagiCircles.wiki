@@ -8,6 +8,16 @@ Example of illustrations that can be used:
 
 ![Example of illustrations that can be used](https://i.imgur.com/X3QoKnL.png)
 
+On the homepage:
+- As [Backgrounds](#backgrounds) (no character)
+- or as [Arts](#arts) (with character)
+
+On profile pages:
+- As [Backgrounds](#profile-backgrounds) (no character)
+- or art as [Account headers](#account-headers) (with character)
+
+***
+
 # Backgrounds
 
 Plain backgrounds (without any character) can be used:
@@ -27,6 +37,8 @@ To set up backgrounds, you can use the following [[Website settings]]:
 | `BACKGROUNDS_FILTER` | When `BACKGROUNDS_MODEL` is specified, this allows to limit which backgrounds are allowed or not | `lambda q: q` |
 | `ONLY _SET _BACKGROUND _FROM _COLLECTION` | When `BACKGROUNDS_MODEL` is specified, the settings page will show a link to the list view of the backgrounds collection instead of a modal. This is recommended if there are too many backgrounds to load in a modal. | False |
 | `GET_BACKGROUNDS` | Write your own logic entirely to retrieve backgrounds dynamically | None |
+
+You can also set up season-specific backgrounds, see [[Seasons]].
 
 ℹ️ Backgrounds are cached, see [[Use generated settings]].
 
@@ -82,17 +94,36 @@ If the text is hard to read because the background is too rich, you can add a fl
 HOMEPAGE_RIBBON = True
 ```
 
-## Art
+***
+
+# Art
 
 ![Examples of homepage with art background, centered](https://i.imgur.com/0abjftU.png)
 ![Examples of homepage with art background with characters](https://i.imgur.com/iBy6mZg.png)
 ![Examples of homepage with art background on the side](https://i.imgur.com/fcSFfj5.png)
 
-`HOMEPAGE_ARTS` in your [[Website settings]] takes a list of dictionaries with:
-- `url` (required): URL of the image (full URL or a path in `static/img/`).
-- `hd_url` (optional): You may provide a small, mobile-optimized image in `url` and the full size image in `hd_url` (full URL or a path in `static/img/`). It will be loaded dynamically with Javascript if the screen is considered big enough.
-- `about_url` (optional): If provided, a ℹ️ icon will be displayed on the bottom left corner to allow users to learn more about the background.
-- `foreground_url`, `side`, `position`, `gradient` (all optional): See below.
+To set up arts, you can use the following [[Website settings]]:
+
+| Setting | About | Default value |
+|---------|-------|---------------|
+| `HOMEPAGE_ARTS` | A static, fixed list of arts | [] |
+| `GET_HOMEPAGE_ARTS` | Write your own logic entirely to retrieve arts dynamically | None |
+
+You can also set up season-specific arts, see [[Seasons]].
+
+ℹ️ Arts are cached, see [[Use generated settings]].
+
+In all cases, arts will be represented as a list of dicts. Each dict corresponds to an "art" and should include the following settings:
+
+| Key | Value | Default |
+|-----|-------|---------|
+| `url` | URL of the image (full URL or a path in `static/img/`) | **Required**, unless `foreground_url` specified |
+| `hd_url` | You may provide a small, mobile-optimized image in `url` and the full size image in `hd_url` (full URL or a path in `static/img/`). It will be loaded dynamically with Javascript if the screen is considered big enough. | `None` |
+| `about_url` | If provided, a ℹ️ icon will be displayed on the bottom left corner to allow users to learn more about the background. | `None` |
+| `foreground_url` | URL of a transparent image representing something to show in the foreground, with one of the (backgrounds)(#backgrounds) behind it. See guide below | **Required** if `url` is not specified, otherwise `None` |
+| `side` | See guide below | Value of `HOMEPAGE_ART_SIDE` |
+| `position` | See guide below | Value of `HOMEPAGE_ART_POSITION` |
+| `gradient` | See guide below | Value of `HOMEPAGE_ART_GRADIENT` |
 
 `${PROJECT}/settings.py`:
 ```python
@@ -304,7 +335,7 @@ RANDOM_ART_FOR_CHARACTER = randomArtForCharacter
 
 # Profiles
 
-## Backgrounds
+## Profile backgrounds
 
 TBD
 
