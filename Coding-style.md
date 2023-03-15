@@ -160,7 +160,7 @@ Prefer using `list` to `tuple` when listing stuff:
     ```
 - Do: ✅
     ```python
-    translated_fields = ['name', 'description']
+    translated_fields = [ 'name', 'description' ]
     ```
 
 When creating a dict, if you need to include elements using a forloop:
@@ -176,15 +176,21 @@ When creating a dict, if you need to include elements using a forloop:
     ```
 - Do: ✅
     ```python
-    fields_icon = dict([
-        ('event', 'event'),
-    ] + [
-        ('image_field_name', 'pictures')
+    from magi.utils import updatedDict
+    fields_icons = updatedDict({
+        'event': 'event',
+    }, {
+        image_field_name: 'pictures'
         for image_field_name in models.Card.IMAGES
-    ])
-
+    })
     ```
-
+- If the dict needs to be copied (common in inheritance), do: ✅
+    ```python
+    from magi.utils import mergeDicts
+    fields_icons = mergeDicts(ParentCollection.fields_icons, {
+        'event': 'event',
+    })
+    ```
 
 ## Don't concatenate translated strings
 
@@ -205,13 +211,13 @@ Example in template: ❌
 ```html
 {% trans 'Hello' %} {{ user.username }}!
 ```
-should be: ✅
+should be: ✅❋
 ```html
 {% load tools %}
 {% trans_format string='Hello {name}!' name=user.username %}
 ```
 
-Note that in general, it is recommended to do that transformation in python and not in the template, since doing it in template requires the inclusion of the tools module, which adds a significant cost.
+❋ ⚠️ Note that in general, it is recommended to do that transformation in python and not in the template, since doing it in template requires the inclusion of the tools module, which adds a significant cost.
 
 ## Avoid calling functions in templates
 
@@ -242,7 +248,9 @@ For each model in `${PROJECT}/models.py`:
 - Title before the class
 
 - `collection_name` as the first line
-- `owner` as the 2nd line
+- `IS_PERSON = True` (if applies)
+- `TRANSLATED_FIELDS = [ ... ]` (if applies) 
+- `owner = ...`
 - followed by a new line
 - Fields (can be separated in sections with titles when relevant)
 - Fields order should match order in which they'll be displayed in the item view
@@ -264,6 +272,8 @@ For each model in `${PROJECT}/models.py`:
 
 class Idol(MagiModel):
     collection_name = 'idol'
+    IS_PERSON = True
+    TRANSLATED_FIELDS = [ 'name' ]
     owner = models.ForeignKey(User, related_name='added_idols')
 
     ############################################################
@@ -294,7 +304,7 @@ class Idol(MagiModel):
     ############################################################
     # Reverse relations
 
-    reverse_related = [ ... ]
+    REVERSE_RELATED = [ ... ]
 
     ############################################################
     # Image settings
@@ -321,7 +331,7 @@ class Idol(MagiModel):
     # Meta
 
     class Meta:
-        ordering = ['name']
+        ordering = [ 'name' ]
 
 ```
 
