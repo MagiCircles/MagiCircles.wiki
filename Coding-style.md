@@ -197,6 +197,8 @@ context['greetings'] = _('Hello') + request.user.username + '!'
 should be: ✅
 ```python
 context['greetings'] = _('Hello {name}!').format(name=request.user.username)
+# or, in a global context:
+__(_('Hello {name}!'), name=_('Guest'))
 ```
 
 Example in template: ❌
