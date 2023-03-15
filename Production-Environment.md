@@ -522,7 +522,7 @@ git pull
 emacs ${PROJECT}_project/local_settings.py
 
 # Reload a site after updating
-sudo service uwsgi reload
+sudo service uwsgi reload ${PROJECT}
 
 # Check incoming requests log (uwsgi level)
 sudo tail -n 100 -f /var/log/uwsgi/app/${PROJECT}.log
@@ -539,6 +539,22 @@ tail -n 2000 -f async_cronjob.log | \grep Info
 ssh -i PEM_FILE_HERE -N -L 3306:DB_HOST:3306 ubuntu@SERVER_HOST
 mysql -u root -p -h 127.0.0.1
 ```
+
+# Major update checklist
+
+- [ ] Local: `pm generate_css`
+- [ ] S3: upload generated CSS
+- [ ] S3: Check if the Javascript files for MagiCircles have been updated, upload them again if needed
+- [ ] S3: Check if the Javascript files for the site have been updated, upload them again if needed
+- [ ] S3: Check if new images have been added or updated for MagiCircles, upload them
+- [ ] S3: Check if new images have been added or updated for the site, upload them
+- [ ] Prod server: `pip install -r requirements.txt --upgrade && pip install --no-deps django-ses==1.0.2 && pip install boto3`
+- [ ] Prod server: `git pull`
+- [ ] Prod server: Update `${PROJECT}_project/local_settings.py` to update the `STATIC_FILES_VERSION`
+- [ ] Prod server: `pm migrate`
+- [ ] Prod server: `pm generate_settings`
+- [ ] Prod server: `sudo service uwsgi reload ${PROJECT}`
+- [ ] Prod server: `sudo tail -n 100 -f /var/log/uwsgi/app/${PROJECT}.log`
 
 # Current setup
 
