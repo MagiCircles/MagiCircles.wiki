@@ -220,6 +220,74 @@ alias idolstoryr='ARR=(`ps aux | \grep python | \grep runserver | \grep IdolStor
 
     Note: this will generate a migration file. Do not commit the migration file and let the person who will merge to master generate it to avoid conflicts with sequential migrations.
 
+# Commit your changes
+
+When contributing to the project, make sure you follow our guidelines, including our [[Coding style]].
+
+### **How to send your changes for review?**
+
+- If the repository is public, you'll have to create a fork and submit a pull request to have it merged to the main repo's master by the main developer.
+- If the repository is private, you can simply create a branch and make a pull request to have it merged to master by the main developer.
+
+If you've never made a pull request, check [GitHub documentation on how to make a pull request](https://docs.github.com/en/pull-requests).
+
+### **Commit messages**
+
+Use the following emojis at the beginning of your commit messages:
+
+- :file_cabinet: After pulling and before restarting, need to run “python manage.py migrate“
+
+- :art: Assets have been updated (images, javascript, etc) so:
+    - in dev env: pull the static files repository
+    - in prod: S3 assets bucket needs to be updated
+
+- :wrench: Extra manual work needs to be done after pulling (manual migration of some data, …). Details of which should be in commit message.
+
+- :gear: After pulling and before restarting, need to run “python manage.py generate_settings”
+
+- :globe_with_meridians: Translations need to be updated (new terms, modified terms, deleted terms)
+
+- 💔 (For MagiCircles itself or libraries) Backwards incompatible API changes, ie any project that depend on this project will need to either make changes to match the new API or stick to the previous release.
+
+### Database migration files
+
+Applying Migrations and Cleaning Up:
+    
+1. Check if there are any pending migration files to be generated:
+
+    ```bash
+    python manage.py makemigrations
+    ```
+
+2. Apply migrations locally to make sure your **local database** is up-to-date:
+
+    ```bash
+    python manage.py migrate
+    ```
+
+3. Check which migration files are new:
+    ```bash
+    git status
+    ```
+
+4. Delete all the files you've created while working on your changes (replace `XXX` with the name of the new files):
+
+    ```bash
+    rm ${PROJECT}/migrations/XXX
+    ```
+
+5. Generate a consolidated, clean migration file:
+
+    ```bash
+    python manage.py makemigrations
+    ```
+
+6. Since you already applied these migrations before (with the now deleted migration files), you won't be able to apply them again (with the new, clean migration file.) You still need to tell your local code base that the changes were applied. To do that, you need to mark the migration as done without actually applying changes (replace "XXX" with the newly created migration file):
+
+    ```bash
+    python manage.py migrate XXX --fake
+    ```
+
 # Populate the database with production data
 
 **[ONLY IF THE ISSUE YOU'RE WORKING ON ABSOLUTELY REQUIRES REALISTIC DATA]**
