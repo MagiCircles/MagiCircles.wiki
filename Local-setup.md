@@ -276,11 +276,15 @@ Applying Migrations and Cleaning Up:
     rm ${PROJECT}/migrations/XXX
     ```
 
+    ⚠️ If you manually updated one of the migration files, that code will be lost when you delete the old migration files. Make sure you copy it somewhere before deleting the files. For example, it can happen [when adding `i_` choices](https://github.com/MagiCircles/MagiCircles/wiki/Save-choices-values-as-integer-rather-than-strings#adding-more-choices-in-the-future).
+
 5. Generate a consolidated, clean migration file:
 
     ```bash
     python manage.py makemigrations
     ```
+
+    ⚠️ If you had manually updated one of the migration files before, make sure you paste your changes in the new, clean migration file.
 
 6. Since you already applied these migrations before (with the now deleted migration files), you won't be able to apply them again (with the new, clean migration file.) You still need to tell your local code base that the changes were applied. To do that, you need to mark the migration as done without actually applying changes (replace "XXX" with the newly created migration file):
 
