@@ -21,7 +21,8 @@
     1. [Order of content within a collection](#order-of-content-within-a-collection)
 5. [Forms](#forms)
     1. [Order of content within a form](#order-of-content-within-a-form)
-6. [Commit messages](#commit-messages)
+
+# ℹ️ See also [[Commit your changes|Local setup]]
 
 # All languages
 
