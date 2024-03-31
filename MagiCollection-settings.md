@@ -62,7 +62,6 @@ See details of MainItemCollection and SubItemCollection at the end of this page.
 |------|-------------|
 | model_name | Name of the model, in lowercarse. For example: Card → card |
 | all_views | A list that contains the list view, item view, add view and edit view |
-| is_first_collection | Is this the first collection users get redirect to after creating their account? |
 
 - All collections provide the following tools (not meant to be overridden):
 
